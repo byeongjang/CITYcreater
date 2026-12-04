@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>도시 시뮬레이터 · 미래 도시 아카데미</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1d3557; --ink:#24324a; --muted:#6b7a90; --line:#e3e8f0; --bg:#eef3f9;
+  --accent:#ff7a45; --accent-d:#d9541f; --good:#22b06a; --gold:#ffc23a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation;}
+button{font-family:'Jua','Apple SD Gothic Neo',sans-serif;cursor:pointer;border:none;}
+.jua{font-family:'Jua',sans-serif;}
+.screen{position:fixed;inset:0;display:none;}
+.screen.active{display:block;}
+
+.btn{background:var(--accent);color:#fff;font-size:21px;padding:13px 28px;border-radius:18px;box-shadow:0 5px 0 var(--accent-d),0 10px 22px rgba(0,0,0,.18);transition:transform .08s;}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--accent-d);}
+.btn.blue{background:#3f6fd8;box-shadow:0 5px 0 #2a4fa3,0 10px 22px rgba(0,0,0,.18);}
+.btn.blue:active{box-shadow:0 1px 0 #2a4fa3;}
+.btn.white{background:#fff;color:var(--ink);box-shadow:0 5px 0 #c9d3e1,0 10px 22px rgba(0,0,0,.12);}
+.btn.white:active{box-shadow:0 1px 0 #c9d3e1;}
+.btn.sm{font-size:16px;padding:9px 16px;border-radius:13px;}
+.btn:disabled{filter:grayscale(.9);opacity:.55;}
+
+/* ---------- 타이틀 ---------- */
+#screen-title{background:linear-gradient(180deg,#7cc8f7 0%,#bfe6ff 50%,#e9f7ff 100%);}
+#titleCanvas{position:absolute;inset:0;width:100%;height:100%;}
+.title-panel{position:absolute;left:50%;top:5%;transform:translateX(-50%);text-align:center;width:94%;pointer-events:none;}
+.title-badge{display:inline-block;background:rgba(255,255,255,.9);color:var(--navy);padding:6px 16px;border-radius:999px;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.08);}
+.title-main{font-family:'Jua';font-size:clamp(42px,7.4vw,84px);color:#fff;text-shadow:0 5px 0 #1d3557,0 10px 24px rgba(0,0,0,.25);margin:10px 0 6px;letter-spacing:2px;line-height:1.1;}
+.title-sub{display:inline-block;font-size:clamp(15px,2vw,20px);color:var(--navy);background:rgba(255,255,255,.82);padding:7px 18px;border-radius:14px;}
+.title-actions{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;gap:14px;}
+
+/* ---------- 훈련 지도 ---------- */
+#screen-map{background:linear-gradient(160deg,#dcefff,#f5f8ff);}
+.map-layout{display:flex;height:100%;gap:18px;padding:18px;}
+.korea-wrap{flex:1;position:relative;background:linear-gradient(180deg,#a9dcfa,#86c9f0);border-radius:28px;box-shadow:inset 0 0 0 5px #fff,0 12px 30px rgba(29,53,87,.15);overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:0;}
+.korea-wrap svg{height:94%;width:auto;max-width:94%;}
+.korea-wrap .mk{cursor:pointer;}
+.chapter-panel{flex:1.05;display:flex;flex-direction:column;gap:10px;min-width:0;overflow-y:auto;padding:2px 4px 8px;}
+.panel-title{font-family:'Jua';font-size:30px;color:var(--navy);margin:2px 0 0;}
+.panel-sub{font-size:15px;color:var(--muted);margin-bottom:4px;}
+.ch-card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:10px 14px;box-shadow:0 4px 14px rgba(29,53,87,.08);border:3px solid transparent;cursor:pointer;transition:transform .12s;}
+.ch-card:active{transform:scale(.98);}
+.ch-card.next{border-color:var(--accent);animation:pulseB 1.6s infinite;}
+.ch-card.locked{opacity:.5;cursor:default;}
+.ch-card canvas{width:76px;height:64px;flex-shrink:0;}
+.ch-tag{display:inline-block;font-family:'Jua';font-size:13px;color:#fff;padding:2px 9px;border-radius:8px;}
+.ch-city{font-family:'Jua';font-size:22px;margin-top:2px;}
+.ch-goal{font-size:13px;color:var(--muted);}
+.ch-state{margin-left:auto;font-family:'Jua';font-size:16px;white-space:nowrap;}
+.panel-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px;}
+.teacher{font-size:13px;color:var(--muted);background:none;font-family:'Gowun Dodum';text-decoration:underline;padding:4px;}
+
+/* ---------- 게임 ---------- */
+#screen-game.active{display:grid;grid-template-rows:auto 1fr auto;}
+#hud{display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(180deg,#26446f,#1b3254);color:#fff;overflow-x:auto;white-space:nowrap;}
+.hud-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.13);border-radius:12px;padding:6px 12px;font-family:'Jua';font-size:19px;}
+.hud-pill small{font-family:'Gowun Dodum';font-size:12.5px;opacity:.9;}
+.hud-pill .inc{color:#9df5b4;}
+.hud-btn{background:rgba(255,255,255,.16);color:#fff;border-radius:11px;padding:8px 11px;font-size:16px;}
+.ch-chip{display:flex;align-items:center;gap:8px;font-family:'Jua';font-size:18px;padding:3px 12px 3px 4px;border-radius:12px;background:rgba(255,255,255,.1);}
+.ch-chip i{font-style:normal;font-size:13px;padding:4px 8px;border-radius:9px;}
+.spacer{flex:1;}
+#gameMain{display:flex;min-height:0;}
+#mapArea{flex:1;position:relative;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#d6f1ff 0%,#a8daf6 55%,#7fc2ea 100%);}
+#gameCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;}
+#fxCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+#side{width:290px;background:#f3f6fb;border-left:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;}
+.card{background:#fff;border-radius:18px;padding:12px 13px;box-shadow:0 3px 12px rgba(29,53,87,.07);}
+.card h4{margin:0 0 9px;font-family:'Jua';font-weight:normal;font-size:18px;color:var(--navy);display:flex;align-items:center;gap:6px;}
+.goal{margin-bottom:10px;}
+.goal:last-child{margin-bottom:0;}
+.goal-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;margin-bottom:4px;gap:6px;}
+.goal-top b{font-family:'Jua';font-weight:normal;font-size:16px;white-space:nowrap;}
+.goal-top b small{font-family:'Gowun Dodum';font-size:12px;color:var(--muted);}
+.bar{height:13px;background:#e7ecf3;border-radius:8px;overflow:hidden;}
+.bar>i{display:block;height:100%;width:0;border-radius:8px;transition:width .45s;}
+.goal.done .goal-top b{color:var(--good);}
+.goal.done .bar>i{background:var(--good)!important;}
+.goal.flash{animation:flash .8s;}
+.goal-top>span small{font-family:'Gowun Dodum';font-size:11px;color:#fff;background:#8a99ad;border-radius:6px;padding:1px 5px;margin-left:2px;}
+.bar.hasCap{position:relative;overflow:visible;}
+.bar.hasCap>i{border-radius:8px;}
+.capmk{position:absolute;top:-5px;bottom:-5px;width:0;border-left:3px dashed #3f6fd8;transform:translateX(-1px);}
+.capmk em{position:absolute;bottom:-17px;left:-9px;font-style:normal;font-size:12px;}
+.capmk.full{border-left-color:#e53935;animation:bob 1s infinite;}
+.capline{margin-top:15px;background:#f3f6fb;border-radius:12px;padding:7px 9px;display:grid;grid-template-columns:1fr auto;gap:3px 6px;align-items:center;}
+.capline .cl-t{font-size:13px;}
+.capline .cl-v{font-family:'Jua';font-weight:normal;font-size:15px;}
+.capline .cl-bar{grid-column:1 / 3;height:8px;background:#e1e7f0;border-radius:6px;overflow:hidden;}
+.capline .cl-bar i{display:block;height:100%;width:0;background:#3f6fd8;border-radius:6px;transition:width .4s;}
+.capline .cl-msg{grid-column:1 / 3;font-size:12.5px;color:#4b5a70;}
+.capline.full{background:#fdecec;box-shadow:inset 0 0 0 2px #ef9a9a;}
+.capline.full .cl-bar i{background:#e53935;}
+.capline.full .cl-msg{color:#c62828;}
+.mg-full{display:block;font-size:11px;color:#fff;background:#e53935;border-radius:6px;padding:1px 5px;margin-top:3px;text-align:center;font-family:'Jua';}
+.stat{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px dashed #edf0f5;}
+.stat:last-child{border-bottom:none;}
+.stat b{font-family:'Jua';font-weight:normal;font-size:15.5px;}
+.tug{display:flex;height:22px;border-radius:11px;overflow:hidden;font-family:'Jua';font-size:12.5px;color:#fff;margin:6px 0 4px;}
+.tug div{display:flex;align-items:center;justify-content:center;transition:width .5s;white-space:nowrap;overflow:hidden;}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.legend span{font-size:12.5px;padding:3px 8px;border-radius:8px;}
+#advisor{display:flex;gap:10px;align-items:flex-start;}
+#advisor .pf{width:62px;height:74px;flex-shrink:0;border-radius:14px;background:linear-gradient(180deg,#e2f6f2,#c9ece6);overflow:hidden;}
+#advisor .pf svg{width:100%;height:100%;}
+#advisorText{font-size:14.5px;line-height:1.55;}
+#advisorText b{font-family:'Jua';font-weight:normal;}
+.card.flash{animation:flash .9s;}
+#palette{display:flex;gap:9px;padding:9px 10px 10px;background:#fff;border-top:1px solid var(--line);overflow-x:auto;}
+.bcard{flex:0 0 124px;border:3px solid var(--line);border-radius:18px;padding:5px 6px 8px;text-align:center;background:#fff;position:relative;transition:transform .12s,box-shadow .12s,border-color .12s;cursor:pointer;}
+.bcard canvas{width:104px;height:78px;display:block;margin:0 auto;}
+.bcard .bn{font-family:'Jua';font-size:16.5px;line-height:1.15;}
+.bcard .bc{font-family:'Jua';font-size:14px;color:#c27200;}
+.bcard .bd{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:2px;min-height:30px;}
+.bcard.sel{border-color:var(--accent);box-shadow:0 8px 18px rgba(255,122,69,.35);transform:translateY(-5px);}
+.bcard.poor .bc{color:#c62828;}
+.bcard.poor canvas{opacity:.55;}
+.bcard.tool{background:#f7f9fc;}
+#toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-20px);background:rgba(20,30,50,.9);color:#fff;padding:11px 20px;border-radius:15px;font-size:16.5px;opacity:0;transition:all .25s;pointer-events:none;max-width:88%;text-align:center;line-height:1.45;z-index:5;}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+#toast.err{background:rgba(205,45,45,.94);}
+#bubble{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;align-items:flex-end;max-width:min(560px,82%);pointer-events:none;opacity:0;transform:translateY(12px);transition:all .3s;z-index:4;}
+#bubble.show{opacity:1;transform:none;}
+#bubble .pf{width:76px;height:92px;flex-shrink:0;}
+#bubble .pf svg{width:100%;height:100%;}
+#bubble .txt{background:#fff;border-radius:18px 18px 18px 4px;padding:11px 15px;font-size:15.5px;box-shadow:0 8px 20px rgba(0,0,0,.18);line-height:1.5;margin-bottom:14px;}
+#bubble .txt b{font-family:'Jua';font-weight:normal;}
+#banner{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.5);font-family:'Jua';font-size:clamp(44px,8vw,76px);color:#fff;text-shadow:0 6px 0 #c2410c,0 12px 28px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .4s cubic-bezier(.2,1.6,.4,1);white-space:nowrap;z-index:6;}
+#banner.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+
+/* ---------- 대화 ---------- */
+#dialog{position:fixed;inset:0;z-index:40;display:none;background:linear-gradient(180deg,rgba(15,25,45,.05) 30%,rgba(15,25,45,.6));}
+#dialog.show{display:block;}
+.dlg-box{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:min(960px,95vw);min-height:168px;background:#fffdf8;border-radius:26px;border:4px solid #26446f;box-shadow:0 16px 44px rgba(0,0,0,.35);padding:30px 28px 24px 238px;cursor:pointer;}
+.dlg-pf{position:absolute;left:16px;bottom:0;width:205px;height:246px;pointer-events:none;}
+.dlg-pf svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));}
+.dlg-name{position:absolute;left:226px;top:-21px;background:#26446f;color:#fff;font-family:'Jua';font-size:20px;padding:6px 18px;border-radius:13px;}
+.dlg-name small{font-family:'Gowun Dodum';font-size:13px;opacity:.85;margin-left:8px;}
+.dlg-text{font-size:22px;line-height:1.62;min-height:72px;word-break:keep-all;}
+.dlg-text b{font-family:'Jua';font-weight:normal;padding:0 2px;}
+.dlg-text .tc{visibility:hidden;}
+.dlg-text .tc.on{visibility:visible;}
+.dlg-next{position:absolute;right:22px;bottom:12px;font-size:14px;color:var(--muted);animation:bob 1s infinite;}
+.dlg-skip{position:absolute;right:16px;top:-19px;background:#fff;color:var(--muted);border:2px solid #d5dce6;border-radius:12px;font-size:14px;padding:5px 12px;}
+#titleCard{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(26,44,74,.82),rgba(10,18,32,.94));color:#fff;text-align:center;padding:20px;cursor:pointer;}
+#titleCard.show{display:flex;animation:fadeIn .45s;}
+.tc-num{font-family:'Jua';font-size:22px;padding:7px 20px;border-radius:999px;}
+.tc-title{font-family:'Jua';font-size:clamp(34px,6vw,62px);margin:16px 0 8px;line-height:1.2;}
+.tc-sub{font-size:19px;opacity:.88;}
+.tc-hint{margin-top:30px;font-size:14px;opacity:.6;animation:bob 1.2s infinite;}
+
+/* ---------- 모달 ---------- */
+#modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(15,25,45,.55);padding:16px;}
+#modal.show{display:flex;}
+.modal-card{background:#fff;border-radius:26px;width:min(600px,95vw);max-height:94vh;overflow:auto;box-shadow:0 22px 54px rgba(0,0,0,.35);animation:pop .35s cubic-bezier(.2,1.4,.4,1);}
+.modal-head{padding:18px 22px;color:#fff;font-family:'Jua';font-size:25px;display:flex;align-items:center;gap:12px;}
+.modal-head canvas{width:70px;height:58px;background:rgba(255,255,255,.25);border-radius:14px;}
+.modal-body{padding:16px 22px;font-size:16.5px;line-height:1.6;}
+.modal-foot{padding:4px 22px 22px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;}
+.learn-type{font-family:'Jua';font-size:34px;}
+.learn-def{font-family:'Jua';font-size:21px;line-height:1.5;background:#f6f8fc;border-radius:16px;padding:14px 16px;margin:8px 0 12px;}
+.learn-grid{display:flex;gap:14px;align-items:flex-start;}
+.learn-grid svg{width:130px;flex-shrink:0;}
+.ex-list{display:flex;flex-direction:column;gap:6px;flex:1;}
+.ex{background:#f3f6fb;border-radius:12px;padding:7px 11px;font-size:14.5px;}
+.ex b{font-family:'Jua';font-weight:normal;font-size:16px;margin-right:6px;}
+.learn-note{font-size:14.5px;color:#4b5a70;margin-top:10px;background:#fffbe8;border-radius:12px;padding:10px 12px;}
+
+/* ---------- 배움 공책 ---------- */
+#screen-quiz{background:linear-gradient(160deg,#fff7e3,#eef4ff);overflow-y:auto;}
+.note{max-width:900px;margin:22px auto;background:#fffef8;border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,.1);padding:26px 30px 28px;}
+.note h2{font-family:'Jua';font-weight:normal;font-size:32px;margin:0;color:var(--navy);}
+.note .hint{color:var(--muted);font-size:15px;margin:4px 0 14px;}
+.q-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:2px dashed #e6ebf3;font-size:18.5px;line-height:1.5;}
+.q-row:last-of-type{border-bottom:none;}
+.blank{flex-shrink:0;min-width:128px;padding:9px 12px;border-radius:14px;border:3px dashed #9fb3cf;background:#fff;font-family:'Jua';font-size:19px;color:#9aa8bb;}
+.blank.filled{border-style:solid;color:var(--ink);}
+.blank.right{border-color:var(--good);background:#e9f9f0;color:#16834c;}
+.blank.wrong{border-color:#e53935;background:#fdeeee;animation:shake .45s;}
+.q-ex{color:var(--muted);font-size:15px;}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.pick{padding:14px;border-radius:16px;font-family:'Jua';font-size:20px;color:#fff;}
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap;}
+#quizMsg{font-family:'Jua';font-size:19px;}
+
+/* ---------- 인증서 ---------- */
+#screen-cert{background:linear-gradient(160deg,#fff3d6,#e7f0ff);}
+#screen-cert.active{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;}
+.cert{width:min(780px,94vw);background:#fffdf4;border:12px solid #e2b55a;outline:3px solid #b98a2d;outline-offset:-22px;border-radius:14px;padding:38px 44px 34px;text-align:center;box-shadow:0 22px 54px rgba(0,0,0,.18);}
+.cert .ribbon{font-family:'Jua';color:#b98a2d;font-size:18px;letter-spacing:4px;}
+.cert h1{font-family:'Jua';font-weight:normal;font-size:clamp(32px,5vw,46px);margin:4px 0 2px;color:#6f4b10;}
+.cert p{font-size:18px;line-height:1.7;margin:10px 0;}
+.cert input{font-family:'Jua';font-size:30px;border:none;border-bottom:3px solid #c9a35a;background:transparent;text-align:center;width:min(380px,70%);padding:4px;outline:none;color:var(--ink);-webkit-user-select:text;user-select:text;}
+.stamps{display:flex;justify-content:center;gap:10px;margin:14px 0 6px;flex-wrap:wrap;}
+.stamp{width:96px;text-align:center;}
+.stamp canvas{width:80px;height:68px;border-radius:50%;border:4px solid;background:#fff;}
+.stamp div{font-family:'Jua';font-size:14px;margin-top:2px;}
+.cert .date{color:var(--muted);font-size:15px;margin-top:8px;}
+
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:2px;}
+.br-label{font-family:'Jua';font-size:15px;color:var(--navy);margin-right:2px;}
+.badge{font-family:'Jua';font-size:12.5px;padding:4px 10px;border-radius:999px;border:2px dashed #c4cedb;color:#9aa8bb;background:#fff;}
+.badge.got{color:#fff;border-style:solid;}
+.ch-link{font-size:13px;color:var(--muted);padding:0 0 0 34px;margin:-4px 0;}
+.learn-sec{font-family:'Jua';font-size:16px;color:var(--navy);margin:4px 0 8px;}
+.name-input{display:block;width:100%;margin-top:14px;font-family:'Jua';font-size:24px;padding:12px 14px;border:3px solid #d5dce6;border-radius:16px;outline:none;-webkit-user-select:text;user-select:text;color:var(--ink);}
+.name-input:focus{border-color:#3f6fd8;}
+.name-input.wrong{border-color:#e53935;animation:shake .4s;}
+.cert-sign{margin-top:10px;font-size:16px;color:#6f4b10;}
+.cert-sign b{font-family:'Jua';font-weight:normal;font-size:20px;}
+.cert-next{margin-top:12px;display:inline-block;background:#24406b;color:#fff;border-radius:999px;padding:6px 16px;font-family:'Jua';font-size:14px;}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(255,194,58,.9)}100%{box-shadow:0 0 0 14px rgba(255,194,58,0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pulseB{0%,100%{box-shadow:0 4px 14px rgba(29,53,87,.08)}50%{box-shadow:0 0 0 6px rgba(255,122,69,.22)}}
+
+body.port:not(.mode-phone) .map-layout{flex-direction:column;}
+body.port:not(.mode-phone) .korea-wrap{flex:none;height:44%;}
+body.port:not(.mode-phone) #gameMain{flex-direction:column;}
+body.port:not(.mode-phone) #side{width:auto;border-left:none;border-top:1px solid var(--line);max-height:31vh;flex-direction:row;overflow-x:auto;overflow-y:hidden;}
+body.port:not(.mode-phone) #side .card{min-width:250px;overflow-y:auto;}
+@media (max-width:900px){
+  body:not(.mode-phone) #hudDatePill{display:none;}
+  body:not(.mode-phone) .hud-pill{font-size:17px;padding:5px 9px;}
+  body:not(.mode-phone) .hud-btn{padding:7px 8px;font-size:15px;}
+  body:not(.mode-phone) .ch-chip{font-size:16px;}
+}
+
+/* ================= 기기 모드 공통 ================= */
+#app{position:relative;width:100%;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg);}
+body.framed{background:radial-gradient(circle at 50% 30%,#2c4468,#121c2e);}
+body.framed #app{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 24px 70px rgba(0,0,0,.5);}
+body.mode-phone.framed #app{max-width:430px;}
+body.mode-tablet.framed #app{max-width:1180px;}
+.screen,#dialog,#titleCard,#modal{position:absolute;}
+a.home-link{position:absolute;top:8px;left:8px;z-index:20;background:rgba(255,255,255,.94);color:#1d3557;text-decoration:none;font-family:'Jua';font-size:15px;padding:9px 14px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.18);}
+#modeBtn{position:absolute;top:8px;right:8px;z-index:60;width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:21px;display:flex;align-items:center;justify-content:center;padding:0;}
+body.mode-phone .badge{font-size:11px;padding:3px 7px;}
+body.mode-phone .ch-link{font-size:12px;padding-left:20px;}
+#modeMenu{position:absolute;top:56px;right:8px;z-index:61;background:#fff;border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3);padding:8px;display:none;width:250px;}
+#modeMenu.show{display:block;animation:pop .22s;}
+#modeMenu .mm-title{font-family:'Jua';font-size:15px;color:var(--muted);padding:4px 8px 6px;}
+#modeMenu button{display:flex;align-items:center;gap:10px;width:100%;background:none;padding:9px 10px;border-radius:12px;text-align:left;font-size:16.5px;color:var(--ink);margin-bottom:2px;}
+#modeMenu button small{display:block;font-family:'Gowun Dodum';font-size:12px;color:var(--muted);}
+#modeMenu button.on{background:#fff1ea;box-shadow:inset 0 0 0 2px var(--accent);}
+#modeMenu .ic{font-size:24px;width:30px;text-align:center;}
+#screen-game #hud{padding-right:58px;}
+#miniGoals,.sheet-handle{display:none;}
+#zoomCtl{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:3;}
+#zoomCtl button{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.9);color:var(--navy);font-size:20px;box-shadow:0 3px 10px rgba(0,0,0,.15);padding:0;}
+
+/* ================= 📱 스마트폰 모드 ================= */
+body.mode-phone .btn{font-size:18px;padding:11px 22px;}
+body.mode-phone .btn.sm{font-size:14.5px;padding:8px 13px;}
+body.mode-phone .title-panel{top:9%;}
+body.mode-phone .title-main{font-size:clamp(30px,8.6vw,56px);word-break:keep-all;letter-spacing:0;}
+body.mode-phone .title-sub{font-size:13.5px;padding:6px 12px;}
+body.mode-phone .title-badge{font-size:12.5px;}
+body.mode-phone .map-layout{flex-direction:column;padding:10px;gap:10px;}
+body.mode-phone .korea-wrap{flex:none;height:35%;border-radius:20px;}
+body.mode-phone .chapter-panel{gap:8px;}
+body.mode-phone .panel-title{font-size:22px;padding-right:46px;}
+body.mode-phone .panel-sub{font-size:13px;}
+body.mode-phone .ch-card{padding:8px 10px;gap:8px;border-radius:16px;}
+body.mode-phone .ch-card canvas{width:54px;height:46px;}
+body.mode-phone .ch-tag{font-size:11.5px;}
+body.mode-phone .ch-city{font-size:18px;}
+body.mode-phone .ch-city span{display:block;font-size:12px!important;line-height:1.3;}
+body.mode-phone .ch-goal{font-size:12px;}
+body.mode-phone .ch-state{font-size:13px;}
+body.mode-phone .panel-foot{gap:8px;}
+body.mode-phone #hud{gap:5px;padding:6px 54px 6px 6px;}
+body.mode-phone #hudDatePill{display:none;}
+body.mode-phone .hud-pill{font-size:15.5px;padding:5px 8px;gap:4px;}
+body.mode-phone .hud-pill small{font-size:11px;}
+body.mode-phone .hud-btn{padding:6px 8px;font-size:15px;}
+body.mode-phone .lbl,body.mode-phone .ch-chip .typ,body.mode-phone #btnMute,body.mode-phone #hudInc{display:none;}
+body.mode-phone.port .ch-chip .cname{display:none;}
+body.mode-phone #zoomCtl button{width:38px;height:38px;}
+body.mode-phone .ch-chip{font-size:14.5px;padding:2px 9px 2px 3px;gap:5px;}
+body.mode-phone #gameMain{position:relative;overflow:hidden;}
+body.mode-phone #side{position:absolute;left:0;right:0;bottom:0;width:auto;max-height:68%;z-index:8;border:none;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .3s,visibility 0s .3s;visibility:hidden;flex-direction:column;overflow-y:auto;padding-top:4px;}
+body.mode-phone #side.open{transform:none;visibility:visible;transition:transform .3s;}
+body.mode-phone .sheet-handle{display:block;width:100%;text-align:center;font-family:'Jua';color:var(--muted);font-size:14px;padding:4px 0;background:none;}
+body.mode-phone #miniGoals{display:flex;position:absolute;top:8px;left:8px;right:8px;z-index:3;gap:6px;flex-wrap:wrap;pointer-events:none;align-items:flex-start;}
+.mg{pointer-events:auto;background:rgba(255,255,255,.93);border-radius:12px;padding:5px 9px 6px;box-shadow:0 3px 10px rgba(0,0,0,.13);min-width:84px;}
+.mg-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:12.5px;}
+.mg-top b{font-family:'Jua';font-weight:normal;font-size:14px;white-space:nowrap;}
+.mg i{display:block;height:6px;background:#e7ecf3;border-radius:4px;overflow:hidden;margin-top:3px;}
+.mg i u{display:block;height:100%;width:0;border-radius:4px;transition:width .4s;}
+.mg.done b{color:var(--good);}
+.mg.done u{background:var(--good)!important;}
+.mg-more{pointer-events:auto;background:#26446f;color:#fff;border-radius:12px;padding:7px 11px;font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.15);}
+body.mode-phone #toast{top:auto;bottom:104px;font-size:14.5px;padding:9px 14px;max-width:94%;}
+body.mode-phone #bubble{left:6px;bottom:6px;max-width:95%;}
+body.mode-phone #bubble .pf{width:50px;height:60px;}
+body.mode-phone #bubble .txt{font-size:13.5px;padding:8px 11px;margin-bottom:8px;}
+body.mode-phone #banner{font-size:42px;}
+body.mode-phone #palette{gap:6px;padding:6px 6px 8px;}
+body.mode-phone .bcard{flex:0 0 100px;padding:4px 4px 6px;border-radius:15px;border-width:2.5px;}
+body.mode-phone .bcard canvas{width:82px;height:62px;}
+body.mode-phone .bcard .bn{font-size:14.5px;}
+body.mode-phone .bcard .bc{font-size:12.5px;}
+body.mode-phone .bcard .bd{font-size:10.5px;min-height:0;}
+body.mode-phone .bcard.sel{transform:translateY(-3px);}
+body.mode-phone .dlg-box{bottom:10px;width:96%;min-height:132px;padding:24px 14px 26px 104px;border-radius:20px;border-width:3px;}
+body.mode-phone .dlg-pf{left:4px;width:100px;height:120px;}
+body.mode-phone .dlg-name{left:98px;top:-17px;font-size:16px;padding:4px 12px;}
+body.mode-phone .dlg-name small{display:none;}
+body.mode-phone .dlg-text{font-size:16.5px;min-height:62px;line-height:1.55;}
+body.mode-phone .dlg-skip{top:-16px;font-size:12px;padding:3px 9px;}
+body.mode-phone .dlg-next{font-size:12px;bottom:6px;}
+body.mode-phone .tc-num{font-size:17px;}
+body.mode-phone .tc-sub{font-size:15px;}
+body.mode-phone .modal-head{font-size:20px;padding:14px 16px;}
+body.mode-phone .modal-head canvas{width:56px;height:46px;}
+body.mode-phone .modal-body{padding:12px 16px;font-size:15px;}
+body.mode-phone .modal-foot{padding:4px 16px 16px;}
+body.mode-phone .learn-def{font-size:17px;padding:11px 12px;}
+body.mode-phone .learn-grid{gap:10px;}
+body.mode-phone .learn-grid svg{width:80px;}
+body.mode-phone .ex{font-size:13px;padding:6px 9px;}
+body.mode-phone .ex b{font-size:14.5px;display:block;}
+body.mode-phone .learn-note{font-size:13px;}
+body.mode-phone .pick{font-size:17px;padding:12px 8px;}
+body.mode-phone .note{margin:10px;padding:18px 16px;border-radius:18px;}
+body.mode-phone .note h2{font-size:24px;padding-right:44px;}
+body.mode-phone .note .hint{font-size:13.5px;}
+body.mode-phone .q-row{flex-direction:column;align-items:flex-start;gap:8px;font-size:16px;}
+body.mode-phone .blank{font-size:17px;min-width:130px;}
+body.mode-phone #quizMsg{font-size:16px;}
+body.mode-phone .cert{padding:24px 16px 20px;border-width:8px;outline-offset:-16px;}
+body.mode-phone .cert .ribbon{font-size:14px;}
+body.mode-phone .cert h1{font-size:28px;}
+body.mode-phone .cert p{font-size:14.5px;}
+body.mode-phone .cert p br{display:none;}
+body.mode-phone .cert input{font-size:24px;}
+body.mode-phone .stamps{gap:4px;}
+body.mode-phone .stamp{width:62px;}
+body.mode-phone .stamp canvas{width:54px;height:46px;border-width:3px;}
+body.mode-phone .stamp div{font-size:11px;}
+/* 스마트폰을 가로로 눕혔을 때 */
+body.mode-phone.land .bcard .bd{display:none;}
+body.mode-phone.land .bcard{flex-basis:86px;}
+body.mode-phone.land .bcard canvas{width:66px;height:46px;}
+body.mode-phone.land .map-layout{flex-direction:row;}
+body.mode-phone.land .korea-wrap{height:auto;flex:0.75;}
+body.mode-phone.land #side{left:auto;top:0;width:320px;max-height:none;border-radius:22px 0 0 22px;transform:translateX(105%);}
+body.mode-phone.land #side.open{transform:none;}
+body.mode-phone.land .dlg-box{min-height:100px;padding-left:96px;}
+body.mode-phone.land .dlg-pf{width:88px;height:106px;}
+body.mode-phone.land .dlg-name{left:90px;}
+body.mode-phone.land .title-actions{bottom:4%;}
+
+/* ================= 📟 태블릿 모드 (손가락 터치용) ================= */
+body.mode-tablet .bcard{flex-basis:128px;}
+body.mode-tablet .hud-btn{padding:9px 12px;}
+
+/* ================= 💻 PC 모드 ================= */
+body.mode-pc:not(.port) #side{width:320px;}
+body.mode-pc .bcard{flex-basis:132px;}
+body.mode-pc .bcard:hover{border-color:#ffc3a8;transform:translateY(-3px);}
+body.mode-pc .bcard.sel:hover{border-color:var(--accent);}
+body.mode-pc .ch-card:not(.locked):hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(29,53,87,.14);}
+body.mode-pc .btn:hover{filter:brightness(1.06);}
+</style>
+</head>
+<body>
+<div id="app">
+<button id="modeBtn" title="화면 모드 바꾸기">📱</button>
+<div id="modeMenu"></div>
+
+<!-- 타이틀 -->
+<div class="screen active" id="screen-title">
+  <canvas id="titleCanvas"></canvas>
+  <a class="home-link" href="index.html">🏠 처음 페이지</a>
+  <div class="title-panel">
+    <div class="title-badge">🎓 미래 도시 아카데미 · 2차시 도시 분석 훈련</div>
+    <div class="title-main">도시 시뮬레이터</div>
+    <div class="title-sub">우리나라 도시들은 어떻게 생겨났을까? 그 시절 도시 계획가가 되어 직접 만들어 봐요!</div>
+  </div>
+  <div class="title-actions">
+    <button class="btn" id="btnStart">🎓 훈련 시작</button>
+  </div>
+</div>
+
+<!-- 훈련 지도 -->
+<div class="screen" id="screen-map">
+  <div class="map-layout">
+    <div class="korea-wrap" id="koreaWrap"></div>
+    <div class="chapter-panel">
+      <div class="panel-title">🗺️ 도시 시뮬레이터 훈련 지도</div>
+      <div class="panel-sub" id="mapSub"></div>
+      <div class="badge-row" id="badgeRow"></div>
+      <div id="chList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div class="panel-foot">
+        <button class="btn blue sm" id="btnQuiz">📒 배움 공책 정리하기</button>
+        <button class="btn white sm" id="btnHome">처음 화면</button>
+        <span class="spacer"></span>
+        <button class="teacher" id="btnUnlock">🔓 교사용: 모든 장 열기</button>
+        <button class="teacher" id="btnReset">↺ 기록 지우기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 게임 -->
+<div class="screen" id="screen-game">
+  <div id="hud">
+    <button class="hud-btn" id="btnMenu" title="훈련 지도">🗺️</button>
+    <div class="ch-chip" id="hudChapter"></div>
+    <div class="hud-pill" id="hudDatePill">📅 <span id="hudDate"></span></div>
+    <div class="hud-pill">💰 <span id="hudMoney">0</span> <small class="inc" id="hudInc"></small></div>
+    <div class="hud-pill">👥 <span id="hudPop">0</span><small>명</small></div>
+    <span class="spacer"></span>
+    <button class="hud-btn" id="btnStory">📜<span class="lbl"> 이야기</span></button>
+    <button class="hud-btn" id="btnSpeed">▶<span class="lbl"> 1배속</span></button>
+    <button class="hud-btn" id="btnMute">🔊</button>
+  </div>
+  <div id="gameMain">
+    <div id="mapArea">
+      <canvas id="gameCanvas"></canvas>
+      <canvas id="fxCanvas"></canvas>
+      <div id="miniGoals"></div>
+      <div id="zoomCtl"><button id="zIn" title="크게">＋</button><button id="zOut" title="작게">－</button><button id="zFit" title="처음 크기">⟲</button><button id="zRot" title="지도 돌리기">🔄</button></div>
+      <div id="toast"></div>
+      <div id="bubble"><div class="pf"></div><div class="txt"></div></div>
+      <div id="banner">훈련 완료! 🎉</div>
+    </div>
+    <div id="side">
+      <button class="sheet-handle" id="sheetClose">▼ 접기</button>
+      <div class="card" id="goalCard"><h4>🎯 훈련 목표</h4><div id="goals"></div></div>
+      <div class="card" id="extraCard"></div>
+      <div class="card" id="advisorCard"><h4>💬 교관의 조언</h4><div id="advisor"><div class="pf"></div><div id="advisorText"></div></div></div>
+    </div>
+  </div>
+  <div id="palette"></div>
+</div>
+
+<!-- 배움 공책 -->
+<div class="screen" id="screen-quiz">
+  <div class="note">
+    <h2>📒 배움 공책 정리</h2>
+    <div class="hint">빈칸을 눌러 알맞은 도시를 골라 보세요. 게임에서 직접 만든 도시들을 떠올려 봐요!</div>
+    <div id="quizRows"></div>
+    <div class="quiz-foot">
+      <span id="quizMsg"></span>
+      <div style="display:flex;gap:10px;">
+        <button class="btn white sm" id="btnQuizBack">훈련 지도</button>
+        <button class="btn sm" id="btnGrade">✔ 채점하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 인증서 -->
+<div class="screen" id="screen-cert">
+  <div class="cert">
+    <div class="ribbon">★ 미래 도시 아카데미 ★</div>
+    <h1>도시 분석 훈련 수료증</h1>
+    <p><input id="certName" placeholder="이름" maxlength="12"> 교육생</p>
+    <p>위 교육생은 도시 시뮬레이터 훈련에서 다섯 개의 도시 유형 배지를 모두 얻고, <br>우리나라의 특색 있는 여러 도시가 생겨난 까닭을 훌륭하게 분석하였으므로 <br>이 수료증을 드립니다.</p>
+    <div class="stamps" id="stamps"></div>
+    <div class="date" id="certDate"></div>
+    <div class="cert-sign">미래 도시 아카데미 교관 <b>한도윤</b></div>
+    <div class="cert-next">다음 단계 ▶ 3차시 주민 이해 훈련 · 도시 사람들의 생활 모습</div>
+  </div>
+  <div style="display:flex;gap:12px;">
+    <button class="btn white sm" id="btnCertMap">훈련 지도</button>
+    <button class="btn sm" id="btnCertHome">처음 화면</button>
+  </div>
+</div>
+
+<!-- 대화창 -->
+<div id="dialog">
+  <div class="dlg-box" id="dlgBox">
+    <div class="dlg-pf" id="dlgPf"></div>
+    <div class="dlg-name" id="dlgName"></div>
+    <button class="dlg-skip" id="dlgSkip">건너뛰기 ⏭</button>
+    <div class="dlg-text" id="dlgText"></div>
+    <div class="dlg-next">▼ 눌러서 계속</div>
+  </div>
+</div>
+<div id="titleCard"></div>
+<div id="modal"><div class="modal-card" id="modalCard"></div></div>
+</div>
+
+<script>
+'use strict';
+/* =========================================================
+   1. 유틸
+   ========================================================= */
+const $ = (s, el = document) => el.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function hash(x, y, s = 0) {
+  let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(s | 0, 1274126177);
+  h = Math.imul(h ^ (h >>> 13), 1103515245); h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+const fmt = n => Math.round(n).toLocaleString('ko-KR');
+function hexToRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function shade(hex, amt) { const [r, g, b] = hexToRgb(hex); const f = amt >= 0 ? c => Math.round(c + (255 - c) * amt) : c => Math.round(c * (1 + amt)); return `rgb(${f(r)},${f(g)},${f(b)})`; }
+function rgba(hex, a) { const [r, g, b] = hexToRgb(hex); return `rgba(${r},${g},${b},${a})`; }
+const easeOutBack = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+const cheb = (ax, ay, bx, by) => Math.max(Math.abs(ax - bx), Math.abs(ay - by));
+
+/* =========================================================
+   2. 효과음 (Web Audio로 직접 합성)
+   ========================================================= */
+const Sound = {
+  ctx: null, muted: false,
+  init() {
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { this.ctx = null; }
+  },
+  tone(f, dur, type = 'sine', vol = 0.1, delay = 0, f2 = null) {
+    if (this.muted || !this.ctx) return;
+    try {
+      const c = this.ctx, t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.03);
+    } catch (e) {}
+  },
+  click() { this.tone(720, 0.06, 'triangle', 0.06); },
+  build() { this.tone(170, 0.22, 'square', 0.06, 0, 70); this.tone(560, 0.1, 'triangle', 0.06, 0.13); this.tone(840, 0.12, 'triangle', 0.05, 0.2); },
+  coin() { this.tone(1046, 0.07, 'square', 0.025); this.tone(1568, 0.12, 'square', 0.025, 0.06); },
+  error() { this.tone(210, 0.18, 'sawtooth', 0.05, 0, 140); },
+  ding() { this.tone(880, 0.12, 'sine', 0.07); this.tone(1320, 0.22, 'sine', 0.05, 0.08); },
+  success() { [523, 659, 784, 1047, 1319].forEach((f, i) => this.tone(f, 0.28, 'triangle', 0.08, i * 0.11)); },
+  demolish() { this.tone(130, 0.3, 'sawtooth', 0.05, 0, 55); },
+  blip() { this.tone(560 + Math.random() * 90, 0.03, 'triangle', 0.012); }
+};
+
+/* =========================================================
+   3. 등장인물 (SVG로 직접 그린 캐릭터)
+   ========================================================= */
+const CHARS = {
+  instructor: { name: '한도윤 교관', role: '미래 도시 아카데미', skin: '#f3d0b2', hair: '#23232b', style: 'short', outfit: '#24406b', collar: 'suit', tie: '#f2b01e', pin: true },
+  fisher:  { name: '어부 할아버지', role: '울산 바닷가 마을 주민', skin: '#f0c8a4', hair: '#d0d0d0', style: 'bald', outfit: '#34508c', collar: 'shirt', mustache: true, old: true },
+  foreman: { name: '김 반장', role: '산업 단지 건설 반장', skin: '#efc29b', hair: '#262626', style: 'short', outfit: '#5b6b78', collar: 'vest', hat: true },
+  officer: { name: '박 담당관', role: '행정 중심 복합 도시 담당', skin: '#ffe3cf', hair: '#3a2a22', style: 'bob', outfit: '#2b3d8f', collar: 'suit' },
+  mayor:   { name: '서울 시장님', role: '서울특별시', skin: '#f5d1b3', hair: '#8f8f8f', style: 'short', outfit: '#33414e', collar: 'suit', tie: '#c62828', glasses: true },
+  citizen: { name: '서울 시민', role: '출근길 직장인', skin: '#ffdcc4', hair: '#4e342e', style: 'short', outfit: '#7d6b5d', collar: 'shirt' },
+  resident:{ name: '최 대표', role: '김포 신도시 주민 대표', skin: '#ffe0c9', hair: '#6d4c41', style: 'ponytail', outfit: '#6fae3a', collar: 'cardigan' },
+  docent:  { name: '정 해설사', role: '경주 문화 해설사', skin: '#f6d3b6', hair: '#1f1f1f', style: 'short', outfit: '#6a4fb3', collar: 'hanbok' }
+};
+function portraitSVG(key, mood = 'happy') {
+  const c = CHARS[key], skinD = shade(c.skin, -0.12), hair = c.hair, hairD = shade(c.hair, -0.3);
+  let back = '', body = '', face = '', front = '', extra = '';
+  if (c.style === 'long') back = `<path d="M38 104 C30 40 68 26 100 26 C134 26 172 40 162 104 L170 206 C152 218 134 204 132 186 L68 186 C66 204 48 218 30 206 Z" fill="${hair}"/>`;
+  if (c.style === 'bob') back = `<path d="M38 108 C34 44 68 30 100 30 C132 30 166 44 162 108 L164 152 C152 160 142 154 140 142 L60 142 C58 154 48 160 36 152 Z" fill="${hair}"/>`;
+  if (c.style === 'ponytail') back = `<path d="M146 66 C192 70 198 150 170 184 C178 140 168 104 146 92 Z" fill="${hair}"/>`;
+  body = `<path d="M22 240 C24 196 58 176 100 176 C142 176 176 196 178 240 Z" fill="${c.outfit}"/><rect x="86" y="146" width="28" height="36" rx="12" fill="${skinD}"/>`;
+  if (c.collar === 'suit') {
+    body += `<path d="M82 178 L100 214 L118 178 Z" fill="#fff"/>`;
+    if (c.tie) body += `<path d="M96 186 L104 186 L107 220 L100 230 L93 220 Z" fill="${c.tie}"/>`;
+    body += `<path d="M70 182 L100 232 L84 180 Z" fill="${shade(c.outfit, -0.22)}"/><path d="M130 182 L100 232 L116 180 Z" fill="${shade(c.outfit, -0.22)}"/>`;
+  } else if (c.collar === 'blouse') {
+    body += `<path d="M78 178 Q100 202 122 178 L117 197 Q100 211 83 197 Z" fill="#fff"/><circle cx="100" cy="208" r="4.5" fill="#ffd54f"/>`;
+  } else if (c.collar === 'vest') {
+    body += `<path d="M40 240 L60 186 L84 180 L94 240 Z" fill="#ff8f00"/><path d="M160 240 L140 186 L116 180 L106 240 Z" fill="#ff8f00"/><rect x="46" y="212" width="44" height="7" fill="#fff59d" transform="rotate(-8 68 215)"/><rect x="110" y="212" width="44" height="7" fill="#fff59d" transform="rotate(8 132 215)"/>`;
+  } else if (c.collar === 'hanbok') {
+    body += `<path d="M80 178 L118 238 L131 233 L94 176 Z" fill="#fff"/><path d="M120 178 L104 204 L110 210 L128 182 Z" fill="${shade(c.outfit, -0.22)}"/><path d="M112 214 Q127 220 123 238 M112 214 Q102 226 108 240" stroke="#e57373" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  } else if (c.collar === 'cardigan') {
+    body += `<path d="M84 178 L100 234 L116 178 Z" fill="#fff8e1"/><circle cx="104" cy="214" r="3.2" fill="${shade(c.outfit, -0.35)}"/><circle cx="106" cy="227" r="3.2" fill="${shade(c.outfit, -0.35)}"/>`;
+  } else {
+    body += `<path d="M82 178 Q100 193 118 178" stroke="${shade(c.outfit, -0.25)}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  }
+  face += `<ellipse cx="44" cy="108" rx="9" ry="12" fill="${skinD}"/><ellipse cx="156" cy="108" rx="9" ry="12" fill="${skinD}"/><ellipse cx="100" cy="102" rx="56" ry="60" fill="${c.skin}"/>`;
+  if (c.style === 'short') front = `<path d="M44 100 C38 48 70 32 100 32 C134 32 164 50 156 100 C150 80 140 68 122 62 C104 76 74 78 56 72 C50 82 46 90 44 100 Z" fill="${hair}"/>`;
+  if (c.style === 'long') front = `<path d="M46 98 C44 50 72 34 100 34 C130 34 158 50 154 98 C146 74 130 60 104 60 C90 70 68 76 54 72 Z" fill="${hair}"/>`;
+  if (c.style === 'bob') front = `<path d="M44 96 C44 50 72 36 100 36 C128 36 156 50 156 96 L150 82 C120 70 80 70 50 82 Z" fill="${hair}"/>`;
+  if (c.style === 'ponytail') front = `<path d="M44 98 C40 50 70 32 100 32 C134 32 162 50 156 98 C148 74 132 62 110 60 C96 72 70 76 52 72 Z" fill="${hair}"/>`;
+  if (c.style === 'bald') front = `<path d="M44 112 C40 88 46 74 58 68 C56 84 56 98 60 114 Z" fill="${hair}"/><path d="M156 112 C160 88 154 74 142 68 C144 84 144 98 140 114 Z" fill="${hair}"/><ellipse cx="82" cy="58" rx="14" ry="6" fill="#fff" opacity=".4"/>`;
+  if (c.hat) extra += `<path d="M40 82 C40 26 160 26 160 82 Z" fill="#ffca28"/><rect x="30" y="76" width="140" height="13" rx="6.5" fill="#f9a825"/><rect x="94" y="34" width="12" height="44" rx="5" fill="#ffe082"/>`;
+  const brow = mood === 'sad' ? ['M66 84 Q78 88 90 93', 'M134 84 Q122 88 110 93'] : ['M66 88 Q78 80 90 86', 'M110 86 Q122 80 134 88'];
+  face += `<path d="${brow[0]}" stroke="${hairD}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="${brow[1]}" stroke="${hairD}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  if (c.old && mood !== 'surprised') {
+    face += `<path d="M68 108 Q78 100 88 108" stroke="#3a2f2f" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M112 108 Q122 100 132 108" stroke="#3a2f2f" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  } else {
+    const ry = mood === 'surprised' ? 12 : 10;
+    face += `<ellipse cx="78" cy="108" rx="8" ry="${ry}" fill="#2d2833"/><ellipse cx="122" cy="108" rx="8" ry="${ry}" fill="#2d2833"/><circle cx="81" cy="104" r="3.2" fill="#fff"/><circle cx="125" cy="104" r="3.2" fill="#fff"/>`;
+  }
+  face += `<ellipse cx="64" cy="126" rx="10" ry="6" fill="#ff8a80" opacity=".38"/><ellipse cx="136" cy="126" rx="10" ry="6" fill="#ff8a80" opacity=".38"/><path d="M97 116 Q100 120 103 116" stroke="${skinD}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if (mood === 'sad') face += `<path d="M88 139 Q100 129 112 139" stroke="#7a3b3b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M152 66 Q159 80 152 85 Q145 80 152 66 Z" fill="#81d4fa"/>`;
+  else if (mood === 'surprised') face += `<ellipse cx="100" cy="137" rx="8" ry="10" fill="#7a3b3b"/>`;
+  else face += `<path d="M86 130 Q100 147 114 130 Q100 138 86 130 Z" fill="#8d3f3f"/>`;
+  if (c.mustache) face += `<path d="M80 128 Q100 116 120 128 Q110 134 100 128 Q90 134 80 128 Z" fill="${hair}"/>`;
+  if (c.pin) body += `<circle cx="134" cy="200" r="7" fill="#ffc23a" stroke="#fff" stroke-width="2"/><path d="M130 200 L134 195 L138 200 L134 205 Z" fill="#24406b"/>`;
+  if (c.glasses) face += `<g stroke="#2b2b2b" stroke-width="3.5" fill="rgba(255,255,255,.18)"><circle cx="78" cy="108" r="16"/><circle cx="122" cy="108" r="16"/></g><path d="M94 106 L106 106" stroke="#2b2b2b" stroke-width="3.5"/>`;
+  return `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">${back}${body}${face}${front}${extra}</svg>`;
+}
+
+/* =========================================================
+   4. 아이소메트릭 그리기 도구
+   ========================================================= */
+class Iso {
+  constructor(ctx, tw) { this.ctx = ctx; this.setTW(tw); }
+  setTW(tw) { this.tw = tw; this.th = tw / 2; }
+  P(cx, cy, fx, fy, z = 0) { return [cx + (fx - fy) * this.tw / 2, cy + (fx + fy) * this.th / 2 - z]; }
+  poly(pts, fill, stroke, lw = 1) {
+    const c = this.ctx; c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    c.closePath();
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); }
+  }
+  quad(cx, cy, x0, y0, x1, y1, z, fill, stroke) { const P = (a, b) => this.P(cx, cy, a, b, z); this.poly([P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)], fill, stroke); }
+  box(cx, cy, x0, y0, x1, y1, z0, z1, top, left, right, stroke) {
+    const P = (a, b, z) => this.P(cx, cy, a, b, z);
+    this.poly([P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)], left, stroke);
+    this.poly([P(x1, y1, z0), P(x1, y0, z0), P(x1, y0, z1), P(x1, y1, z1)], right, stroke);
+    this.poly([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], top, stroke);
+  }
+  boxC(cx, cy, x0, y0, x1, y1, z0, z1, col, stroke = 'rgba(0,0,0,.08)') { this.box(cx, cy, x0, y0, x1, y1, z0, z1, shade(col, 0.18), col, shade(col, -0.2), stroke); }
+  fL(cx, cy, y, xa, xb, za, zb, fill) { const P = (a, z) => this.P(cx, cy, a, y, z); this.poly([P(xa, za), P(xb, za), P(xb, zb), P(xa, zb)], fill); }
+  fR(cx, cy, x, ya, yb, za, zb, fill) { const P = (b, z) => this.P(cx, cy, x, b, z); this.poly([P(yb, za), P(ya, za), P(ya, zb), P(yb, zb)], fill); }
+  winL(cx, cy, y, x0, x1, z0, z1, cols, rows, fill, lit) {
+    const cw = (x1 - x0) / cols, rh = (z1 - z0) / rows;
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++)
+      this.fL(cx, cy, y, x0 + cw * (i + 0.2), x0 + cw * (i + 0.8), z0 + rh * (j + 0.22), z0 + rh * (j + 0.78), (lit && hash(i, j, lit) > 0.78) ? '#fff3bf' : fill);
+  }
+  winR(cx, cy, x, y0, y1, z0, z1, cols, rows, fill, lit) {
+    const cw = (y1 - y0) / cols, rh = (z1 - z0) / rows;
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++)
+      this.fR(cx, cy, x, y0 + cw * (i + 0.2), y0 + cw * (i + 0.8), z0 + rh * (j + 0.22), z0 + rh * (j + 0.78), (lit && hash(i + 9, j, lit) > 0.8) ? '#efdf9f' : fill);
+  }
+  bandsL(cx, cy, y, x0, x1, z0, z1, rows, fill) { const rh = (z1 - z0) / rows; for (let j = 0; j < rows; j++) this.fL(cx, cy, y, x0, x1, z0 + rh * (j + 0.3), z0 + rh * (j + 0.72), fill); }
+  bandsR(cx, cy, x, y0, y1, z0, z1, rows, fill) { const rh = (z1 - z0) / rows; for (let j = 0; j < rows; j++) this.fR(cx, cy, x, y0, y1, z0 + rh * (j + 0.3), z0 + rh * (j + 0.72), fill); }
+  gable(cx, cy, x0, y0, x1, y1, z, rh, axis, roof, end) {
+    const P = (a, b, zz) => this.P(cx, cy, a, b, zz);
+    if (axis === 'x') {
+      const ym = (y0 + y1) / 2;
+      this.poly([P(x0, y0, z), P(x1, y0, z), P(x1, ym, z + rh), P(x0, ym, z + rh)], shade(roof, -0.25));
+      this.poly([P(x1, y0, z), P(x1, y1, z), P(x1, ym, z + rh)], shade(end, -0.22), 'rgba(0,0,0,.08)');
+      this.poly([P(x0, y1, z), P(x1, y1, z), P(x1, ym, z + rh), P(x0, ym, z + rh)], shade(roof, 0.04), 'rgba(0,0,0,.12)');
+    } else {
+      const xm = (x0 + x1) / 2;
+      this.poly([P(x0, y0, z), P(x0, y1, z), P(xm, y1, z + rh), P(xm, y0, z + rh)], shade(roof, 0.08));
+      this.poly([P(x0, y1, z), P(x1, y1, z), P(xm, y1, z + rh)], shade(end, -0.04), 'rgba(0,0,0,.1)');
+      this.poly([P(x1, y0, z), P(x1, y1, z), P(xm, y1, z + rh), P(xm, y0, z + rh)], shade(roof, -0.24));
+    }
+  }
+  pyramid(cx, cy, x0, y0, x1, y1, z, h, col) {
+    const P = (a, b, zz) => this.P(cx, cy, a, b, zz), ap = P((x0 + x1) / 2, (y0 + y1) / 2, z + h);
+    this.poly([P(x0, y1, z), P(x1, y1, z), ap], shade(col, 0.05));
+    this.poly([P(x1, y1, z), P(x1, y0, z), ap], shade(col, -0.22));
+  }
+  cyl(cx, cy, fx, fy, r, z0, z1, col) {
+    const [sx, sy] = this.P(cx, cy, fx, fy, 0), rx = 0.7071 * r * this.tw, ry = 0.7071 * r * this.th, yb = sy - z0, yt = sy - z1, c = this.ctx;
+    const g = c.createLinearGradient(sx - rx, 0, sx + rx, 0);
+    g.addColorStop(0, shade(col, 0.1)); g.addColorStop(0.42, shade(col, 0.06)); g.addColorStop(1, shade(col, -0.3));
+    c.beginPath(); c.moveTo(sx - rx, yt); c.lineTo(sx - rx, yb); c.ellipse(sx, yb, rx, ry, 0, Math.PI, 0, true); c.lineTo(sx + rx, yt); c.closePath(); c.fillStyle = g; c.fill();
+    c.beginPath(); c.ellipse(sx, yt, rx, ry, 0, 0, Math.PI * 2); c.fillStyle = shade(col, 0.24); c.fill(); c.strokeStyle = 'rgba(0,0,0,.1)'; c.lineWidth = 1; c.stroke();
+  }
+  ell(cx, cy, fx, fy, r, z, fill) { const [x, y] = this.P(cx, cy, fx, fy, z), c = this.ctx; c.beginPath(); c.ellipse(x, y, 0.7071 * r * this.tw, 0.7071 * r * this.th, 0, 0, Math.PI * 2); c.fillStyle = fill; c.fill(); }
+  tree(cx, cy, fx, fy, s = 1, type = 'cone', seed = 0, z = 0) {
+    const th = this.th, c = this.ctx, [x, y] = this.P(cx, cy, fx, fy, z);
+    c.fillStyle = 'rgba(0,0,0,.14)'; c.beginPath(); c.ellipse(x + th * 0.06, y + th * 0.02, th * 0.3 * s, th * 0.13 * s, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#7a5235'; c.fillRect(x - th * 0.035 * s, y - th * 0.32 * s, th * 0.07 * s, th * 0.32 * s);
+    if (type === 'cone') {
+      const h = th * 1.15 * s, w = th * 0.32 * s, base = y - th * 0.22 * s, col = hash(seed, 7) > 0.5 ? '#3d8d3a' : '#2e7b38';
+      c.beginPath(); c.moveTo(x, base - h); c.lineTo(x - w, base); c.lineTo(x, base + w * 0.25); c.closePath(); c.fillStyle = shade(col, 0.14); c.fill();
+      c.beginPath(); c.moveTo(x, base - h); c.lineTo(x + w, base); c.lineTo(x, base + w * 0.25); c.closePath(); c.fillStyle = shade(col, -0.14); c.fill();
+    } else {
+      const r = th * 0.34 * s, yy = y - th * 0.55 * s, g = c.createRadialGradient(x - r * 0.35, yy - r * 0.4, r * 0.1, x, yy, r * 1.05);
+      g.addColorStop(0, '#a8e67f'); g.addColorStop(1, '#3e9640'); c.fillStyle = g; c.beginPath(); c.arc(x, yy, r, 0, Math.PI * 2); c.fill();
+    }
+  }
+  hanokRoof(cx, cy, x0, y0, x1, y1, z, rh, col, band) {
+    const P = (a, b, zz) => this.P(cx, cy, a, b, zz), c = this.ctx;
+    const ym = (y0 + y1) / 2, ins = Math.min(0.15, (x1 - x0) * 0.22), lift = rh * 0.24, sag = rh * 0.1;
+    const rl = P(x0 + ins, ym, z + rh), rr = P(x1 - ins, ym, z + rh);
+    const slope = (a, b, m, ends, fill) => { c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(m[0], m[1], b[0], b[1]); ends.forEach(p => c.lineTo(p[0], p[1])); c.closePath(); c.fillStyle = fill; c.fill(); };
+    slope(P(x0, y0, z + lift), P(x1, y0, z + lift), P((x0 + x1) / 2, y0, z - sag), [rr, rl], shade(col, -0.12));
+    slope(P(x0, y1, z + lift), P(x0, y0, z + lift), P(x0, ym, z - sag), [rl], shade(col, -0.04));
+    slope(P(x1, y1, z + lift), P(x1, y0, z + lift), P(x1, ym, z - sag), [rr], shade(col, -0.28));
+    slope(P(x0, y1, z + lift), P(x1, y1, z + lift), P((x0 + x1) / 2, y1, z - sag), [rr, rl], shade(col, 0.1));
+    c.strokeStyle = 'rgba(0,0,0,.16)'; c.lineWidth = 1;
+    for (let i = 1; i < 7; i++) { const t = i / 7, e = P(lerp(x0, x1, t), y1, z), r = P(lerp(x0 + ins, x1 - ins, t), ym, z + rh); c.beginPath(); c.moveTo(e[0], e[1]); c.lineTo(r[0], r[1]); c.stroke(); }
+    c.strokeStyle = shade(col, -0.45); c.lineWidth = Math.max(2, this.th * 0.09); c.lineCap = 'round';
+    c.beginPath(); c.moveTo(rl[0], rl[1] - 1); c.lineTo(rr[0], rr[1] - 1); c.stroke();
+    if (band) {
+      c.strokeStyle = band; c.lineWidth = Math.max(1.5, this.th * 0.07);
+      let a = P(x0, y1, z + lift), b = P(x1, y1, z + lift), m = P((x0 + x1) / 2, y1, z - sag);
+      c.beginPath(); c.moveTo(a[0], a[1] + 2); c.quadraticCurveTo(m[0], m[1] + 2, b[0], b[1] + 2); c.stroke();
+      a = P(x1, y1, z + lift); b = P(x1, y0, z + lift); m = P(x1, ym, z - sag);
+      c.beginPath(); c.moveTo(a[0], a[1] + 2); c.quadraticCurveTo(m[0], m[1] + 2, b[0], b[1] + 2); c.stroke();
+    }
+    c.lineCap = 'butt';
+  }
+  circleSign(x, y, r, fill, glyph) {
+    const c = this.ctx; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = fill; c.fill(); c.lineWidth = Math.max(1.5, r * 0.18); c.strokeStyle = '#fff'; c.stroke();
+    c.fillStyle = '#fff'; c.font = `${Math.round(r * 1.25)}px Jua, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(glyph, x, y + r * 0.06);
+  }
+}
+
+/* =========================================================
+   5. 건물 디자인 (모두 코드로 직접 그림)
+   ========================================================= */
+function tower(iso, cx, cy, x0, y0, x1, y1, h, col, acc, v) {
+  const th = iso.th;
+  iso.boxC(cx, cy, x0, y0, x1, y1, 0, h, col);
+  const rows = Math.max(2, Math.round(h / (th * 0.34)));
+  iso.winL(cx, cy, y1, x0 + 0.02, x1 - 0.08, th * 0.12, h - th * 0.14, 3, rows, '#9cc4de', v + 1);
+  iso.winR(cx, cy, x1, y0 + 0.02, y1 - 0.02, th * 0.12, h - th * 0.14, 3, rows, '#83aecb', v + 2);
+  iso.fL(cx, cy, y1, x1 - 0.075, x1 - 0.025, 0, h, acc);
+  iso.boxC(cx, cy, x0 + 0.06, y0 + 0.06, x0 + 0.2, y0 + 0.18, h, h + th * 0.24, '#d4d8dc');
+}
+const BLD = {
+  house: { name: '주택', h: 1.3, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k, walls = ['#f6e7c9', '#e9f2f8', '#fbe3dc', '#eef5e1'][v % 4], roof = ['#d9503f', '#3c7ac4', '#4f9b4b', '#9a6440'][(v >> 2) % 4];
+    iso.boxC(cx, cy, -0.3, -0.26, 0.3, 0.26, 0, H * 0.62, walls);
+    iso.fL(cx, cy, 0.26, -0.1, 0.04, 0, H * 0.36, '#7b5a43');
+    iso.fL(cx, cy, 0.26, 0.1, 0.23, H * 0.24, H * 0.46, '#bfe3f5');
+    iso.fR(cx, cy, 0.3, -0.14, 0.08, H * 0.24, H * 0.46, '#a6d0e8');
+    iso.gable(cx, cy, -0.37, -0.33, 0.37, 0.33, H * 0.62, H * 0.52, 'x', roof, walls);
+  } },
+  village: { name: '어촌 집', h: 1.1, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k;
+    iso.boxC(cx, cy, -0.26, -0.22, 0.26, 0.22, 0, H * 0.5, '#efe1c4');
+    iso.fL(cx, cy, 0.22, -0.08, 0.04, 0, H * 0.3, '#6d4c41');
+    iso.gable(cx, cy, -0.32, -0.28, 0.32, 0.28, H * 0.5, H * 0.42, 'x', v % 2 ? '#7d6a5a' : '#c9a25a', '#efe1c4');
+    iso.boxC(cx, cy, 0.28, 0.1, 0.42, 0.3, 0, H * 0.18, '#a1887f');
+  } },
+  factory: { name: '공장', h: 2.0, draw(iso, cx, cy, k, v, t, fx) {
+    const H = iso.th * k, wall = ['#bfcbd3', '#cfc6b6', '#b4c2cd'][v % 3];
+    iso.boxC(cx, cy, -0.42, -0.32, 0.42, 0.32, 0, H * 0.62, wall);
+    iso.fL(cx, cy, 0.32, -0.38, 0.38, H * 0.33, H * 0.47, '#8fb9d6');
+    iso.fR(cx, cy, 0.42, -0.27, 0.27, H * 0.33, H * 0.47, '#79a2bf');
+    iso.fL(cx, cy, 0.32, -0.32, -0.1, 0, H * 0.27, '#6b7b88');
+    for (let i = 0; i < 3; i++) { const x0 = -0.42 + i * 0.28; iso.gable(cx, cy, x0, -0.32, x0 + 0.28, 0.32, H * 0.62, H * 0.26, 'y', '#8796a3', wall); }
+    iso.cyl(cx, cy, 0.25, -0.2, 0.075, H * 0.62, H * 1.85, '#ececec');
+    iso.cyl(cx, cy, 0.25, -0.2, 0.079, H * 1.55, H * 1.7, '#e5533d');
+    if (fx) fx.push({ type: 'smoke', p: iso.P(cx, cy, 0.25, -0.2, H * 1.88), s: v });
+  } },
+  refinery: { name: '정유 공장', h: 2.3, draw(iso, cx, cy, k, v, t, fx) {
+    const H = iso.th * k, c = iso.ctx;
+    iso.box(cx, cy, -0.48, -0.48, 0.48, 0.48, 0, H * 0.06, '#aab0b5', '#8f969c', '#7b8288');
+    iso.cyl(cx, cy, -0.26, -0.26, 0.055, H * 0.06, H * 2.15, '#d6dee3');
+    iso.cyl(cx, cy, -0.26, -0.26, 0.058, H * 1.2, H * 1.28, '#ff7a45');
+    if (fx) fx.push({ type: 'flare', p: iso.P(cx, cy, -0.26, -0.26, H * 2.15) });
+    iso.cyl(cx, cy, 0.15, -0.22, 0.12, H * 0.06, H * 0.58, '#f1f3f4');
+    c.strokeStyle = '#8a949c'; c.lineWidth = Math.max(1.5, iso.th * 0.06);
+    let a = iso.P(cx, cy, -0.26, -0.26, H * 0.5), b = iso.P(cx, cy, 0.15, -0.22, H * 0.45); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+    a = iso.P(cx, cy, -0.26, -0.26, H * 0.35); b = iso.P(cx, cy, -0.18, 0.12, H * 0.35); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+    iso.cyl(cx, cy, -0.18, 0.13, 0.16, H * 0.06, H * 0.78, '#f6f6f6');
+    iso.cyl(cx, cy, -0.18, 0.13, 0.163, H * 0.52, H * 0.6, '#ff7a45');
+    iso.cyl(cx, cy, 0.21, 0.2, 0.13, H * 0.06, H * 0.62, '#eef0f2');
+    iso.cyl(cx, cy, 0.21, 0.2, 0.133, H * 0.38, H * 0.45, '#3f6fd8');
+  } },
+  shipyard: { name: '조선소', h: 2.2, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k, c = iso.ctx;
+    iso.box(cx, cy, -0.48, -0.48, 0.48, 0.48, 0, H * 0.07, '#b6bcc1', '#9aa0a6', '#868c92');
+    iso.boxC(cx, cy, 0.02, -0.42, 0.09, -0.35, H * 0.07, H * 1.95, '#f2c12e');
+    iso.boxC(cx, cy, -0.42, -0.17, 0.3, 0.15, H * 0.07, H * 0.36, '#c43d32');
+    iso.boxC(cx, cy, -0.42, -0.17, 0.3, 0.15, H * 0.36, H * 0.52, '#2c3e66');
+    iso.boxC(cx, cy, -0.4, -0.12, -0.22, 0.1, H * 0.52, H * 0.98, '#f4f4f4');
+    iso.winL(cx, cy, 0.1, -0.39, -0.23, H * 0.62, H * 0.9, 2, 2, '#5d8bb3');
+    iso.boxC(cx, cy, 0.02, 0.35, 0.09, 0.42, H * 0.07, H * 1.95, '#f2c12e');
+    const a = iso.P(cx, cy, 0.055, 0, H * 1.88), b = iso.P(cx, cy, 0.055, 0, H * 0.95);
+    c.strokeStyle = '#555'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+    iso.boxC(cx, cy, 0.02, -0.04, 0.09, 0.04, H * 0.85, H * 0.97, '#e0a000');
+    iso.boxC(cx, cy, -0.04, -0.47, 0.14, 0.47, H * 1.85, H * 2.1, '#f2b705');
+    iso.fL(cx, cy, 0.47, -0.04, 0.14, H * 1.9, H * 2.02, '#e53935');
+  } },
+  gov: { name: '행정 기관', h: 1.7, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k, c = iso.ctx;
+    iso.boxC(cx, cy, -0.44, -0.38, 0.44, 0.38, 0, H * 0.95, '#eef1f4');
+    for (const z of [0.16, 0.42, 0.68]) { iso.fL(cx, cy, 0.38, -0.42, 0.42, H * z, H * (z + 0.15), '#557aa6'); iso.fR(cx, cy, 0.44, -0.36, 0.36, H * z, H * (z + 0.15), '#456891'); }
+    iso.quad(cx, cy, -0.39, -0.33, 0.39, 0.33, H * 0.95 + 0.5, '#8cc152');
+    iso.tree(cx, cy, -0.2, -0.12, 0.42, 'round', 1, H * 0.95);
+    iso.tree(cx, cy, 0.15, -0.2, 0.42, 'round', 2, H * 0.95);
+    iso.tree(cx, cy, -0.05, 0.16, 0.42, 'round', 3, H * 0.95);
+    const p0 = iso.P(cx, cy, 0.34, 0.3, H * 0.95), p1 = [p0[0], p0[1] - iso.th * 0.95];
+    c.strokeStyle = '#78909c'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
+    c.fillStyle = '#fff'; c.fillRect(p1[0], p1[1], iso.th * 0.42, iso.th * 0.28);
+    c.strokeStyle = '#ccc'; c.lineWidth = 0.8; c.strokeRect(p1[0], p1[1], iso.th * 0.42, iso.th * 0.28);
+    c.fillStyle = '#d32f2f'; c.beginPath(); c.arc(p1[0] + iso.th * 0.21, p1[1] + iso.th * 0.14, iso.th * 0.07, Math.PI, 0); c.fill();
+    c.fillStyle = '#1565c0'; c.beginPath(); c.arc(p1[0] + iso.th * 0.21, p1[1] + iso.th * 0.14, iso.th * 0.07, 0, Math.PI); c.fill();
+  } },
+  apt: { name: '아파트', h: 3.2, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k;
+    tower(iso, cx, cy, -0.3, -0.28, 0.3, 0.28, H * 2.9, ['#f4f4f2', '#eef2f6', '#f7efe6'][v % 3], ['#ff8a65', '#4db6ac', '#7986cb'][(v >> 1) % 3], v);
+  } },
+  aptc: { name: '아파트 단지', h: 3.4, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k;
+    iso.quad(cx, cy, -0.48, -0.48, 0.48, 0.48, 0.5, '#9ad27a');
+    tower(iso, cx, cy, -0.44, -0.42, -0.06, -0.06, H * 3.1, ['#f4f4f2', '#eef2f6', '#f7efe6'][v % 3], '#f2a900', v);
+    tower(iso, cx, cy, 0.06, 0.02, 0.44, 0.38, H * 2.5, ['#f7efe6', '#f4f4f2', '#eef2f6'][v % 3], '#4db6ac', v + 5);
+    iso.tree(cx, cy, -0.3, 0.3, 0.55, 'round', v);
+  } },
+  school: { name: '학교', h: 1.5, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k, c = iso.ctx;
+    iso.quad(cx, cy, -0.46, 0.04, 0.46, 0.46, 0.5, '#d9a066');
+    iso.quad(cx, cy, -0.36, 0.12, 0.36, 0.38, 1, null, 'rgba(255,255,255,.8)');
+    iso.boxC(cx, cy, -0.44, -0.42, 0.44, -0.02, 0, H * 0.95, '#ffd970');
+    iso.winL(cx, cy, -0.02, -0.4, 0.4, H * 0.12, H * 0.86, 6, 2, '#a8d8f0');
+    iso.winR(cx, cy, 0.44, -0.4, -0.04, H * 0.12, H * 0.86, 2, 2, '#90c2de');
+    iso.boxC(cx, cy, -0.08, -0.3, 0.08, -0.14, H * 0.95, H * 1.38, '#ffe6a0');
+    const p = iso.P(cx, cy, 0, -0.14, H * 1.18);
+    c.beginPath(); c.arc(p[0], p[1], iso.th * 0.1, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#555'; c.lineWidth = 1; c.stroke();
+    c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0], p[1] - iso.th * 0.07); c.moveTo(p[0], p[1]); c.lineTo(p[0] + iso.th * 0.05, p[1]); c.stroke();
+  } },
+  shop: { name: '상가', h: 1.2, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k, col = ['#ffcf8a', '#c5b3ec', '#9fdcd2', '#ffb7b7'][v % 4], aw = ['#e53935', '#1e88e5', '#43a047', '#fb8c00'][(v >> 2) % 4];
+    iso.boxC(cx, cy, -0.38, -0.32, 0.38, 0.32, 0, H * 0.8, col);
+    iso.fL(cx, cy, 0.32, -0.33, 0.33, H * 0.06, H * 0.42, '#c3e9fb');
+    iso.fR(cx, cy, 0.38, -0.27, 0.27, H * 0.06, H * 0.42, '#a7d6ee');
+    for (let i = 0; i < 6; i++) { const xa = -0.38 + i * 0.1267, xb = xa + 0.1267; iso.poly([iso.P(cx, cy, xa, 0.32, H * 0.58), iso.P(cx, cy, xb, 0.32, H * 0.58), iso.P(cx, cy, xb, 0.45, H * 0.44), iso.P(cx, cy, xa, 0.45, H * 0.44)], i % 2 ? '#ffffff' : aw); }
+    iso.boxC(cx, cy, -0.26, 0.2, 0.26, 0.29, H * 0.8, H * 1.02, aw);
+  } },
+  admin: { name: '행정 기관', h: 1.9, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k;
+    iso.boxC(cx, cy, -0.46, -0.42, 0.46, 0.42, 0, H * 0.16, '#d9d9d9');
+    iso.boxC(cx, cy, -0.38, -0.34, 0.38, 0.3, H * 0.16, H * 1.12, '#f6f4ef');
+    iso.fL(cx, cy, 0.3, -0.36, 0.36, H * 0.2, H * 0.98, '#7d93a8');
+    for (let i = 0; i < 6; i++) { const xa = -0.36 + i * 0.136; iso.fL(cx, cy, 0.3, xa, xa + 0.06, H * 0.16, H * 0.98, '#fbfaf5'); }
+    iso.fL(cx, cy, 0.3, -0.38, 0.38, H * 0.98, H * 1.12, '#ebe7dd');
+    iso.gable(cx, cy, -0.41, -0.37, 0.41, 0.33, H * 1.12, H * 0.42, 'y', '#9fb0bc', '#f4f1e8');
+  } },
+  office: { name: '회사', h: 3.8, draw(iso, cx, cy, k, v, t) {
+    const H = iso.th * k, c = iso.ctx, base = ['#5cb0e4', '#6cc6d8', '#7aa5e0'][v % 3], x0 = -0.3, y0 = -0.3, x1 = 0.3, y1 = 0.3, h = H * 3.4;
+    const P = (a, b, z) => iso.P(cx, cy, a, b, z);
+    const L = [P(x0, y1, 0), P(x1, y1, 0), P(x1, y1, h), P(x0, y1, h)];
+    let g = c.createLinearGradient(0, L[3][1], 0, L[0][1]); g.addColorStop(0, shade(base, 0.3)); g.addColorStop(1, shade(base, -0.08)); iso.poly(L, g);
+    const R = [P(x1, y1, 0), P(x1, y0, 0), P(x1, y0, h), P(x1, y1, h)];
+    g = c.createLinearGradient(0, R[3][1], 0, R[0][1]); g.addColorStop(0, shade(base, -0.05)); g.addColorStop(1, shade(base, -0.38)); iso.poly(R, g);
+    iso.quad(cx, cy, x0, y0, x1, y1, h, shade(base, 0.42));
+    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1;
+    for (let z = iso.th * 0.3; z < h; z += iso.th * 0.3) { let a = P(x0, y1, z), b = P(x1, y1, z), d = P(x1, y0, z); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.stroke(); }
+    for (const f of [-0.1, 0.1]) { let a = P(f, y1, 0), b = P(f, y1, h); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); a = P(x1, f, 0); b = P(x1, f, h); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+    iso.poly([P(x0 + 0.04, y1, h * 0.96), P(x0 + 0.2, y1, h * 0.96), P(x0 + 0.1, y1, h * 0.3), P(x0 + 0.02, y1, h * 0.3)], 'rgba(255,255,255,.2)');
+    iso.boxC(cx, cy, -0.2, -0.2, 0.2, 0.2, h, h + iso.th * 0.22, '#e0e6ec');
+    const a = P(0, 0, h + iso.th * 0.22); c.strokeStyle = '#777'; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(a[0], a[1] - iso.th * 0.6); c.stroke();
+    c.fillStyle = (Math.floor(t / 700) % 2) ? '#ff5252' : '#7a1d1d'; c.beginPath(); c.arc(a[0], a[1] - iso.th * 0.6, Math.max(1.5, iso.th * 0.05), 0, Math.PI * 2); c.fill();
+  } },
+  univ: { name: '대학교', h: 2.7, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k, c = iso.ctx;
+    iso.quad(cx, cy, -0.06, 0.18, 0.06, 0.48, 0.5, '#eadfc7');
+    iso.boxC(cx, cy, -0.44, -0.38, 0.44, 0.06, 0, H * 1.0, '#c56a50');
+    iso.winL(cx, cy, 0.06, -0.42, 0.42, H * 0.14, H * 0.86, 7, 2, '#f3e6d0');
+    iso.winR(cx, cy, 0.44, -0.36, 0.04, H * 0.14, H * 0.86, 3, 2, '#e5d3b6');
+    iso.gable(cx, cy, -0.48, -0.42, 0.48, 0.1, H * 1.0, H * 0.34, 'x', '#56636e', '#c56a50');
+    iso.boxC(cx, cy, -0.09, 0.02, 0.09, 0.2, 0, H * 2.0, '#b85d45');
+    const p = iso.P(cx, cy, 0, 0.2, H * 1.7);
+    c.beginPath(); c.arc(p[0] - iso.th * 0.04, p[1], iso.th * 0.11, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#444'; c.lineWidth = 1; c.stroke();
+    c.beginPath(); c.moveTo(p[0] - iso.th * 0.04, p[1]); c.lineTo(p[0] - iso.th * 0.04, p[1] - iso.th * 0.08); c.moveTo(p[0] - iso.th * 0.04, p[1]); c.lineTo(p[0] + iso.th * 0.02, p[1]); c.stroke();
+    iso.pyramid(cx, cy, -0.12, 0.0, 0.12, 0.23, H * 2.0, H * 0.6, '#4b5863');
+  } },
+  culture: { name: '문화 시설', h: 1.9, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k, c = iso.ctx;
+    iso.boxC(cx, cy, -0.42, -0.38, 0.42, 0.38, 0, H * 0.7, '#efe9f8');
+    iso.fL(cx, cy, 0.38, -0.36, 0.36, H * 0.08, H * 0.5, '#8e7cc3');
+    iso.fR(cx, cy, 0.42, -0.32, 0.32, H * 0.08, H * 0.5, '#7a68b0');
+    iso.fL(cx, cy, 0.38, -0.3, -0.24, H * 0.1, H * 0.66, '#ff7a45');
+    iso.fL(cx, cy, 0.38, 0.22, 0.28, H * 0.1, H * 0.66, '#ffc23a');
+    const [sx, sy] = iso.P(cx, cy, 0, 0, H * 0.7), rx = 0.7071 * 0.31 * iso.tw, ry = rx * 0.5, hd = iso.th * 0.95 * k;
+    const g = c.createRadialGradient(sx - rx * 0.35, sy - hd * 0.7, rx * 0.1, sx, sy - hd * 0.3, rx * 1.2); g.addColorStop(0, '#e6dcf7'); g.addColorStop(1, '#7e57c2');
+    c.beginPath(); c.moveTo(sx - rx, sy); c.bezierCurveTo(sx - rx, sy - hd * 1.3, sx + rx, sy - hd * 1.3, sx + rx, sy); c.ellipse(sx, sy, rx, ry, 0, 0, Math.PI, false); c.fillStyle = g; c.fill();
+    c.strokeStyle = '#5e35b1'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(sx, sy - hd * 0.97); c.lineTo(sx, sy - hd * 1.35); c.stroke();
+  } },
+  subway: { name: '지하철역', h: 1.6, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k, c = iso.ctx;
+    iso.quad(cx, cy, -0.46, -0.46, 0.46, 0.46, 0.5, '#d3d9df');
+    iso.boxC(cx, cy, -0.28, -0.22, 0.2, 0.22, 0, H * 0.5, '#e3e9ee');
+    iso.fL(cx, cy, 0.22, -0.2, 0.08, 0, H * 0.38, '#37474f');
+    iso.quad(cx, cy, -0.32, -0.26, 0.24, 0.26, H * 0.5 + 0.5, 'rgba(120,214,230,.9)');
+    const p0 = iso.P(cx, cy, 0.32, 0.3, 0), p1 = [p0[0], p0[1] - H * 1.25];
+    c.strokeStyle = '#546e7a'; c.lineWidth = 2; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
+    iso.circleSign(p1[0], p1[1] - iso.th * 0.12, iso.th * 0.22, '#1e63c8', '역');
+  } },
+  rail: { name: '도시철도역', h: 2.5, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k;
+    iso.boxC(cx, cy, -0.3, -0.05, -0.22, 0.05, 0, H * 1.2, '#c9cdd1');
+    iso.boxC(cx, cy, 0.22, -0.05, 0.3, 0.05, 0, H * 1.2, '#c9cdd1');
+    iso.boxC(cx, cy, -0.5, -0.1, 0.5, 0.1, H * 1.2, H * 1.38, '#a9afb5');
+    iso.boxC(cx, cy, 0.3, 0.12, 0.42, 0.26, 0, H * 1.38, '#e6e9ec');
+    iso.boxC(cx, cy, -0.32, -0.26, 0.32, 0.26, H * 1.38, H * 1.95, '#fff6da');
+    iso.fL(cx, cy, 0.26, -0.29, 0.29, H * 1.5, H * 1.82, '#9ccbe6');
+    iso.fR(cx, cy, 0.32, -0.22, 0.22, H * 1.5, H * 1.82, '#86b6d3');
+    iso.fL(cx, cy, 0.26, -0.32, 0.32, H * 1.38, H * 1.47, '#f2b01e');
+    iso.gable(cx, cy, -0.36, -0.3, 0.36, 0.3, H * 1.95, H * 0.32, 'x', '#f2a900', '#fff6da');
+  } },
+  park: { name: '공원', h: 1.0, draw(iso, cx, cy, k, v) {
+    iso.quad(cx, cy, -0.48, -0.48, 0.48, 0.48, 0.5, '#79cc5a');
+    iso.quad(cx, cy, -0.05, -0.48, 0.05, 0.48, 1, '#efe2c4');
+    iso.quad(cx, cy, -0.48, -0.05, 0.48, 0.05, 1, '#efe2c4');
+    iso.ell(cx, cy, 0.24, -0.24, 0.2, 1, '#d4eef9');
+    iso.ell(cx, cy, 0.24, -0.24, 0.16, 1.5, '#55b6e8');
+    iso.tree(cx, cy, -0.26, -0.24, 0.8 * k, 'round', v);
+    iso.tree(cx, cy, 0.26, 0.22, 0.85 * k, 'round', v + 1);
+    iso.tree(cx, cy, -0.24, 0.26, 0.75 * k, 'round', v + 2);
+  } },
+  hotel: { name: '한옥 숙박 시설', h: 1.6, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k;
+    iso.boxC(cx, cy, -0.44, -0.38, 0.44, 0.38, 0, H * 0.16, '#c9c4bb');
+    iso.boxC(cx, cy, -0.35, -0.29, 0.35, 0.29, H * 0.16, H * 0.72, '#f7f3ea');
+    for (const x of [-0.35, -0.12, 0.11, 0.33]) iso.fL(cx, cy, 0.29, x, x + 0.025, H * 0.16, H * 0.72, '#7a5236');
+    for (const y of [-0.29, 0, 0.27]) iso.fR(cx, cy, 0.35, y, y + 0.025, H * 0.16, H * 0.72, '#6a4630');
+    iso.fL(cx, cy, 0.29, -0.35, 0.35, H * 0.64, H * 0.72, '#7a5236');
+    iso.fL(cx, cy, 0.29, -0.08, 0.08, H * 0.28, H * 0.56, '#f1dfb8');
+    iso.hanokRoof(cx, cy, -0.5, -0.43, 0.5, 0.43, H * 0.72, H * 0.6, '#4b5560');
+  } },
+  museum: { name: '박물관', h: 1.9, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k;
+    iso.boxC(cx, cy, -0.48, -0.44, 0.48, 0.44, 0, H * 0.22, '#d9d2c5');
+    iso.boxC(cx, cy, -0.4, -0.36, 0.4, 0.36, H * 0.22, H * 0.95, '#efe8dc');
+    for (let i = 0; i < 7; i++) { const x = -0.38 + i * 0.125; iso.fL(cx, cy, 0.36, x, x + 0.03, H * 0.22, H * 0.95, '#a1887f'); }
+    iso.hanokRoof(cx, cy, -0.53, -0.47, 0.53, 0.47, H * 0.95, H * 0.72, '#3f4a52', '#2e8b6e');
+  } },
+  info: { name: '관광 안내소', h: 1.5, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k, c = iso.ctx;
+    iso.quad(cx, cy, -0.42, -0.42, 0.42, 0.42, 0.5, '#e9dfc8');
+    iso.boxC(cx, cy, -0.2, -0.18, 0.2, 0.18, 0, H * 0.62, '#fff4e2');
+    iso.fL(cx, cy, 0.18, -0.16, 0.16, H * 0.16, H * 0.48, '#a5d6f0');
+    iso.boxC(cx, cy, -0.27, -0.25, 0.27, 0.25, H * 0.62, H * 0.73, '#ff7043');
+    const p0 = iso.P(cx, cy, 0.32, 0.3, 0), p1 = [p0[0], p0[1] - H * 1.1];
+    c.strokeStyle = '#546e7a'; c.lineWidth = 2; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
+    iso.circleSign(p1[0], p1[1] - iso.th * 0.12, iso.th * 0.22, '#1e88e5', 'i');
+  } },
+  food: { name: '음식점', h: 1.4, draw(iso, cx, cy, k, v, t, fx) {
+    const H = iso.th * k, c = iso.ctx;
+    iso.boxC(cx, cy, -0.32, -0.28, 0.32, 0.28, 0, H * 0.62, '#fbe3c2');
+    iso.fL(cx, cy, 0.28, -0.26, -0.02, 0, H * 0.42, '#8d6e63');
+    iso.fL(cx, cy, 0.28, 0.06, 0.26, H * 0.2, H * 0.46, '#ffe8a8');
+    iso.hanokRoof(cx, cy, -0.43, -0.39, 0.43, 0.39, H * 0.62, H * 0.46, '#6b4f3f');
+    for (const x of [-0.24, 0.2]) { const p = iso.P(cx, cy, x, 0.39, H * 0.5); c.fillStyle = '#e53935'; c.beginPath(); c.ellipse(p[0], p[1], iso.th * 0.06, iso.th * 0.08, 0, 0, Math.PI * 2); c.fill(); }
+    if (fx) fx.push({ type: 'steam', p: iso.P(cx, cy, 0.05, -0.05, H * 1.15), s: v });
+  } }
+};
+
+/* =========================================================
+   6. 땅(타일) 그리기
+   ========================================================= */
+const isWater = c => c === 'w' || c === 'v';
+function tileAt(st, x, y) { return (x < 0 || y < 0 || x >= st.cols || y >= st.rows) ? null : st.tiles[y][x]; }
+function isBridge(st, x, y) {
+  if (tileAt(st, x, y) !== 'r') return false;
+  return (isWater(tileAt(st, x - 1, y)) && isWater(tileAt(st, x + 1, y))) || (isWater(tileAt(st, x, y - 1)) && isWater(tileAt(st, x, y + 1)));
+}
+const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+function drawGroundStatic(ctx, iso, st, x, y, cx, cy) {
+  const [hx, hy] = st.orig ? st.orig[y][x] : [x, y];
+  const c = st.tiles[y][x], th = iso.th, P = (a, b, z = 0) => iso.P(cx, cy, a, b, z);
+  const dia = [P(-0.5, -0.5), P(0.5, -0.5), P(0.5, 0.5), P(-0.5, 0.5)];
+  const bridge = c === 'r' && isBridge(st, x, y);
+  const grass = ['#86d266', '#7ecc5f', '#8bd86b'][Math.floor(hash(hx, hy, 1) * 3)];
+  let base = grass;
+  if (c === 'w' || c === 'p') base = '#3c9de4';
+  else if (c === 'v') base = '#55b4ea';
+  else if (c === 's') base = '#efd8a0';
+  else if (c === 'f') base = '#c9d96c';
+  else if (c === 'r') base = bridge ? (isWater(tileAt(st, x - 1, y)) || isWater(tileAt(st, x + 1, y)) ? (tileAt(st, x - 1, y) === 'v' ? '#55b4ea' : '#3c9de4') : (tileAt(st, x, y - 1) === 'v' ? '#55b4ea' : '#3c9de4')) : '#6e7782';
+  else if (c === 't' || c === 'm') base = hash(hx, hy, 9) > 0.5 ? '#63b04d' : '#5aa848';
+  else if (c === 'S') base = '#a3abb4';
+  else if (c === 'b') base = '#b9c0c7';
+  else if (c === 'T') base = '#e3d7bd';
+  // 섬 옆면 (디오라마 느낌)
+  const depth = th * 0.75;
+  if (y === st.rows - 1) {
+    const a = P(-0.5, 0.5), b = P(0.5, 0.5);
+    const water = isWater(c) || c === 'p' || bridge;
+    iso.poly([a, b, [b[0], b[1] + depth], [a[0], a[1] + depth]], water ? '#2f86c6' : '#8a6a4a');
+    if (!water) iso.poly([a, b, [b[0], b[1] + th * 0.14], [a[0], a[1] + th * 0.14]], shade(base, -0.28));
+    iso.poly([[a[0], a[1] + depth * 0.62], [b[0], b[1] + depth * 0.62], [b[0], b[1] + depth], [a[0], a[1] + depth]], water ? '#2672ad' : '#735638');
+  }
+  if (x === st.cols - 1) {
+    const a = P(0.5, -0.5), b = P(0.5, 0.5);
+    const water = isWater(c) || c === 'p' || bridge;
+    iso.poly([a, b, [b[0], b[1] + depth], [a[0], a[1] + depth]], water ? '#2672ad' : '#735638');
+    if (!water) iso.poly([a, b, [b[0], b[1] + th * 0.14], [a[0], a[1] + th * 0.14]], shade(base, -0.4));
+    iso.poly([[a[0], a[1] + depth * 0.62], [b[0], b[1] + depth * 0.62], [b[0], b[1] + depth], [a[0], a[1] + depth]], water ? '#1f6299' : '#5f472f');
+  }
+  iso.poly(dia, base);
+  const g = ctx;
+  if (isWater(c) || c === 'p' || bridge) {
+    // 물가 하얀 물결
+    DIRS.forEach(([dx, dy], i) => {
+      const n = tileAt(st, x + dx, y + dy);
+      if (!n || isWater(n) || isBridge(st, x + dx, y + dy)) return;
+      if (bridge && n === 'r') return;
+      const e = [[P(-0.5, -0.43), P(0.5, -0.43)], [P(0.43, -0.5), P(0.43, 0.5)], [P(-0.5, 0.43), P(0.5, 0.43)], [P(-0.43, -0.5), P(-0.43, 0.5)]][i];
+      g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = Math.max(1.5, th * 0.09); g.beginPath(); g.moveTo(e[0][0], e[0][1]); g.lineTo(e[1][0], e[1][1]); g.stroke();
+    });
+  }
+  if (bridge) {
+    const alongY = isWater(tileAt(st, x - 1, y)) && isWater(tileAt(st, x + 1, y));
+    const z = th * 0.14;
+    if (alongY) { iso.box(cx, cy, -0.33, -0.5, 0.33, 0.5, 0, z, '#7d8691', '#5f6871', '#545c64'); iso.fL(cx, cy, 0.33, -0.33, 0.33, z, z + th * 0.1, '#c7ccd1'); iso.fR(cx, cy, 0.33, -0.5, 0.5, z, z + th * 0.1, '#b4b9be'); }
+    else { iso.box(cx, cy, -0.5, -0.33, 0.5, 0.33, 0, z, '#7d8691', '#5f6871', '#545c64'); iso.fL(cx, cy, 0.33, -0.5, 0.5, z, z + th * 0.1, '#c7ccd1'); iso.fR(cx, cy, 0.5, -0.33, 0.33, z, z + th * 0.1, '#b4b9be'); }
+    g.setLineDash([th * 0.18, th * 0.14]); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = Math.max(1, th * 0.05);
+    const a = alongY ? P(0, -0.5, z) : P(-0.5, 0, z), b = alongY ? P(0, 0.5, z) : P(0.5, 0, z);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]);
+    return;
+  }
+  if (c === 'r') {
+    DIRS.forEach(([dx, dy], i) => {
+      const n = tileAt(st, x + dx, y + dy);
+      const e = [[P(-0.5, -0.5), P(0.5, -0.5)], [P(0.5, -0.5), P(0.5, 0.5)], [P(0.5, 0.5), P(-0.5, 0.5)], [P(-0.5, 0.5), P(-0.5, -0.5)]][i];
+      if (n !== 'r') { g.strokeStyle = 'rgba(230,234,238,.75)'; g.lineWidth = Math.max(1.5, th * 0.12); g.beginPath(); g.moveTo(e[0][0], e[0][1]); g.lineTo(e[1][0], e[1][1]); g.stroke(); }
+    });
+    g.setLineDash([th * 0.16, th * 0.14]); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = Math.max(1, th * 0.05);
+    DIRS.forEach(([dx, dy], i) => {
+      if (tileAt(st, x + dx, y + dy) !== 'r') return;
+      const m = [P(0, -0.5), P(0.5, 0), P(0, 0.5), P(-0.5, 0)][i], o = P(0, 0);
+      g.beginPath(); g.moveTo(o[0], o[1]); g.lineTo(m[0], m[1]); g.stroke();
+    });
+    g.setLineDash([]);
+    return;
+  }
+  if (c === 'f') {
+    g.strokeStyle = '#a8ba4c'; g.lineWidth = Math.max(1, th * 0.06);
+    for (let k = -0.36; k <= 0.37; k += 0.12) { const a = P(-0.46, k), b = P(0.46, k); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+  }
+  if (c === 'S' || c === 'b') { g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 1; iso.poly([P(-0.42, -0.42), P(0.42, -0.42), P(0.42, 0.42), P(-0.42, 0.42)], null, 'rgba(255,255,255,.3)'); }
+  if (c === 'A' || c === 'R' || c === 'C') {
+    const zc = { A: 'rgba(63,111,216,.42)', R: 'rgba(255,176,46,.5)', C: 'rgba(236,72,153,.38)' }[c];
+    iso.poly(dia, zc);
+    g.setLineDash([th * 0.12, th * 0.1]); iso.poly([P(-0.42, -0.42), P(0.42, -0.42), P(0.42, 0.42), P(-0.42, 0.42)], null, 'rgba(255,255,255,.85)', 1.5); g.setLineDash([]);
+  }
+  if ('.tmARChMB'.includes(c) || c === 'f') {
+    g.strokeStyle = 'rgba(40,100,30,.28)'; g.lineWidth = 1;
+    for (let k = 0; k < 3; k++) {
+      const p = P(hash(hx, hy, 20 + k) * 0.8 - 0.4, hash(hx, hy, 30 + k) * 0.8 - 0.4);
+      g.beginPath(); g.moveTo(p[0] - th * 0.06, p[1]); g.lineTo(p[0] - th * 0.02, p[1] - th * 0.1); g.moveTo(p[0] + th * 0.04, p[1]); g.lineTo(p[0] + th * 0.06, p[1] - th * 0.09); g.stroke();
+    }
+    if (c === '.' && hash(hx, hy, 40) > 0.86) { const p = P(hash(hx, hy, 41) * 0.6 - 0.3, hash(hx, hy, 42) * 0.6 - 0.3); g.fillStyle = hash(hx, hy, 43) > 0.5 ? '#fff7a8' : '#ffffff'; g.beginPath(); g.arc(p[0], p[1], Math.max(1.2, th * 0.05), 0, Math.PI * 2); g.fill(); }
+  }
+  iso.poly(dia, null, 'rgba(0,0,0,.05)');
+}
+function drawWaterAnim(ctx, iso, st, x, y, cx, cy, now) {
+  const [hx, hy] = st.orig ? st.orig[y][x] : [x, y];
+  const th = iso.th, P = (a, b) => iso.P(cx, cy, a, b, 0);
+  for (let k = 0; k < 2; k++) {
+    const ph = now / 1400 + hash(hx, hy, 50 + k) * 6.28, ox = Math.sin(ph) * 0.08, oy = hash(hx, hy, 60 + k) * 0.6 - 0.3, ox0 = hash(hx, hy, 70 + k) * 0.5 - 0.35;
+    const a = P(ox0 + ox, oy), b = P(ox0 + ox + 0.2, oy);
+    ctx.strokeStyle = `rgba(255,255,255,${0.22 + 0.18 * Math.sin(ph * 1.3)})`; ctx.lineWidth = Math.max(1, th * 0.06);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  }
+}
+
+/* 미리 놓인 지형지물 (숲, 산, 항구, 서울 건물, 문화유산 등) */
+function drawPreset(ctx, iso, st, x, y, c, cx, cy, now, fx) {
+  const [hx, hy] = st.orig ? st.orig[y][x] : [x, y];
+  const th = iso.th, P = (a, b, z = 0) => iso.P(cx, cy, a, b, z);
+  if (c === 't') {
+    const spots = [[-0.22, -0.14], [0.17, -0.22], [0.06, 0.16], [-0.17, 0.22], [0.25, 0.08]];
+    const pick = spots.filter((_, i) => hash(hx, hy, 80 + i) > 0.35).slice(0, 3);
+    pick.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1])).forEach((p, i) => iso.tree(cx, cy, p[0], p[1], 0.85 + hash(hx, hy, 90 + i) * 0.3, 'cone', hx * 7 + hy + i));
+  } else if (c === 'm') {
+    const H = th * (1.3 + hash(hx, hy, 5) * 1.0), pk = P(0, 0, H), l = P(-0.5, 0.5), f = P(0.5, 0.5), r = P(0.5, -0.5), bk = P(-0.5, -0.5);
+    iso.poly([r, bk, pk], '#86bd70'); iso.poly([bk, l, pk], '#79b064'); iso.poly([l, f, pk], '#6aa156'); iso.poly([f, r, pk], '#548a46');
+    const t = 0.72, L2 = [lerp(l[0], pk[0], t), lerp(l[1], pk[1], t)], F2 = [lerp(f[0], pk[0], t), lerp(f[1], pk[1], t)], R2 = [lerp(r[0], pk[0], t), lerp(r[1], pk[1], t)];
+    iso.poly([L2, F2, pk], '#b9b9ad'); iso.poly([F2, R2, pk], '#9b9b90');
+  } else if (c === 'p') {
+    iso.box(cx, cy, -0.5, -0.5, 0.5, 0.5, 0, th * 0.16, '#c6ccd2', '#9aa1a8', '#848b92');
+    const cols = ['#e53935', '#1e88e5', '#fdd835', '#43a047', '#fb8c00'];
+    const spots = [[-0.3, -0.3], [0.02, -0.32], [-0.3, 0.06]];
+    spots.forEach((s, i) => {
+      const col = cols[Math.floor(hash(hx, hy, 100 + i) * cols.length)];
+      iso.boxC(cx, cy, s[0], s[1], s[0] + 0.26, s[1] + 0.14, th * 0.16, th * 0.44, col);
+      if (hash(hx, hy, 110 + i) > 0.5) iso.boxC(cx, cy, s[0], s[1], s[0] + 0.26, s[1] + 0.14, th * 0.44, th * 0.72, cols[Math.floor(hash(hx, hy, 120 + i) * cols.length)]);
+    });
+    if (hash(hx, hy, 130) > 0.45) {
+      iso.boxC(cx, cy, 0.3, -0.36, 0.36, -0.3, th * 0.16, th * 1.7, '#ef6c00');
+      iso.boxC(cx, cy, 0.3, 0.26, 0.36, 0.32, th * 0.16, th * 1.7, '#ef6c00');
+      iso.boxC(cx, cy, 0.0, -0.4, 0.62, 0.4, th * 1.6, th * 1.76, '#f57c00');
+    }
+  } else if (c === 'h') {
+    BLD.village.draw(iso, cx, cy, 1, Math.floor(hash(hx, hy, 3) * 8));
+  } else if (c === 'S') {
+    const h1 = th * (2.0 + hash(hx, hy, 200) * 2.2), h2 = th * (1.2 + hash(hx, hy, 201) * 1.6);
+    const c1 = ['#a8b2bc', '#9aa5b0', '#b8bec6'][Math.floor(hash(hx, hy, 202) * 3)], c2 = ['#c2c8cf', '#8f9aa5', '#d0c8bd'][Math.floor(hash(hx, hy, 203) * 3)];
+    iso.boxC(cx, cy, -0.44, -0.44, -0.02, -0.02, 0, h1, c1);
+    iso.bandsL(cx, cy, -0.02, -0.42, -0.04, th * 0.15, h1 - th * 0.1, Math.round(h1 / (th * 0.36)), '#7f98ad');
+    iso.bandsR(cx, cy, -0.02, -0.42, -0.04, th * 0.15, h1 - th * 0.1, Math.round(h1 / (th * 0.36)), '#6c8498');
+    iso.boxC(cx, cy, 0.04, 0.0, 0.44, 0.42, 0, h2, c2);
+    iso.bandsL(cx, cy, 0.42, 0.06, 0.42, th * 0.15, h2 - th * 0.1, Math.round(h2 / (th * 0.36)), '#88a1b5');
+    iso.bandsR(cx, cy, 0.44, 0.02, 0.4, th * 0.15, h2 - th * 0.1, Math.round(h2 / (th * 0.36)), '#748ca0');
+  } else if (c === 'b') {
+    const h = th * (1.3 + hash(hx, hy, 210) * 1.8), col = ['#d7ccc8', '#cfd8dc', '#ffe0b2', '#c5cae9'][Math.floor(hash(hx, hy, 211) * 4)];
+    iso.boxC(cx, cy, -0.36, -0.34, 0.36, 0.34, 0, h, col);
+    iso.winL(cx, cy, 0.34, -0.33, 0.33, th * 0.14, h - th * 0.12, 4, Math.max(2, Math.round(h / (th * 0.38))), '#9fc1d9');
+    iso.winR(cx, cy, 0.36, -0.31, 0.31, th * 0.14, h - th * 0.12, 3, Math.max(2, Math.round(h / (th * 0.38))), '#88aac2');
+  } else if (c === 'M') {
+    const [sx, sy] = P(0, 0.02), rx = 0.7071 * 0.47 * iso.tw, ry = 0.7071 * 0.47 * th, H = th * 1.35;
+    ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(sx + 3, sy + 2, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    const g = ctx.createRadialGradient(sx - rx * 0.35, sy - H * 0.55, rx * 0.1, sx, sy - H * 0.2, rx * 1.15); g.addColorStop(0, '#b4e27a'); g.addColorStop(1, '#4f8f30');
+    ctx.beginPath(); ctx.moveTo(sx - rx, sy); ctx.bezierCurveTo(sx - rx, sy - H * 0.95, sx + rx, sy - H * 0.95, sx + rx, sy); ctx.ellipse(sx, sy, rx, ry, 0, 0, Math.PI, false); ctx.fillStyle = g; ctx.fill();
+  } else if (c === 'T') {
+    iso.boxC(cx, cy, -0.3, -0.3, 0.3, 0.3, 0, th * 0.12, '#d6cfc2');
+    const [sx, sy0] = P(0, 0, th * 0.12), sy = sy0, Hb = th * 2.1, rb = 0.7071 * 0.21 * iso.tw, rt = 0.7071 * 0.12 * iso.tw;
+    const g = ctx.createLinearGradient(sx - rb, 0, sx + rb, 0); g.addColorStop(0, '#eadfcb'); g.addColorStop(0.5, '#d8c8ab'); g.addColorStop(1, '#a8957a');
+    ctx.beginPath(); ctx.moveTo(sx - rb, sy); ctx.quadraticCurveTo(sx - rt * 0.95, sy - Hb * 0.4, sx - rt, sy - Hb); ctx.lineTo(sx + rt, sy - Hb); ctx.quadraticCurveTo(sx + rt * 0.95, sy - Hb * 0.4, sx + rb, sy); ctx.ellipse(sx, sy, rb, rb * 0.5, 0, 0, Math.PI, false); ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = 'rgba(90,70,50,.28)'; ctx.lineWidth = 1;
+    for (let i = 1; i < 10; i++) { const tt = i / 10, z = Hb * tt, r = lerp(rb, rt, Math.pow(tt, 0.55)); ctx.beginPath(); ctx.ellipse(sx, sy - z, r, r * 0.5, 0, 0, Math.PI, false); ctx.stroke(); }
+    ctx.fillStyle = '#4e3b2a'; ctx.fillRect(sx - rt * 0.55, sy - Hb * 0.62, rt * 0.6, Hb * 0.13);
+    iso.boxC(cx, cy, -0.14, -0.14, 0.14, 0.14, th * 0.12 + Hb, th * 0.12 + Hb + th * 0.12, '#cfc2ad');
+    iso.quad(cx, cy, -0.08, -0.08, 0.08, 0.08, th * 0.12 + Hb + th * 0.12 + 0.5, '#6d5b48');
+  } else if (c === 'B') {
+    iso.boxC(cx, cy, -0.48, -0.44, 0.48, 0.44, 0, th * 0.45, '#cfc8bc');
+    for (let i = 1; i < 4; i++) iso.fL(cx, cy, 0.44, -0.48, 0.48, th * 0.45 * i / 4 - 0.6, th * 0.45 * i / 4 + 0.6, 'rgba(0,0,0,.12)');
+    iso.fL(cx, cy, 0.44, -0.1, 0.1, 0, th * 0.45, '#e6e0d4');
+    iso.boxC(cx, cy, -0.32, -0.25, 0.32, 0.25, th * 0.45, th * 1.08, '#a8392b');
+    for (const x of [-0.3, -0.1, 0.1, 0.28]) iso.fL(cx, cy, 0.25, x, x + 0.03, th * 0.45, th * 1.08, '#d8a35a');
+    iso.fL(cx, cy, 0.25, -0.32, 0.32, th * 0.96, th * 1.08, '#2e7d6b');
+    iso.hanokRoof(cx, cy, -0.5, -0.42, 0.5, 0.42, th * 1.08, th * 0.75, '#4f5b62', '#2e8b6e');
+  }
+}
+
+/* =========================================================
+   7. 장면(월드) 렌더링
+   ========================================================= */
+function computeView(W, H, st, topK = 3.2, yOffset = 0, hFrac = 1) {
+  const N = st.cols + st.rows, avail = H * hFrac;
+  const twW = W * 0.95 / (N / 2), twH = avail * 0.96 / ((N / 2 + topK + 0.9) / 2);
+  const tw = Math.min(twW, twH), th = tw / 2, total = (N / 2 + topK + 0.9) * th;
+  return { W, H, tw, th, ox: W / 2 - (st.cols - st.rows) * tw / 4, oy: yOffset + (avail - total) / 2 + topK * th + th / 2 };
+}
+const tc = (V, x, y) => [V.ox + (x - y) * V.tw / 2, V.oy + (x + y) * V.th / 2];
+function screenToTile(V, px, py) {
+  const dx = px - V.ox, dy = py - V.oy;
+  return [Math.round((dx / (V.tw / 2) + dy / (V.th / 2)) / 2), Math.round((dy / (V.th / 2) - dx / (V.tw / 2)) / 2)];
+}
+function buildGroundCache(st, V0) {
+  const tw = V0.tw, th = tw / 2, N0 = st.cols + st.rows, pad = tw;
+  const V = { tw, th, ox: st.rows * tw / 2 + pad, oy: th / 2 + pad, W: N0 * tw / 2 + pad * 2, H: N0 * th / 2 + th * 5 + pad * 2 };
+  const dpr = Math.min(DPR, 4000 / V.W, 4000 / V.H);
+  const cv = document.createElement('canvas'); cv.width = Math.ceil(V.W * dpr); cv.height = Math.ceil(V.H * dpr);
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const iso = new Iso(ctx, V.tw);
+  const N = st.cols + st.rows, [bx, by] = tc(V, (st.cols - 1) / 2, (st.rows - 1) / 2);
+  const g = ctx.createRadialGradient(bx, by + V.th * 2, 10, bx, by + V.th * 2, N * V.tw / 3.2);
+  g.addColorStop(0, 'rgba(20,50,80,.22)'); g.addColorStop(1, 'rgba(20,50,80,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(bx, by + V.th * 2.2, N * V.tw / 3.2, N * V.th / 2.6, 0, 0, Math.PI * 2); ctx.fill();
+  for (let d = 0; d <= N - 2; d++) for (let x = 0; x < st.cols; x++) { const y = d - x; if (y < 0 || y >= st.rows) continue; const [cx, cy] = tc(V, x, y); drawGroundStatic(ctx, iso, st, x, y, cx, cy); }
+  st.ground = { cv, key: tw.toFixed(3), L: V };
+}
+function drawWorld(ctx, iso, st, V, now, opts = {}) {
+  ctx.clearRect(0, 0, V.W, V.H);
+  if (!st.ground || st.ground.key !== V.tw.toFixed(3)) buildGroundCache(st, V);
+  const L = st.ground.L; ctx.drawImage(st.ground.cv, V.ox - L.ox, V.oy - L.oy, L.W, L.H);
+  for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) {
+    const c = st.tiles[y][x]; if ((isWater(c) || c === 'p') && !isBridge(st, x, y)) { const [cx, cy] = tc(V, x, y); drawWaterAnim(ctx, iso, st, x, y, cx, cy, now); }
+  }
+  if (!opts.demo) drawHighlights(ctx, iso, st, V, now);
+  const objs = [], fx = [];
+  for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) {
+    const c = st.tiles[y][x];
+    if ('tmphSbMTB'.includes(c)) objs.push({ d: x + y, f: () => { const [cx, cy] = tc(V, x, y); drawPreset(ctx, iso, st, x, y, c, cx, cy, now, fx); } });
+    const b = st.bld[y][x];
+    if (b) objs.push({ d: x + y + 0.01, f: () => drawBuilding(ctx, iso, st, V, b, now, fx) });
+  }
+  for (const car of st.cars) objs.push({ d: car.fx + car.fy + 0.03, f: () => drawCar(ctx, iso, V, car) });
+  objs.sort((a, b) => a.d - b.d);
+  for (const o of objs) o.f();
+  drawFx(ctx, iso, fx, now);
+  if (st.ch && st.ch.overlay) st.ch.overlay(ctx, iso, st, V, now);
+  drawParts(ctx, iso, st, V, now);
+}
+function drawBuilding(ctx, iso, st, V, b, now, fx) {
+  const [cx, cy] = tc(V, b.x, b.y), age = now - b.t0, g = clamp(age / 650, 0, 1), k = g < 1 ? Math.max(0.03, easeOutBack(g)) : 1;
+  if (b.glow) iso.ell(cx, cy, 0, 0, 0.5, 0, `rgba(255,196,40,${0.3 + 0.15 * Math.sin(now / 280)})`);
+  if (b.warn) iso.ell(cx, cy, 0, 0, 0.5, 0, `rgba(239,68,68,${0.35 + 0.2 * Math.sin(now / 200)})`);
+  BLD[b.id].draw(iso, cx, cy, k, b.v, now, fx, b);
+}
+function drawFx(ctx, iso, fx, now) {
+  for (const e of fx) {
+    const [x, y] = e.p, tw = iso.tw, th = iso.th;
+    if (e.type === 'smoke' || e.type === 'steam') {
+      const n = e.type === 'smoke' ? 4 : 3, spd = e.type === 'smoke' ? 1800 : 1300;
+      for (let i = 0; i < n; i++) {
+        const ph = ((now / spd) + i / n + (e.s || 0) * 0.37) % 1;
+        const px = x + ph * tw * (e.type === 'smoke' ? 0.25 : 0.08) + Math.sin(now / 500 + i) * tw * 0.02, py = y - ph * th * (e.type === 'smoke' ? 1.8 : 1.0);
+        const r = tw * (e.type === 'smoke' ? 0.045 + ph * 0.09 : 0.03 + ph * 0.04);
+        ctx.fillStyle = e.type === 'smoke' ? `rgba(228,228,234,${0.55 * (1 - ph)})` : `rgba(255,255,255,${0.5 * (1 - ph)})`;
+        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (e.type === 'flare') {
+      const r = th * 0.16 * (0.85 + 0.25 * Math.sin(now / 70));
+      const g = ctx.createRadialGradient(x, y - r * 0.6, 1, x, y - r * 0.6, r * 1.6); g.addColorStop(0, 'rgba(255,245,160,1)'); g.addColorStop(0.5, 'rgba(255,150,40,.85)'); g.addColorStop(1, 'rgba(255,90,20,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y - r * 0.6, r, r * 1.5, 0, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+}
+const CAR_COLORS = ['#e53935', '#1e88e5', '#fdd835', '#ffffff', '#43a047', '#8e24aa', '#fb8c00', '#546e7a', '#26c6da'];
+function drawCar(ctx, iso, V, car) {
+  const dx = car.nx - car.x, dy = car.ny - car.y;
+  const lx = -dy * 0.15, ly = dx * 0.15;
+  const [cx, cy] = tc(V, car.fx + lx, car.fy + ly);
+  const along = dx !== 0, z0 = iso.th * (car.bridge ? 0.14 : 0);
+  const x0 = along ? -0.15 : -0.08, x1 = along ? 0.15 : 0.08, y0 = along ? -0.08 : -0.15, y1 = along ? 0.08 : 0.15;
+  iso.ell(cx, cy, 0, 0, 0.16, z0, 'rgba(0,0,0,.18)');
+  if (car.bus) { const bx0 = along ? -0.24 : -0.09, bx1 = along ? 0.24 : 0.09, by0 = along ? -0.09 : -0.24, by1 = along ? 0.09 : 0.24; iso.boxC(cx, cy, bx0, by0, bx1, by1, z0 + iso.th * 0.04, z0 + iso.th * 0.32, car.col); iso.box(cx, cy, bx0 + 0.02, by0 + 0.02, bx1 - 0.02, by1 - 0.02, z0 + iso.th * 0.32, z0 + iso.th * 0.34, '#fafafa', '#ddd', '#ccc'); return; }
+  iso.boxC(cx, cy, x0, y0, x1, y1, z0 + iso.th * 0.04, z0 + iso.th * 0.16, car.col);
+  iso.box(cx, cy, x0 * 0.55, y0 * 0.75, x1 * 0.55, y1 * 0.75, z0 + iso.th * 0.16, z0 + iso.th * 0.25, '#cfe8f7', '#9cc7e2', '#7fb1d1');
+}
+function updateCars(st, dt) {
+  if (!st || !st.roads || st.roads.length < 2) return;
+  const target = Math.min(28, Math.round(st.ch && st.ch.cars ? st.ch.cars(st) : 10));
+  if (st.cars.length < target && Math.random() < 0.05) spawnCar(st);
+  if (st.cars.length > target && Math.random() < 0.05) st.cars.shift();
+  for (const car of st.cars) {
+    car.t += dt / 1000 * car.speed;
+    while (car.t >= 1) {
+      car.t -= 1; const px = car.x, py = car.y; car.x = car.nx; car.y = car.ny;
+      const opts = DIRS.map(([a, b]) => [car.x + a, car.y + b]).filter(([a, b]) => tileAt(st, a, b) === 'r' && !(a === px && b === py));
+      const nxt = opts.length ? opts[Math.floor(Math.random() * opts.length)] : [px, py];
+      car.nx = nxt[0]; car.ny = nxt[1];
+    }
+    car.fx = lerp(car.x, car.nx, car.t); car.fy = lerp(car.y, car.ny, car.t);
+    car.bridge = isBridge(st, Math.round(car.fx), Math.round(car.fy));
+  }
+}
+function spawnCar(st) {
+  const [x, y] = st.roads[Math.floor(Math.random() * st.roads.length)];
+  const opts = DIRS.map(([a, b]) => [x + a, y + b]).filter(([a, b]) => tileAt(st, a, b) === 'r');
+  if (!opts.length) return;
+  const n = opts[Math.floor(Math.random() * opts.length)];
+  st.cars.push({ x, y, nx: n[0], ny: n[1], t: Math.random(), fx: x, fy: y, speed: 0.55 + Math.random() * 0.5, col: CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)], bus: st.ch && st.ch.key === 'gyeongju' && Math.random() < 0.35 });
+}
+
+/* 떠오르는 글자, 먼지 */
+function floatText(st, x, y, text, color, zK = 1.6) { if (st.parts.filter(p => p.kind === 'text').length > 30) return; st.parts.push({ kind: 'text', x, y, zK, text, color, age: 0, life: 1500 }); }
+function dust(st, x, y) { for (let i = 0; i < 12; i++) { const a = Math.random() * Math.PI * 2; st.parts.push({ kind: 'dust', x, y, ox: Math.cos(a) * 0.1, oy: Math.sin(a) * 0.1, vx: Math.cos(a) * 0.5, vy: Math.sin(a) * 0.5, age: 0, life: 650 + Math.random() * 300 }); } }
+function updateParts(st, dt) { for (const p of st.parts) p.age += dt; st.parts = st.parts.filter(p => p.age < p.life); }
+function drawParts(ctx, iso, st, V, now) {
+  for (const p of st.parts) {
+    const t = p.age / p.life;
+    if (p.kind === 'dust') {
+      const fx = p.x + p.ox + p.vx * t * 0.6, fy = p.y + p.oy + p.vy * t * 0.6, [sx, sy] = tc(V, fx, fy);
+      ctx.fillStyle = `rgba(214,190,150,${0.7 * (1 - t)})`; ctx.beginPath(); ctx.arc(sx, sy - V.th * 0.15 - t * V.th * 0.5, V.th * (0.08 + t * 0.18), 0, Math.PI * 2); ctx.fill();
+    } else {
+      const [sx, sy] = tc(V, p.x, p.y), y = sy - p.zK * V.th - t * V.th * 1.3, a = 1 - t * t;
+      ctx.font = `${Math.round(Math.max(13, V.th * 0.6))}px Jua, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.strokeText(p.text, sx, y);
+      ctx.globalAlpha = a; ctx.fillStyle = p.color; ctx.fillText(p.text, sx, y); ctx.globalAlpha = 1;
+    }
+  }
+}
+
+/* =========================================================
+   8. 다섯 개의 장 (PPT 학습 내용 반영)
+   ========================================================= */
+const TYPE = {
+  industrial:    { name: '공업 도시', color: '#e0703a', icon: 'factory' },
+  comprehensive: { name: '종합 도시', color: '#8e5bd6', icon: 'office' },
+  newtown:       { name: '신도시',    color: '#22a35f', icon: 'aptc' },
+  planned:       { name: '계획 도시', color: '#3f6fd8', icon: 'gov' },
+  tourism:       { name: '관광 도시', color: '#e09c12', icon: 'hotel' }
+};
+function growPop(st, target, cap) {
+  if (st.pop < target) st.pop = Math.min(target, st.pop + Math.max(3, Math.round((target - st.pop) * 0.1)));
+  else if (st.pop > target) st.pop = Math.max(target, st.pop - Math.max(1, Math.round((st.pop - target) * 0.06)));
+  if (cap !== undefined) st.pop = Math.min(st.pop, cap);
+}
+function approach(cur, target, rate = 0.35) { const d = target - cur; if (d === 0) return cur; return cur + (d > 0 ? Math.max(1, Math.ceil(d * rate)) : Math.min(-1, Math.floor(d * rate))); }
+function tilesOf(st, chars) { const out = []; for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) if (chars.includes(st.tiles[y][x])) out.push([x, y]); return out; }
+const minDist = (list, x, y) => list.reduce((m, [a, b]) => Math.min(m, cheb(a, b, x, y)), 99);
+const countB = (st, id) => st.buildings.filter(b => b.id === id).length;
+
+const CHAPTERS = [
+/* ---------------- 훈련 1: 울산 · 공업 도시 ---------------- */
+{
+  id: 1, key: 'ulsan', era: '1970년대', next: '일자리를 찾아 사람들이 도시로, 특히 서울로 몰려요', type: 'industrial', city: '울산', year: 1970, month: 3,
+  title: '바다 옆에 공장을 세워라!', sub: '1970년대 울산 · 공업 도시', lonlat: [129.31, 35.54], label: [16, 16, 'start'],
+  goalText: '인구 500명 · 생산량 40',
+  map: [
+    'ttt....r..ww',
+    'tt.....r.sww',
+    't......r.sww',
+    '.......r.pww',
+    'rrrrrrrr..pw',
+    '.......r..pw',
+    'vvvvvvvrvvvw',
+    '..h....r..sw',
+    '.hh....r.pww',
+    '.......r.pww',
+    'tt.....r.sww',
+    'ttt....r..ww'
+  ],
+  startMoney: 800, startPop: 40, buildable: '.s',
+  palette: [
+    { id: 'house', cost: 150, desc: '60명이 살 수 있는 집' },
+    { id: 'factory', cost: 300, desc: '일자리 60 · 생산 +2<br>항구 근처면 2배!' },
+    { id: 'refinery', cost: 700, desc: '항구 바로 옆만<br>일자리 100 · 생산 +8' },
+    { id: 'shipyard', cost: 600, desc: '바닷가만<br>일자리 80 · 생산 +6' }
+  ],
+  goals: [{ key: 'pop', label: '👥 인구', target: 500, dir: 'up', unit: '명' }, { key: 'prod', label: '🏭 공업 생산량', target: 40, dir: 'up', unit: '/초' }],
+  init(st) { st.ports = tilesOf(st, 'p'); st.villageCap = tilesOf(st, 'h').length * 20; st.m = { prod: 0, jobs: 0, cap: st.villageCap, wf: 1 }; },
+  portDist(st, x, y) { return minDist(st.ports, x, y); },
+  seaAdj(st, x, y) { return DIRS.some(([a, b]) => tileAt(st, x + a, y + b) === 'w'); },
+  hint(st, id, x, y) {
+    if (id === 'factory') return this.portDist(st, x, y) <= 2 ? 'bonus' : 'ok';
+    if (id === 'refinery') return this.portDist(st, x, y) <= 1 ? 'bonus' : null;
+    if (id === 'shipyard') return this.seaAdj(st, x, y) ? 'ok' : null;
+    return 'ok';
+  },
+  reason(st, id) {
+    if (id === 'refinery') return '정유 공장은 배로 들여온 원유를 써야 해서 <b>항구 바로 옆</b>에만 지을 수 있어요.';
+    if (id === 'shipyard') return '조선소는 다 만든 배를 바다에 띄워야 해서 <b>바다와 맞닿은 땅</b>에만 지을 수 있어요.';
+  },
+  onPlace(st, b) { if (b.id === 'factory') { b.glow = this.portDist(st, b.x, b.y) <= 2; tip(b.glow ? 'portBonus' : 'farFactory', true); } },
+  tick(st) {
+    let jobs = 0, base = 0, cap = st.villageCap;
+    for (const b of st.buildings) {
+      if (b.id === 'house') cap += 60;
+      if (b.id === 'factory') { jobs += 60; b.p = b.glow ? 4 : 2; }
+      if (b.id === 'refinery') { jobs += 100; b.p = 8; }
+      if (b.id === 'shipyard') { jobs += 80; b.p = 6; }
+    }
+    const wf = jobs > 0 ? Math.min(1, st.pop / jobs) : 1;
+    let prod = 0;
+    for (const b of st.buildings) { b.inc = b.p ? Math.round(b.p * wf * 2) : 0; prod += (b.p || 0) * wf; }
+    growPop(st, Math.min(cap, jobs + 40), cap);
+    st.m = Object.assign(st.m, { jobs, cap, wf, prod: Math.round(prod * 10) / 10 });
+    st.income = Math.round(prod * 2 + st.pop * 0.04);
+  },
+  val(st, key) { return key === 'pop' ? st.pop : st.m.prod; },
+  tips(st) {
+    if (st.m.jobs > 0 && st.pop < st.m.jobs * 0.85 && st.pop >= st.m.cap - 5) return 'needHouse';
+    if (st.pop >= st.m.jobs + 35 && st.m.cap > st.pop + 30) return 'needJobs';
+    return null;
+  },
+  tipText: {
+    start: '항구(컨테이너가 쌓인 곳) 가까이에 공장을 지어 보세요. 공장을 고르면 <b>황금색으로 빛나는 땅</b>이 보여요!',
+    selfactory: '황금색 땅은 항구에서 2칸 이내예요. 여기에 지으면 원료와 제품을 배로 옮기기 쉬워서 <b>생산량이 2배</b>!',
+    selrefinery: '정유 공장은 배로 들여온 원유(석유)를 걸러서 여러 제품의 원료를 만드는 곳이에요. <b>항구 바로 옆</b>에만 지을 수 있어요.',
+    selshipyard: '조선소는 커다란 배를 만드는 곳이에요. <b>바다와 맞닿은 땅</b>에만 지을 수 있어요.',
+    selhouse: '공장에서 일할 사람들이 살 집이에요. <b>일자리가 있어야</b> 사람들이 이사 와요.',
+    portBonus: '좋아요! 항구 가까이라서 운반이 편리해요. <b>생산량 2배!</b> ⚓',
+    farFactory: '이 공장은 항구에서 멀어서 원료를 옮기기 불편해요. <b>생산량이 절반</b>이에요.',
+    needHouse: '공장에 일할 사람이 부족해요! <b>주택</b>을 지으면 일자리를 찾아 사람들이 모여들어요.',
+    needJobs: '집은 남는데 일자리가 부족해요. 사람들은 <b>일자리가 있는 곳</b>으로 모여요. 공장을 더 지어 보세요!'
+  },
+  extra(st) {
+    const glow = st.buildings.filter(b => b.id === 'factory' && b.glow).length, fac = countB(st, 'factory');
+    return `<h4>🏭 산업 단지 현황</h4>
+      ${capBlock('🏠', '현재 인구 / 살 수 있는 사람', st.pop, st.m.cap, '명', 500, '⚠️ 집이 꽉 찼어요! <b>집을 더 지어야</b> 인구가 늘어요.', r => `빈집이 ${fmt(r)}명분 남았어요.`)}
+      <div class="stat"><span>💼 일자리</span><b>${fmt(st.m.jobs)}개</b></div>
+      <div class="stat"><span>⚙️ 공장 가동률</span><b>${Math.round(st.m.wf * 100)}%</b></div>
+      <div class="bar" style="margin:4px 0 6px"><i style="width:${Math.round(st.m.wf * 100)}%;background:${st.m.wf < 0.7 ? '#ef5350' : '#26a69a'}"></i></div>
+      <div class="stat"><span>⚓ 항구 근처 공장</span><b>${glow} / ${fac}</b></div>`;
+  },
+  cars(st) { return 3 + st.pop / 45; },
+  intro: [
+    { who: 'instructor', text: '**훈련 1**, 시뮬레이터를 **1970년대 울산**에 맞췄어요. {name} 교육생, 지금부터 이 도시의 계획가는 바로 여러분이에요. 먼저 그 시절 바닷가 마을 주민의 이야기를 들어 볼까요?' },
+    { who: 'fisher', mood: 'surprised', text: '허허, 우리 마을은 고기 잡는 조용한 바닷가 마을이라네. 정말 여기에 공장이 들어선다는 겐가?' },
+    { who: 'instructor', text: '네, 할아버지. 1970년대부터 우리나라는 곳곳에 **산업 단지**를 건설했어요. 울산은 바다를 끼고 있어서 큰 배가 드나드는 **항구**를 만들기 좋았죠.' },
+    { who: 'instructor', text: '그럼 공장은 어디에 지어야 할까요? 건설 현장을 맡은 반장님의 의견을 들어 봐요.' },
+    { who: 'foreman', text: '공장은 무조건 **항구 가까이**에 지어야 합니다! 배로 원료를 들여오고, 만든 제품을 다시 배에 실어 보내야 하니까요.' },
+    { who: 'instructor', text: '공장이 생기면 **일자리를 구하러 사람들이 모여들** 거예요. 그 사람들이 살 주택도 함께 지어 주세요.' },
+    { who: 'instructor', text: '목표는 **인구 500명, 공업 생산량 초당 40**! 아래에서 건물을 고르고, 지도의 땅을 눌러 지어 보세요.' }
+  ],
+  outro: [
+    { who: 'instructor', text: '훈련 성공이에요! 시뮬레이션 속 사람들의 반응을 들어 볼까요?' },
+    { who: 'foreman', text: '해냈습니다! 항구를 따라 공장들이 쭉 들어섰어요!' },
+    { who: 'fisher', text: '조용하던 어촌이 일자리를 찾아온 사람들로 북적이는 도시가 되었구먼!' },
+    { who: 'instructor', text: '울산은 **항구**를 중심으로 산업 단지가 들어서면서 사람들이 모여드는 도시가 되었어요. 이처럼 **항구 주변에 산업 단지를 건설하며 발달한 도시**를 **공업 도시**라고 해요.' },
+    { who: 'instructor', text: '울산과 비슷한 공업 도시로는 **여수**(석유 화학), **포항**(제철), **창원**(기계), **거제**(조선)가 있어요. 모두 바다를 끼고 있다는 공통점이 있죠.' },
+    { who: 'instructor', text: '그런데 이 무렵, 일자리를 찾아 **사람들이 시골에서 도시로**, 특히 **서울로** 몰려들기 시작했어요. 다음 훈련은 **1980년대 서울**이에요.' }
+  ],
+  learn: {
+    def: '항구 주변에 산업 단지를 건설하며 발달한 도시',
+    examples: [['울산', '자동차·조선·석유 화학'], ['여수', '정유 공장 · 석유 화학'], ['포항', '제철소 · 제철 공업'], ['창원', '기계 공업'], ['거제', '조선소 · 조선 공업']],
+    note: '공업 도시는 대부분 바다를 끼고 있어요. 배로 원료와 제품을 운반하기 편리하도록 항구를 중심으로 산업 단지가 만들어졌기 때문이에요.'
+  },
+  related: [['여수', 127.66, 34.76, 8, 4], ['포항', 129.34, 36.02, 9, -4], ['창원', 128.68, 35.23, -8, 4, 'end'], ['거제', 128.62, 34.88, -8, 10, 'end']],
+  tileInfo: { p: '⚓ 항구: 배가 드나들며 원료와 제품을 싣고 내리는 곳이에요.', h: '🏠 원래 있던 어촌 마을이에요.', v: '🌊 태화강이 바다로 흘러가요.', w: '🌊 넓은 바다예요. 큰 배가 드나들 수 있어요.' }
+},
+/* ---------------- 훈련 2: 서울 · 종합 도시 ---------------- */
+{
+  id: 2, key: 'seoul', era: '1980년대', next: '사람이 너무 많아져 집 부족·교통 혼잡·환경 오염', type: 'comprehensive', city: '서울', year: 1985, month: 3,
+  title: '모든 기능이 골고루 발달한 도시를 만들어라!', sub: '1980년대 서울 · 종합 도시', lonlat: [126.98, 37.57], label: [16, -6, 'start'],
+  goalText: '네 가지 기능 60 · 교통 40',
+  map: [
+    'mmmmtt..ttmm',
+    'mt........tm',
+    '...b..r..b..',
+    'rrrrrrrrrrrr',
+    '..b.rtt.rb..',
+    '....rtt.r...',
+    'vvvvrvvvrvvv',
+    'vvvvrvvvrvvv',
+    '....r...r...',
+    'rrrrrrrrrrrr',
+    '..b.......b.',
+    't..........t'
+  ],
+  startMoney: 1000, startPop: 800, buildable: '.',
+  palette: [
+    { id: 'admin', cost: 350, desc: '정치·행정 +20' },
+    { id: 'office', cost: 350, desc: '경제 +20<br>수입 +16/초' },
+    { id: 'univ', cost: 350, desc: '교육 +20' },
+    { id: 'culture', cost: 350, desc: '문화 +20<br>(공연장·박물관)' },
+    { id: 'subway', cost: 300, desc: '교통 +20<br>주변 2칸 효과 1.5배' }
+  ],
+  goals: [
+    { key: 'gov', label: '🏛️ 정치·행정', target: 60, dir: 'up' }, { key: 'eco', label: '💼 경제', target: 60, dir: 'up' },
+    { key: 'edu', label: '🎓 교육', target: 60, dir: 'up' }, { key: 'cul', label: '🎭 문화', target: 60, dir: 'up' },
+    { key: 'tra', label: '🚇 교통', target: 40, dir: 'up' }
+  ],
+  meterOf: { admin: 'gov', office: 'eco', univ: 'edu', culture: 'cul', subway: 'tra' },
+  init(st) { st.m = { gov: 0, eco: 0, edu: 0, cul: 0, tra: 0 }; },
+  nearStation(st, x, y) { return st.buildings.some(b => b.id === 'subway' && cheb(b.x, b.y, x, y) <= 2); },
+  hint(st, id, x, y) { return id !== 'subway' && this.nearStation(st, x, y) ? 'bonus' : 'ok'; },
+  onPlace(st, b) { if (b.id !== 'subway' && this.nearStation(st, b.x, b.y)) tip('stationBonus', true); },
+  tick(st) {
+    const m = { gov: 0, eco: 0, edu: 0, cul: 0, tra: 0 }; let inc = 8;
+    for (const b of st.buildings) {
+      const near = b.id !== 'subway' && this.nearStation(st, b.x, b.y);
+      b.glow = near; m[this.meterOf[b.id]] += near ? 30 : 20;
+      b.inc = b.id === 'office' ? 16 : (b.id === 'subway' ? 0 : 4); inc += b.inc;
+    }
+    st.m = m;
+    st.pop = approach(st.pop, 800 + st.buildings.length * 150, 0.2);
+    st.income = inc;
+  },
+  val(st, key) { return st.m[key]; },
+  tips(st) {
+    const v = [st.m.gov, st.m.eco, st.m.edu, st.m.cul], mx = Math.max(...v), mn = Math.min(...v);
+    if (mx >= 60 && mn <= 20) return 'imbalance';
+    if (st.m.tra === 0 && st.buildings.length >= 3) return 'needSubway';
+    return null;
+  },
+  tipText: {
+    start: '<b>오각형 그래프</b>를 보세요. 다섯 가지 기능을 골고루 키워서 그래프를 크고 둥글게 만들어 봐요!',
+    seladmin: '정부 기관과 시청 같은 행정 기관이 모이면 <b>정치·행정의 중심지</b>가 돼요.',
+    seloffice: '회사가 모이면 <b>경제의 중심지</b>가 되고, 도시의 수입도 늘어요.',
+    seluniv: '대학교가 많으면 <b>교육의 중심지</b>가 돼요.',
+    selculture: '공연장, 박물관 같은 문화 시설은 <b>문화의 중심지</b>를 만들어요.',
+    selsubway: '지하철역 주변 2칸(<b>황금색 땅</b>)에 다른 건물을 지으면 사람들이 오가기 편해서 효과가 1.5배예요!',
+    stationBonus: '지하철역 근처라 <b>효과 1.5배!</b> 교통이 편리한 곳에 사람과 기능이 모여요. 🚇',
+    imbalance: '한 가지 기능만 너무 많이 발달했어요! 종합 도시는 <b>정치·경제·교육·문화가 골고루</b> 발달해야 해요.',
+    needSubway: '대도시에는 사람들이 편리하게 오갈 수 있는 <b>교통</b>이 꼭 필요해요. 지하철역을 지어 보세요!'
+  },
+  extra(st) { return `<h4>🔷 도시 기능 균형 그래프</h4><canvas id="radar" style="width:100%;height:190px"></canvas><div style="font-size:12.5px;color:var(--muted);text-align:center">점선 = 목표 · 색칠 = 지금 우리 도시</div>`; },
+  afterExtra(st) { drawRadar(st); },
+  cars(st) { return 8 + st.buildings.length * 0.8; },
+  intro: [
+    { who: 'instructor', text: '**훈련 2**, **1980년대 서울**이에요. 전국에서 일자리와 배움을 찾아 사람들이 서울로 모여들었어요. 당시 서울 시장님은 어떤 도시를 바랐는지 들어 볼까요?' },
+    { who: 'mayor', text: '어서 오세요. 사람이 많아진 서울은 이제 한 가지 일만 하는 도시가 아니랍니다.' },
+    { who: 'mayor', text: '**정치·경제·교육·문화의 중심지** 역할을 하고, 여러 도시의 다양한 특성을 모두 갖추어야 하지요.' },
+    { who: 'instructor', text: '시장님 말씀대로 행정 기관, 회사, 대학교, 문화 시설, 지하철역을 **골고루** 지어 보세요. 지하철역 근처에 지으면 효과가 1.5배예요!' },
+    { who: 'instructor', text: '오각형 그래프가 크고 둥글어질수록 골고루 발달한 거예요. 목표는 **네 가지 기능 60 이상, 교통 40 이상**!' }
+  ],
+  outro: [
+    { who: 'instructor', text: '목표 달성! 시장님께 결과를 보고해 볼까요?' },
+    { who: 'mayor', text: '정치, 경제, 교육, 문화, 교통이 모두 골고루 발달했군요. 훌륭합니다!' },
+    { who: 'instructor', text: '서울은 사람들이 모여들면서 **정치·경제·교육·문화**가 모두 발달한 우리나라의 중심 도시가 되었어요. 이렇게 **정치·경제·교육·문화의 중심지 역할을 하는 도시**를 **종합 도시**라고 해요.' },
+    { who: 'instructor', text: '서울과 비슷한 종합 도시로는 대학교와 연구소가 모인 과학 연구 도시 **대전**, 큰 항구를 중심으로 발달한 우리나라 제2의 도시 **부산**이 있어요. **대구**와 **울산**도 주변 지역의 중심지 역할을 하는 대도시예요.' },
+    { who: 'instructor', mood: 'sad', text: '하지만 서울에 사람이 너무 많아지자 **집이 부족하고, 길이 막히고, 공기가 탁해지는** 문제가 생겼어요. 다음 훈련에서 이 문제를 풀어 봐요.' }
+  ],
+  learn: {
+    def: '정치·경제·교육·문화의 중심지 역할을 하는 도시',
+    examples: [['서울', '우리나라의 수도 · 산업·행정·교통의 중심지'], ['대전', '대학교와 연구소가 모인 과학 연구 도시'], ['부산', '큰 항구를 중심으로 발달한 제2의 도시'], ['대구·울산', '주변 지역의 중심지 역할을 하는 대도시']],
+    note: '크게 발달한 대도시는 여러 도시의 다양한 특성을 모두 갖고 있어요.'
+  },
+  related: [['대전', 127.38, 36.35, -8, 12, 'end'], ['부산', 129.07, 35.18, 8, 14], ['대구', 128.6, 35.87, -8, 4, 'end']],
+  tileInfo: { v: '🌊 서울 한가운데를 흐르는 한강이에요.', m: '⛰️ 서울을 둘러싼 산이에요.', t: '🌳 도심 속 산과 숲이에요.', b: '🏢 원래 있던 건물이에요.' }
+},
+/* ---------------- 훈련 3: 김포 · 신도시 ---------------- */
+{
+  id: 3, key: 'gimpo', era: '2000년대', next: '신도시도 수도권 안, 수도권 집중은 계속돼요', type: 'newtown', city: '김포', year: 2008, month: 4,
+  title: '서울의 문제를 신도시로 해결하라!', sub: '2000년대 김포 한강 신도시 · 신도시', lonlat: [126.70, 37.63], label: [-16, -8, 'end'],
+  goalText: '서울의 세 가지 문제 30% 이하',
+  map: [
+    'vvvvvvvvvvvv',
+    'sssssssvvvSS',
+    'fff.ff..rSSS',
+    'fff.ff..rSSS',
+    'rrrrrrrrrSSS',
+    'ff.fff..rSSS',
+    'ff.fff..rSSS',
+    'ff..ff..rSSS',
+    'rrrrrrrrrSSS',
+    'f.ffff..rSSS',
+    'f.ffff..rSSS',
+    'tt.ff...rSSS'
+  ],
+  startMoney: 900, startPop: 0, buildable: '.fs',
+  palette: [
+    { id: 'aptc', cost: 300, desc: '주택 부족 −12<br>서울 사람 300명 이주' },
+    { id: 'rail', cost: 400, desc: '교통 혼잡 −25<br>환경 오염 −5' },
+    { id: 'park', cost: 200, desc: '환경 오염 −15' },
+    { id: 'shop', cost: 250, desc: '생활 편의 시설<br>수입 +12/초' }
+  ],
+  goals: [
+    { key: 'house', label: '🏠 서울 주택 부족', target: 30, dir: 'down', unit: '%' },
+    { key: 'traffic', label: '🚗 서울 교통 혼잡', target: 30, dir: 'down', unit: '%' },
+    { key: 'pollution', label: '😷 서울 환경 오염', target: 30, dir: 'down', unit: '%' }
+  ],
+  init(st) { st.m = { house: 100, traffic: 100, pollution: 90 }; },
+  nearRail(st, x, y) { return st.buildings.some(b => b.id === 'rail' && cheb(b.x, b.y, x, y) <= 2); },
+  hint(st, id, x, y) { return id === 'aptc' && this.nearRail(st, x, y) ? 'bonus' : 'ok'; },
+  onPlace(st, b) { if (b.id === 'aptc') { if (this.nearRail(st, b.x, b.y)) tip('tod', true); else if (!countB(st, 'rail')) tip('carCommute', true); } },
+  tick(st) {
+    let apt = 0, far = 0, rail = 0, park = 0, shop = 0;
+    for (const b of st.buildings) {
+      b.inc = 0;
+      if (b.id === 'aptc') { apt++; b.glow = this.nearRail(st, b.x, b.y); if (!b.glow) far++; }
+      if (b.id === 'rail') rail++; if (b.id === 'park') park++; if (b.id === 'shop') { shop++; b.inc = 12; }
+    }
+    st.m = { house: clamp(100 - apt * 12, 0, 100), traffic: clamp(100 + far * 3 - rail * 25, 0, 100), pollution: clamp(90 - park * 15 - rail * 5, 0, 100), apt, far };
+    growPop(st, apt * 300);
+    st.income = 6 + shop * 12 + Math.round(st.pop * 0.02);
+  },
+  val(st, key) { return st.m[key]; },
+  tips(st) { if (st.m.traffic >= 100 && st.m.apt > 0) return 'carCommute'; if (st.m.house <= 30 && st.m.pollution > 50) return 'needPark'; return null; },
+  tipText: {
+    start: '김포의 빈 땅에 아파트 단지, 도시철도역, 공원을 지어 <b>회색 빌딩 숲(서울)</b>의 문제를 해결해 보세요!',
+    selaptc: '아파트 단지를 지으면 서울 사람들이 김포로 이사 와서 <b>서울의 주택 부족</b>이 줄어요.',
+    selrail: '도시철도를 타고 서울로 출근하면 자동차가 줄어 길이 덜 막혀요. 김포에는 실제로 <b>김포 골드라인</b>이라는 도시철도가 있어요!',
+    selpark: '공원과 녹지는 공기를 맑게 해 주고 쉴 곳이 되어 줘요.',
+    selshop: '신도시에도 상가가 있어야 생활이 편리해요.',
+    tod: '역 근처 아파트라서 사람들이 도시철도를 타고 다녀요. <b>교통 혼잡이 늘지 않아요!</b> 🚆',
+    carCommute: '아파트만 지으니 모두 차를 타고 서울로 출근해서 <b>길이 더 막혀요!</b> 도시철도역을 지어 보세요.',
+    needPark: '집 문제는 해결됐지만 공기가 아직 탁해요. <b>공원</b>을 더 만들어 볼까요?'
+  },
+  extra(st) {
+    return `<h4>🏙️ 김포 신도시 현황</h4>
+      <div class="stat"><span>👥 김포로 이사 온 사람</span><b>${fmt(st.pop)}명</b></div>
+      <div class="stat"><span>🚆 역 근처 아파트</span><b>${(st.m.apt || 0) - (st.m.far || 0)} / ${st.m.apt || 0}</b></div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5">지도의 회색 빌딩 숲이 <b>서울</b>이에요. 문제가 줄어들수록 서울 위의 🏠🚗😷 아이콘과 뿌연 공기가 사라져요.</div>`;
+  },
+  overlay(ctx, iso, st, V, now) {
+    const S = st.seoul || (st.seoul = tilesOf(st, 'S'));
+    const pol = st.m.pollution / 100;
+    for (const [x, y] of S) {
+      const [cx, cy] = tc(V, x, y), h = V.th * 3.2;
+      if (pol > 0.05) { const g = ctx.createRadialGradient(cx, cy - h * 0.5, 2, cx, cy - h * 0.5, V.tw * 0.9); g.addColorStop(0, `rgba(150,128,100,${0.28 * pol})`); g.addColorStop(1, 'rgba(150,128,100,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy - h * 0.5, V.tw * 0.9, 0, Math.PI * 2); ctx.fill(); }
+    }
+    for (const [x, y] of S) {
+      const [hx, hy] = st.orig[y][x], r = hash(hx, hy, 300), kind = r < 0.34 ? 'house' : r < 0.67 ? 'traffic' : 'pollution', val = st.m[kind] / 100;
+      if (hash(hx, hy, 301) > val * 0.9 || hash(hx, hy, 302) > 0.55) continue;
+      const [cx, cy] = tc(V, x, y), bob = Math.sin(now / 400 + hx + hy) * V.th * 0.12, py = cy - V.th * (3.4 + hash(hx, hy, 303) * 1.5) + bob, R = V.th * 0.36;
+      ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(cx, py, R, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#ef5350'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.font = `${Math.round(R * 1.15)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText({ house: '🏠', traffic: '🚗', pollution: '😷' }[kind], cx, py + 1);
+    }
+  },
+  cars(st) { return 4 + st.m.traffic / 5; },
+  intro: [
+    { who: 'instructor', text: '**훈련 3**, **2000년대**예요. 앞 훈련에서 커진 서울은 어떻게 되었을까요? 출근길에 오른 서울 시민의 목소리부터 들어 봐요.' },
+    { who: 'citizen', mood: 'sad', text: '휴, 서울은 집이 부족해서 집값이 너무 비싸요. 출근길은 꽉 막히고, 공기도 탁해요…' },
+    { who: 'instructor', text: '대도시에 인구가 너무 많아지면 이렇게 **주택 부족, 교통 혼잡, 환경 오염** 같은 문제가 생겨요. 이 문제를 풀기 위해 무엇을 했는지, 김포 주민 대표님께 들어 볼까요?' },
+    { who: 'resident', text: '서울과 가까운 **김포**에 새로운 도시를 만들기로 했어요. 지도에 보이는 회색 빌딩 숲이 바로 서울이에요.' },
+    { who: 'instructor', text: '아파트 단지를 지으면 서울의 주택 문제가 줄어요. 하지만 이사 온 사람들이 **모두 차를 타고 서울로 출근하면** 어떻게 될까요?' },
+    { who: 'resident', mood: 'surprised', text: '길이 더 막히겠죠! 그래서 **도시철도역**과 **공원**도 꼭 필요해요.' },
+    { who: 'instructor', text: '목표는 서울의 **주택 부족, 교통 혼잡, 환경 오염을 모두 30% 이하**로 낮추는 거예요!' }
+  ],
+  outro: [
+    { who: 'instructor', text: '훈련 성공! 서울 시민의 출근길은 어떻게 달라졌을까요?' },
+    { who: 'citizen', text: '와, 서울이 한결 여유로워졌어요! 출근길도 훨씬 편해졌고요.' },
+    { who: 'instructor', text: '김포에 새 주거 단지가 생기면서 서울의 주택 부족, 교통 혼잡, 환경 오염이 줄었어요. 이처럼 **대도시의 문제를 해결하기 위해 대도시 주변에 건설한 도시**를 **신도시**라고 해요.' },
+    { who: 'instructor', text: '김포와 비슷한 신도시로는 경기도 **안산**이 있어요. 안산은 **반월 산업 단지**를 만들어 서울에 산업이 몰리는 문제를 해결했어요.' },
+    { who: 'instructor', text: '그런데 신도시도 결국 서울 가까이에 있죠? 사람과 공공 기관은 여전히 **수도권**에 몰려 있었고, 다른 지역과의 차이는 점점 커졌어요. 다음 훈련은 **2010년대 세종**이에요.' }
+  ],
+  learn: {
+    def: '대도시의 문제를 해결하기 위해 대도시 주변에 건설한 도시',
+    examples: [['김포', '한강 신도시 · 서울의 주택 부족 해결'], ['안산', '반월 산업 단지 · 서울의 산업 집중 해결']],
+    note: '대도시에 인구가 너무 많으면 주택 부족, 교통 혼잡, 환경 오염 문제가 생겨요. 서울 주변에는 여러 신도시가 건설되어 다양한 기능을 나누어 맡고 있어요.'
+  },
+  related: [['안산', 126.83, 37.32, -8, 12, 'end']],
+  tileInfo: { S: '🏙️ 사람과 건물이 빽빽한 대도시 서울이에요.', v: '🌊 한강이 흘러요.', s: '🏖️ 한강 변의 모래톱이에요.' }
+},
+/* ---------------- 훈련 4: 세종 · 계획 도시 ---------------- */
+{
+  id: 4, key: 'sejong', era: '2010년대', next: '문제 해결에서 특색 살리기로, 과거에서 오늘로', type: 'planned', city: '세종', year: 2012, month: 7,
+  title: '행정 기관을 옮겨 새 도시를 계획하라!', sub: '2010년대 세종특별자치시 · 계획 도시', lonlat: [127.29, 36.48], label: [16, -2, 'start'],
+  goalText: '행정 기관 4곳 · 인구 400명',
+  map: [
+    'tt...r....tt',
+    't.RRRrAAAA.t',
+    '..RRRrAAAA..',
+    'rrrrrrrrrrrr',
+    '..CCrttttrCC',
+    '..CCrtwwtrCC',
+    '..RRrtwwtrRR',
+    '..RRrttttrRR',
+    'rrrrrrrrrrrr',
+    '..AAAArRRR..',
+    'vvvvvvrvvvvv',
+    '......r.....'
+  ],
+  startMoney: 900, startPop: 20, buildable: 'ARC',
+  palette: [
+    { id: 'gov', cost: 500, desc: '파란 구역만<br>행정 기관 1곳 이전' },
+    { id: 'apt', cost: 200, desc: '노란 구역만<br>100명 거주' },
+    { id: 'school', cost: 250, desc: '노란 구역만<br>가족 200명 더 이주' },
+    { id: 'shop', cost: 250, desc: '분홍 구역만<br>수입 +12/초' }
+  ],
+  zoneOf: { gov: 'A', apt: 'R', school: 'R', shop: 'C' },
+  zoneName: { A: '파란색 행정 구역', R: '노란색 주거 구역', C: '분홍색 상업 구역' },
+  goals: [{ key: 'moved', label: '🏛️ 옮겨 온 행정 기관', target: 4, dir: 'up', unit: '곳' }, { key: 'pop', label: '👥 세종 인구', target: 400, dir: 'up', unit: '명' }],
+  init(st) { st.m = { moved: 0, conc: 90, cap: 20, jobs: 0, fam: 150 }; },
+  tileReason(c) { return c === '.' ? '계획에 없는 땅이에요! 계획 도시는 <b>미리 정해 둔 구역</b>에만 건물을 지어요.' : null; },
+  hint(st, id, x, y) { return st.tiles[y][x] === this.zoneOf[id] ? 'ok' : null; },
+  reason(st, id, x, y) { const z = st.tiles[y][x]; return `여기는 ${this.zoneName[z]}이에요. <b>${BLD[id].name}</b>은(는) <b>${this.zoneName[this.zoneOf[id]]}</b>에 지어 주세요.`; },
+  onPlace(st, b) { if (b.id === 'gov') { floatText(st, b.x, b.y, '🚚 서울 → 세종', '#3f6fd8', 2.4); tip('moved', true); } },
+  tick(st) {
+    let gov = 0, apt = 0, school = 0, shop = 0;
+    for (const b of st.buildings) { b.inc = 0; if (b.id === 'gov') { gov++; b.inc = 5; } if (b.id === 'apt') apt++; if (b.id === 'school') school++; if (b.id === 'shop') { shop++; b.inc = 12; } }
+    const cap = apt * 100 + 20, jobs = gov * 100, fam = 150 + school * 200;
+    growPop(st, Math.min(cap, jobs + 50, fam), cap);
+    st.m = { moved: gov, conc: Math.max(40, 90 - gov * 8), cap, jobs, fam };
+    st.income = gov * 5 + shop * 12 + Math.round(st.pop * 0.04) + 3;
+  },
+  val(st, key) { return key === 'moved' ? st.m.moved : st.pop; },
+  tips(st) {
+    if (st.pop >= st.m.fam - 5 && st.m.cap > st.m.fam + 20 && st.m.jobs + 50 > st.m.fam + 20) return 'needSchool';
+    if (st.pop >= st.m.cap - 5 && Math.min(st.m.jobs + 50, st.m.fam) > st.m.cap + 20) return 'needApt';
+    return null;
+  },
+  tipText: {
+    start: '구역 색깔을 잘 보세요! <b>파란색은 행정, 노란색은 주거, 분홍색은 상업</b> 구역이에요.',
+    selgov: '행정 기관은 <b>파란색 행정 구역</b>에만 지을 수 있어요. 하나 지을 때마다 서울의 행정 기관 1곳이 세종으로 옮겨 와요.',
+    selapt: '공무원과 가족들이 살 아파트예요. <b>노란색 주거 구역</b>에 지어요.',
+    selschool: '학교가 있어야 아이가 있는 가족들이 안심하고 이사 올 수 있어요.',
+    selshop: '상가에서 생활에 필요한 물건을 사고팔아요. 도시의 수입이 늘어나요.',
+    moved: '행정 기관 1곳이 서울에서 세종으로 이사 왔어요! <b>수도권 집중</b>이 줄었어요. 🚚',
+    needSchool: '아이들이 다닐 <b>학교</b>가 부족해서 가족들이 이사를 망설여요. 학교를 지어 주세요!',
+    needApt: '세종으로 오고 싶은 사람은 많은데 살 집이 부족해요. <b>아파트</b>를 지어 주세요.'
+  },
+  extra(st) {
+    const conc = st.m.conc;
+    return `<h4>⚖️ 국토 균형 발전</h4>
+      <div class="tug"><div style="width:${conc}%;background:#ef5350">수도권 ${conc}%</div><div style="width:${100 - conc}%;background:#3f6fd8">다른 지역 ${100 - conc}%</div></div>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">행정 기관이 옮겨 올수록 수도권 집중이 줄어요.</div>
+      ${capBlock('🏠', '현재 인구 / 살 수 있는 사람', st.pop, st.m.cap, '명', 400, '⚠️ 집이 꽉 찼어요! <b>아파트를 더 지어야</b> 인구가 늘어요.', r => `빈집이 ${fmt(r)}명분 남았어요.`)}
+      <div class="stat"><span>🏫 학교가 받아들일 가족</span><b>${fmt(st.m.fam)}명</b></div>
+      <div class="legend"><span style="background:rgba(63,111,216,.2)">🟦 행정</span><span style="background:rgba(255,176,46,.28)">🟨 주거</span><span style="background:rgba(236,72,153,.2)">🟪 상업</span></div>`;
+  },
+  cars(st) { return 2 + st.pop / 50; },
+  intro: [
+    { who: 'instructor', text: '**훈련 4**, **2010년대 충청도의 세종**이에요. 이번 훈련을 함께할 행정 담당관님의 이야기부터 들어 볼까요?' },
+    { who: 'officer', mood: 'sad', text: '수도권에 사람과 공공 기관이 너무 많이 몰려서, 수도권과 다른 지역의 차이가 점점 벌어지고 있어요.' },
+    { who: 'officer', text: '그래서 정부는 수도권에 있던 **행정 기관을 이곳으로 옮겨**, 완전히 새로운 도시를 만들기로 했어요.' },
+    { who: 'instructor', text: '세종은 처음부터 어디에 무엇을 지을지 **미리 계획한 도시**예요. 가운데 호수공원을 중심으로 구역이 나뉘어 있죠. 담당관님, 어느 구역에 무엇을 지어야 하나요?' },
+    { who: 'officer', text: '**파란색** 구역엔 행정 기관, **노란색** 구역엔 아파트와 학교, **분홍색** 구역엔 상가를 지어 주세요. 계획에 없는 곳엔 지을 수 없어요!' },
+    { who: 'instructor', text: '목표는 **행정 기관 4곳 옮기기, 세종 인구 400명**이에요!' }
+  ],
+  outro: [
+    { who: 'instructor', text: '목표 달성! 담당관님의 이야기를 들어 봐요.' },
+    { who: 'officer', text: '행정 기관이 옮겨 오면서 공무원과 가족들이 세종으로 이사 왔어요. 수도권 집중도 줄었고요!' },
+    { who: 'instructor', text: '세종은 수도권에 있던 **행정 기관**이 옮겨 오면서, 처음부터 계획한 대로 만들어진 도시예요. 이처럼 **수도권에 집중된 공공 기관을 다른 지역으로 옮겨 계획적으로 만든 도시**를 **계획 도시**라고 해요.' },
+    { who: 'instructor', text: '세종과 비슷한 계획 도시로는 강원도 **원주**가 있어요. 원주에는 건강과 생명에 관련된 공공 기관이 옮겨 가서 **혁신 도시**가 만들어졌어요.' },
+    { who: 'instructor', text: '지금까지 훈련한 도시들은 모두 **그 시대의 문제를 해결하며** 생겨났어요. 마지막 훈련은 과거가 아닌 **오늘날의 도시**, 경주예요.' }
+  ],
+  learn: {
+    def: '수도권에 집중되어 있는 공공 기관을 다른 지역으로 옮겨 계획적으로 만든 도시',
+    examples: [['세종특별자치시', '행정 중심 복합 도시 · 행정 기관 이전'], ['원주', '혁신 도시 · 건강과 생명 관련 공공 기관 이전']],
+    note: '수도권과 다른 지역이 골고루 발전할 수 있도록(국토의 고른 발전) 정부가 계획해서 만든 도시예요.'
+  },
+  related: [['원주', 127.92, 37.34, 8, 4]],
+  tileInfo: { '.': '계획에 없는 녹지예요.', w: '🌳 도시 한가운데 있는 호수공원이에요.', t: '🌳 도시 한가운데 있는 공원이에요.', v: '🌊 금강이 흘러요.' }
+},
+/* ---------------- 훈련 5: 경주 · 관광 도시 ---------------- */
+{
+  id: 5, key: 'gyeongju', era: '오늘날', next: '', type: 'tourism', city: '경주', year: new Date().getFullYear(), month: 5,
+  title: '문화유산으로 관광객을 맞이하라!', sub: '오늘날 경주 · 관광 도시', lonlat: [129.22, 35.86], label: [16, -8, 'start'],
+  goalText: '관광객 2,500명 · 매력도 85',
+  map: [
+    'w......r..mm',
+    'w......r..mm',
+    'ww..MM.r..tm',
+    '.w..MMMr...m',
+    '.w...T.r..tm',
+    'rrrrrrrrrrrm',
+    '.w.......r.m',
+    '.w.......rBm',
+    'ww.......r.m',
+    'w..tt....r.m',
+    'w..tt....rmm',
+    'w........rmm'
+  ],
+  startMoney: 900, startPop: 300, buildable: '.s',
+  palette: [
+    { id: 'hotel', cost: 400, desc: '숙박 300명<br>문화유산 근처면 2배!' },
+    { id: 'museum', cost: 500, desc: '관광 매력도 +15' },
+    { id: 'info', cost: 200, desc: '관광 매력도 +10' },
+    { id: 'food', cost: 250, desc: '매력도 +5<br>수입 +12/초' },
+    { id: 'factory', cost: 200, desc: '수입 +25/초<br>⚠️ 문화유산 주의!' }
+  ],
+  goals: [{ key: 'tourists', label: '🧳 하루 관광객', target: 2500, dir: 'up', unit: '명' }, { key: 'attr', label: '⭐ 관광 매력도', target: 85, dir: 'up', unit: '점' }],
+  init(st) { st.heritage = tilesOf(st, 'MTB'); st.m = { tourists: 240, attr: 40, lodging: 0, warn: 0 }; },
+  hdist(st, x, y) { return minDist(st.heritage, x, y); },
+  hint(st, id, x, y) { const d = this.hdist(st, x, y); if (id === 'hotel') return d <= 2 ? 'bonus' : 'ok'; if (id === 'factory') return d <= 3 ? 'warn' : 'ok'; return 'ok'; },
+  onPlace(st, b) { const d = this.hdist(st, b.x, b.y); if (b.id === 'factory') tip(d <= 3 ? 'factoryNear' : 'factoryFar', true); if (b.id === 'hotel' && d <= 2) tip('hotelNear', true); },
+  tick(st) {
+    let attr = 40, lodging = 0, inc = 5, warn = 0;
+    for (const b of st.buildings) {
+      const d = this.hdist(st, b.x, b.y); b.inc = 0; b.glow = false; b.warn = false;
+      if (b.id === 'museum') attr += 15;
+      if (b.id === 'info') attr += 10;
+      if (b.id === 'food') { attr += 5; b.inc = 12; }
+      if (b.id === 'hotel') { b.glow = d <= 2; lodging += b.glow ? 600 : 300; }
+      if (b.id === 'factory') { b.warn = d <= 3; attr -= b.warn ? 25 : 5; b.inc = 25; if (b.warn) warn++; }
+      inc += b.inc;
+    }
+    attr = clamp(attr, 0, 100);
+    const tourists = Math.round((600 + lodging) * attr / 100);
+    st.m = { attr, lodging, warn, tourists: approach(st.m.tourists, tourists) };
+    st.pop = 300 + Math.round(st.m.tourists * 0.05);
+    st.income = inc + Math.round(st.m.tourists * 0.01);
+  },
+  val(st, key) { return st.m[key]; },
+  tips(st) { if (st.m.warn > 0) return 'warnFactory'; if (st.m.attr >= 85 && st.m.lodging < 2000) return 'needHotel'; if (st.m.attr < 70 && st.m.lodging >= 1200) return 'needAttr'; return null; },
+  tipText: {
+    start: '왕릉, 첨성대, 불국사 같은 <b>문화유산 가까이</b>에 숙박 시설을 지으면 관광객이 많이 머물러요!',
+    selhotel: '한옥 숙박 시설이에요. 문화유산에서 2칸 이내(<b>황금색 땅</b>)에 지으면 손님이 2배!',
+    selmuseum: '박물관에서 신라의 역사와 문화유산을 배울 수 있어서 <b>관광 매력도</b>가 크게 올라가요.',
+    selinfo: '관광 안내소는 관광객에게 길과 볼거리를 알려 줘요.',
+    selfood: '맛있는 음식점은 관광객을 즐겁게 하고 수입도 벌어 줘요.',
+    selfactory: '공장은 돈을 많이 벌지만, <b>빨간 땅(문화유산 근처)</b>에 지으면 경관이 망가져 관광객이 줄어요!',
+    factoryNear: '앗! 문화유산 근처에 공장이 생겨서 <b>경관이 망가졌어요.</b> 관광 매력도가 크게 떨어졌어요. 🚜 철거로 없앨 수 있어요.',
+    factoryFar: '문화유산에서 먼 곳이라 피해가 적어요. 하지만 공장이 많아질수록 관광 도시의 매력은 줄어요.',
+    hotelNear: '문화유산 바로 근처! <b>관광객이 2배</b>로 머물러요. 🏯',
+    warnFactory: '문화유산 근처 공장 때문에 관광객이 줄고 있어요. <b>철거</b> 도구로 공장을 없애 보세요.',
+    needHotel: '관광객이 오고 싶어 해도 머물 곳이 부족해요. <b>숙박 시설</b>을 더 지어 주세요!',
+    needAttr: '숙박 시설은 충분한데 볼거리가 부족해요. <b>박물관</b>이나 <b>관광 안내소</b>를 지어 보세요.'
+  },
+  extra(st) {
+    const a = st.m.attr;
+    return `<h4>🧳 관광객 현황</h4>
+      ${capBlock('🛏️', '현재 관광객 / 머물 수 있는 관광객', st.m.tourists, st.m.lodging + 600, '명', 2500, '⚠️ 방이 꽉 찼어요! <b>숙박 시설을 더 지어야</b> 관광객이 늘어요.', r => `빈방이 ${fmt(r)}명분 남았어요. ⭐ 매력도를 높이면 더 많이 찾아와요.`)}
+      <div class="stat"><span>⭐ 관광 매력도</span><b>${a}점</b></div>
+      <div class="bar" style="margin:4px 0 6px"><i style="width:${a}%;background:linear-gradient(90deg,#ffca28,#ff7043)"></i></div>
+      ${st.m.warn ? `<div style="background:#fdecec;color:#b71c1c;border-radius:10px;padding:7px 9px;font-size:13px">⚠️ 문화유산 근처 공장 ${st.m.warn}곳이 경관을 해치고 있어요!</div>` : '<div style="font-size:12.5px;color:var(--muted)">문화유산을 잘 지키고 있어요 👍</div>'}`;
+  },
+  cars(st) { return 3 + st.m.tourists / 250; },
+  intro: [
+    { who: 'instructor', text: '**마지막 훈련**이에요. 이번엔 과거가 아니라 **오늘날의 경주**예요. 문제를 해결하는 대신, 도시가 **원래 가진 특색**을 살리는 훈련이죠. 경주를 가장 잘 아는 문화 해설사님께 안내를 부탁해 볼게요.' },
+    { who: 'docent', text: '어서 오세요! **경주**는 약 천 년 동안 **신라의 수도**였던 곳이에요.' },
+    { who: 'docent', text: '커다란 **왕릉**, 별을 관측하던 **첨성대**, 아름다운 절 **불국사** 같은 문화유산이 가득하답니다.' },
+    { who: 'instructor', text: '이런 **지역의 특색**을 잘 살리면 관광 산업이 발달할 수 있어요. 숙박 시설, 박물관, 관광 안내소로 관광객을 맞이해 봐요! 해설사님, 주의할 점이 있을까요?' },
+    { who: 'docent', mood: 'surprised', text: '네! **문화유산 근처에 공장**을 지으면 아름다운 경관이 망가져서 관광객이 줄어요. 꼭 조심해 주세요!' },
+    { who: 'instructor', text: '목표는 **하루 관광객 2,500명, 관광 매력도 85점**이에요!' }
+  ],
+  outro: [
+    { who: 'instructor', text: '마지막 훈련 성공! 해설사님의 소감을 들어 볼까요?' },
+    { who: 'docent', text: '문화유산을 소중히 지키면서 관광객을 맞이하는 멋진 도시가 되었어요!' },
+    { who: 'instructor', text: '경주는 **신라의 문화유산**이라는 지역의 특색을 살려서 관광객이 많이 찾는 도시가 되었어요. 문화유산을 지키는 것이 곧 관광 도시를 키우는 방법이었죠.' },
+    { who: 'instructor', text: '경주처럼 지역의 특색을 살린 관광 도시는 또 있어요. **강릉**은 해수욕장과 해변 같은 **자연환경**을, 제주도 **서귀포**는 독특한 **섬 문화와 화산 지형**을 살려 관광 산업이 발달했어요.' },
+    { who: 'instructor', text: '이처럼 **자연환경, 역사, 문화를 활용해 관광이나 문화 산업이 발달한 도시**를 **관광 도시**라고 해요.' },
+    { who: 'instructor', text: '{name} 교육생, 다섯 개의 배지를 모두 모았어요! 다음 시간에는 이 도시들에 사는 **사람들의 생활**을 살펴보고, 마지막엔 여러분만의 **새 도시**를 설계하게 될 거예요.' }
+  ],
+  learn: {
+    def: '지역의 자연환경, 역사, 문화 등을 활용해 관광이나 문화 산업이 발달한 도시',
+    examples: [['경주', '신라 시대의 문화유산 · 역사 교육의 중심 도시'], ['강릉', '해수욕장과 해변 같은 자연환경'], ['서귀포', '섬 문화와 화산 지형']],
+    note: '도시라고 해서 모두 공장과 회사만 있는 것이 아니에요. 도시마다 특색 있는 다양한 산업이 발달하고 있어요.'
+  },
+  related: [['강릉', 128.88, 37.75, 8, 4], ['서귀포', 126.56, 33.25, 8, 12]],
+  tileInfo: { M: '👑 대릉원: 신라 왕과 귀족들의 커다란 무덤(왕릉)이 모여 있는 곳이에요.', T: '⭐ 첨성대: 신라 시대에 별을 관측하던 곳으로 알려져 있어요.', B: '🏯 불국사: 신라 시대에 지어진 아름다운 절이에요.', m: '⛰️ 토함산이에요.', v: '🌊 형산강이 흘러요.', w: '🌊 형산강이 흘러요.' }
+}
+];
+
+function drawRadar(st) {
+  const cv = $('#radar'); if (!cv) return;
+  const r0 = cv.getBoundingClientRect(); if (!r0.width) return;
+  cv.width = r0.width * DPR; cv.height = r0.height * DPR;
+  const c = cv.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const W = r0.width, H = r0.height, cx = W / 2, cy = H / 2 + 8, R = Math.min(W, H) / 2 - 30;
+  const keys = ['gov', 'eco', 'edu', 'cul', 'tra'], labels = ['정치·행정', '경제', '교육', '문화', '교통'], tgt = [60, 60, 60, 60, 40];
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [cx + Math.cos(a) * R * v / 100, cy + Math.sin(a) * R * v / 100]; };
+  c.strokeStyle = '#e1e6ee'; c.lineWidth = 1;
+  for (const lv of [25, 50, 75, 100]) { c.beginPath(); keys.forEach((_, i) => { const p = pt(i, lv); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.stroke(); }
+  keys.forEach((_, i) => { const p = pt(i, 100); c.beginPath(); c.moveTo(cx, cy); c.lineTo(p[0], p[1]); c.stroke(); });
+  c.setLineDash([5, 4]); c.strokeStyle = '#9aa7b8'; c.lineWidth = 2; c.beginPath(); tgt.forEach((v, i) => { const p = pt(i, v); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.stroke(); c.setLineDash([]);
+  c.fillStyle = 'rgba(142,91,214,.35)'; c.strokeStyle = '#8e5bd6'; c.lineWidth = 2.5; c.beginPath();
+  keys.forEach((k, i) => { const p = pt(i, Math.min(100, st.m[k])); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.fill(); c.stroke();
+  c.font = '13px Jua, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  labels.forEach((l, i) => { const p = pt(i, 122); c.fillStyle = st.m[keys[i]] >= tgt[i] ? '#22b06a' : '#4b5a70'; c.fillText(`${l} ${st.m[keys[i]]}`, p[0], p[1]); });
+}
+
+/* =========================================================
+   9. 게임 진행
+   ========================================================= */
+let S = null, VIEW = null, current = 'screen-title', DEMO = null, TVIEW = null;
+const gameCanvas = $('#gameCanvas'), gctx = gameCanvas.getContext('2d'), giso = new Iso(gctx, 60);
+const titleCanvas = $('#titleCanvas'), tctx = titleCanvas.getContext('2d'), tiso = new Iso(tctx, 60);
+let SAVE = { cleared: [], unlockAll: false, name: '', prologue: false };
+try { const s = JSON.parse(localStorage.getItem('citySimSaveV2') || 'null'); if (s && Array.isArray(s.cleared)) SAVE = Object.assign(SAVE, s); } catch (e) {}
+if (!SAVE.name) { try { const o = JSON.parse(localStorage.getItem('citySim4Save') || 'null'); if (o && o.name) SAVE.name = o.name; } catch (e) {} }
+function persist() { try { localStorage.setItem('citySimSaveV2', JSON.stringify(SAVE)); } catch (e) {} }
+const nm = () => SAVE.name || '교육생';
+
+function makeState(ch, opts = {}) {
+  const tiles = ch.map.map(r => r.split(''));
+  const st = {
+    ch, rows: tiles.length, cols: tiles[0].length, tiles,
+    bld: tiles.map(r => r.map(() => null)), buildings: [], cars: [], parts: [],
+    money: ch.startMoney, dispMoney: ch.startMoney, pop: ch.startPop, income: 0, tickN: 0, year: ch.year, month: ch.month,
+    tool: null, acc: 0, speed: 1, paused: true, m: {}, tipsShown: {}, selSeen: {}, done: false, flash: null
+  };
+  st.orig = tiles.map((r, y) => r.map((_, x) => [x, y]));
+  st.roads = tilesOf(st, 'r');
+  if (ch.init) ch.init(st);
+  st.goalStart = {};
+  if (!opts.demo) ch.goals.forEach(g => st.goalStart[g.key] = ch.val(st, g.key));
+  for (let i = 0; i < 8; i++) spawnCar(st);
+  return st;
+}
+function rotateState(st) {
+  const N = st.cols, f = (x, y) => [N - 1 - y, x];
+  const nt = [], nb = [], no = [];
+  for (let y = 0; y < N; y++) { nt.push([]); nb.push([]); no.push([]); }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const [a, b] = f(x, y); nt[b][a] = st.tiles[y][x]; nb[b][a] = st.bld[y][x]; no[b][a] = st.orig[y][x]; }
+  st.tiles = nt; st.bld = nb; st.orig = no;
+  st.buildings.forEach(b => { [b.x, b.y] = f(b.x, b.y); });
+  st.cars.forEach(c => { [c.x, c.y] = f(c.x, c.y); [c.nx, c.ny] = f(c.nx, c.ny); c.fx = lerp(c.x, c.nx, c.t); c.fy = lerp(c.y, c.ny, c.t); });
+  st.parts.forEach(q => { [q.x, q.y] = f(q.x, q.y); });
+  st.roads = tilesOf(st, 'r');
+  if (st.ports) st.ports = tilesOf(st, 'p');
+  if (st.heritage) st.heritage = tilesOf(st, 'MTB');
+  st.seoul = null; st.flash = null; st.ground = null;
+}
+function canBuild(st, id, x, y, checkMoney = true) {
+  const c = tileAt(st, x, y);
+  if (c === null) return { ok: false };
+  if (st.bld[y][x]) return { ok: false, reason: '이미 건물이 있어요.' };
+  const ch = st.ch;
+  if (!ch.buildable.includes(c)) {
+    let r = ch.tileReason ? ch.tileReason(c) : null;
+    if (!r) r = isWater(c) ? '물 위에는 지을 수 없어요.' : c === 'r' ? '도로 위에는 지을 수 없어요.' : (c === 't' || c === 'm') ? '산과 숲에는 지을 수 없어요.' : 'MTB'.includes(c) ? '소중한 문화유산이에요! 그 위에는 지을 수 없어요.' : c === 'S' ? '이미 건물이 빽빽한 서울이에요.' : '이미 사용 중인 땅이에요.';
+    return { ok: false, reason: r };
+  }
+  const hint = ch.hint(st, id, x, y);
+  if (!hint) return { ok: false, reason: (ch.reason && ch.reason(st, id, x, y)) || '여기에는 지을 수 없어요.' };
+  if (checkMoney) { const cost = ch.palette.find(p => p.id === id).cost; if (st.money < cost) return { ok: false, hint, reason: '예산이 부족해요! 💰 돈이 모일 때까지 조금만 기다려 보세요.' }; }
+  return { ok: true, hint };
+}
+function drawHighlights(ctx, iso, st, V, now) {
+  const pulse = 0.5 + 0.5 * Math.sin(now / 260);
+  if (st.tool) {
+    for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) {
+      const [cx, cy] = tc(V, x, y), P = (a, b) => iso.P(cx, cy, a, b, 0);
+      const dia = [P(-0.46, -0.46), P(0.46, -0.46), P(0.46, 0.46), P(-0.46, 0.46)];
+      if (st.tool === 'demolish') { const b = st.bld[y][x]; if (b) iso.poly(dia, `rgba(239,68,68,${0.25 + 0.2 * pulse})`, '#ef4444', 2); continue; }
+      const r = canBuild(st, st.tool, x, y, false); if (!r.ok) continue;
+      const col = r.hint === 'bonus' ? [255, 193, 7] : r.hint === 'warn' ? [244, 67, 54] : [255, 255, 255];
+      iso.poly(dia, `rgba(${col.join(',')},${(r.hint === 'ok' ? 0.18 : 0.32) + 0.18 * pulse})`, `rgba(${col.join(',')},.95)`, r.hint === 'ok' ? 1.2 : 2);
+    }
+  }
+  if (st.flash && now - st.flash.t < 500) {
+    const [cx, cy] = tc(V, st.flash.x, st.flash.y), P = (a, b) => iso.P(cx, cy, a, b, 0);
+    iso.poly([P(-0.5, -0.5), P(0.5, -0.5), P(0.5, 0.5), P(-0.5, 0.5)], `rgba(239,68,68,${0.6 * (1 - (now - st.flash.t) / 500)})`);
+  }
+}
+
+/* ---- 화면 전환 ---- */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $('#' + id).classList.add('active'); current = id;
+  if (id === 'screen-game') requestAnimationFrame(resizeGame);
+  if (id === 'screen-title') requestAnimationFrame(resizeTitle);
+}
+function resizeCanvas(cv, el) { const r = el.getBoundingClientRect(); cv.width = Math.round(r.width * DPR); cv.height = Math.round(r.height * DPR); return [r.width, r.height]; }
+let BASE = null; const CAM = { z: 1, px: 0, py: 0 };
+function defaultZoom() { const b = document.body.classList; if (!b.contains('mode-phone')) return 1; return b.contains('port') ? 1.5 : 1.25; }
+function resetCam() { CAM.z = defaultZoom(); CAM.px = 0; CAM.py = 0; if (BASE) applyCam(); }
+function clampCam() { if (!BASE) return; CAM.px = clamp(CAM.px, -BASE.W * 0.45 * CAM.z, BASE.W * 0.45 * CAM.z); CAM.py = clamp(CAM.py, -BASE.H * 0.45 * CAM.z, BASE.H * 0.45 * CAM.z); }
+function applyCam() {
+  const B = BASE, z = CAM.z;
+  VIEW = { W: B.W, H: B.H, tw: B.tw * z, th: B.th * z, ox: B.W / 2 + (B.ox - B.W / 2) * z + CAM.px, oy: B.H / 2 + (B.oy - B.H / 2) * z + CAM.py };
+  giso.setTW(VIEW.tw);
+}
+function zoomAt(sx, sy, nz) {
+  if (!BASE) return; nz = clamp(nz, 0.8, 3);
+  const cx = BASE.W / 2, cy = BASE.H / 2, bx = cx + (sx - cx - CAM.px) / CAM.z, by = cy + (sy - cy - CAM.py) / CAM.z;
+  CAM.z = nz; CAM.px = sx - cx - (bx - cx) * nz; CAM.py = sy - cy - (by - cy) * nz; clampCam(); applyCam();
+}
+function resizeGame() {
+  if (!S) return;
+  const [W, H] = resizeCanvas(gameCanvas, $('#mapArea')); resizeCanvas($('#fxCanvas'), $('#mapArea'));
+  BASE = computeView(W, H, S); clampCam(); applyCam();
+  if (S.ch.afterExtra) S.ch.afterExtra(S);
+}
+function resizeTitle() {
+  if (!DEMO) return;
+  const [W, H] = resizeCanvas(titleCanvas, $('#screen-title'));
+  TVIEW = computeView(W, H, DEMO, 3.4, H * 0.24, 0.72); tiso.setTW(TVIEW.tw);
+}
+/* ---- 화면 모드 (자동 / 스마트폰 / 태블릿 / PC) ---- */
+const MODE_INFO = { auto: ['🔄', '자동', '기기에 맞게 알아서 바꿔요'], phone: ['📱', '스마트폰', '큰 지도 · 접히는 정보창'], tablet: ['📟', '태블릿', '손가락으로 누르기 좋은 큰 버튼'], pc: ['💻', 'PC', '넓은 화면 · 마우스 사용'] };
+let modePref = 'auto';
+try { modePref = localStorage.getItem('cityTycoonMode') || 'auto'; } catch (e) {}
+function detectMode() {
+  const w = window.innerWidth, h = window.innerHeight, s = Math.min(w, h), touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  if (s < 600 && Math.max(w, h) < 1000) return 'phone';
+  return touch ? 'tablet' : 'pc';
+}
+function applyMode() {
+  const m = modePref === 'auto' ? detectMode() : modePref, b = document.body;
+  b.classList.remove('mode-phone', 'mode-tablet', 'mode-pc'); b.classList.add('mode-' + m);
+  b.classList.toggle('framed', (m === 'phone' && Math.min(window.innerWidth, window.innerHeight) >= 600) || (m === 'tablet' && window.innerWidth > 1360));
+  const r = $('#app').getBoundingClientRect();
+  b.classList.toggle('land', r.width > r.height); b.classList.toggle('port', r.width <= r.height);
+  $('#modeBtn').textContent = MODE_INFO[m][0];
+  requestAnimationFrame(() => { if (current === 'screen-game') resizeGame(); if (current === 'screen-title') resizeTitle(); });
+}
+function renderModeMenu() {
+  const now = MODE_INFO[detectMode()][1];
+  $('#modeMenu').innerHTML = '<div class="mm-title">화면 모드 고르기</div>' + Object.entries(MODE_INFO).map(([k, v]) => `<button data-m="${k}" class="${modePref === k ? 'on' : ''}"><span class="ic">${v[0]}</span><span>${v[1]}${k === 'auto' ? ` <small style="display:inline">(지금: ${now})</small>` : ''}<small>${v[2]}</small></span></button>`).join('');
+  $('#modeMenu').innerHTML += `<div style="border-top:1px solid var(--line);margin:6px 4px 4px"></div><button data-snd="1"><span class="ic">${Sound.muted ? '🔇' : '🔊'}</span><span>효과음 ${Sound.muted ? '꺼짐' : '켜짐'}<small>눌러서 ${Sound.muted ? '켜기' : '끄기'}</small></span></button>`;
+  $('#modeMenu [data-snd]').onclick = e => { e.stopPropagation(); Sound.muted = !Sound.muted; $('#btnMute').textContent = Sound.muted ? '🔇' : '🔊'; renderModeMenu(); };
+  $('#modeMenu').querySelectorAll('button[data-m]').forEach(btn => btn.onclick = () => {
+    modePref = btn.dataset.m; try { localStorage.setItem('cityTycoonMode', modePref); } catch (e) {}
+    Sound.init(); Sound.click(); applyMode(); requestAnimationFrame(resetCam); $('#modeMenu').classList.remove('show');
+  });
+}
+$('#modeBtn').onclick = e => { e.stopPropagation(); renderModeMenu(); $('#modeMenu').classList.toggle('show'); };
+document.addEventListener('click', e => { if (!e.target.closest('#modeMenu') && !e.target.closest('#modeBtn')) $('#modeMenu').classList.remove('show'); });
+const zBtn = f => () => { Sound.click(); if (!BASE) return; zoomAt(BASE.W / 2, BASE.H / 2, f()); };
+$('#zIn').onclick = zBtn(() => CAM.z * 1.25); $('#zOut').onclick = zBtn(() => CAM.z / 1.25); $('#zFit').onclick = () => { Sound.click(); resetCam(); };
+$('#zRot').onclick = () => { if (!S) return; Sound.click(); rotateState(S); toast('🔄 지도를 90° 돌렸어요. 가려진 땅이 보이면 눌러 보세요!'); };
+$('#sheetClose').onclick = () => { Sound.click(); $('#side').classList.remove('open'); };
+window.addEventListener('resize', applyMode);
+applyMode();
+
+/* ---- 메인 루프 ---- */
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min(100, now - lastT); lastT = now;
+  if (current === 'screen-game' && S && VIEW) {
+    const blocked = $('#dialog').classList.contains('show') || $('#titleCard').classList.contains('show') || $('#modal').classList.contains('show');
+    if (!S.paused && !blocked) { S.acc += dt * S.speed; while (S.acc >= 1000) { S.acc -= 1000; gameTick(); } }
+    updateCars(S, dt * (S.paused || blocked ? 0.3 : S.speed));
+    updateParts(S, dt);
+    if (Math.round(S.dispMoney) !== Math.round(S.money)) { S.dispMoney = Math.abs(S.money - S.dispMoney) < 1 ? S.money : lerp(S.dispMoney, S.money, 0.18); $('#hudMoney').textContent = fmt(S.dispMoney); }
+    gctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawWorld(gctx, giso, S, VIEW, now);
+  } else if (current === 'screen-title' && DEMO && TVIEW) {
+    updateCars(DEMO, dt);
+    tctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawWorld(tctx, tiso, DEMO, TVIEW, now, { demo: true });
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---- 매 초 진행 ---- */
+function gameTick() {
+  const ch = S.ch; S.tickN++;
+  ch.tick(S);
+  S.money += S.income;
+  if (S.tickN % 3 === 0) { S.month++; if (S.month > 12) { S.month = 1; S.year++; } }
+  S.buildings.forEach((b, i) => { if (b.inc > 0 && (S.tickN + i) % 3 === 0) floatText(S, b.x, b.y, `+${b.inc}`, '#e09400', BLD[b.id].h * 0.9); });
+  if (S.income > 0 && S.tickN % 5 === 0) Sound.coin();
+  updateHUD(); updateGoals(); updateExtra();
+  if (S.tickN % 4 === 0) { const k = ch.tips(S); if (k) tip(k); }
+  if (!S.done && ch.goals.every(g => goalMet(g))) { S.done = true; chapterClear(); }
+}
+function goalMet(g) { const v = S.ch.val(S, g.key); return g.dir === 'up' ? v >= g.target : v <= g.target; }
+
+/* ---- HUD / 목표 / 패널 ---- */
+function updateHUD() {
+  $('#hudDate').textContent = `${S.year}년 ${S.month}월`;
+  $('#hudMoney').textContent = fmt(S.dispMoney);
+  $('#hudInc').textContent = S.income ? `+${fmt(S.income)}/초` : '';
+  $('#hudPop').textContent = fmt(S.pop);
+  document.querySelectorAll('.bcard[data-id]').forEach(el => { const p = S.ch.palette.find(q => q.id === el.dataset.id); if (p) el.classList.toggle('poor', S.money < p.cost); });
+}
+function setupGoals() {
+  $('#goals').innerHTML = S.ch.goals.map(g => { const hc = false; return `<div class="goal" id="goal-${g.key}"><div class="goal-top"><span>${g.label} <small>목표</small></span><b></b></div><div class="bar${hc ? ' hasCap' : ''}"><i style="background:${TYPE[S.ch.type].color}"></i>${hc ? '<span class="capmk"><em>🏠</em></span>' : ''}</div>${hc ? '<div class="capline"><span class="cl-t">🏠 집에 살 수 있는 사람</span><b class="cl-v"></b><div class="cl-bar"><i></i></div><div class="cl-msg"></div></div>' : ''}</div>`; }).join('');
+  S.goalDone = {};
+  $('#miniGoals').innerHTML = S.ch.goals.map(g => `<div class="mg" id="mg-${g.key}"><div class="mg-top"><span>${g.label.split(' ')[0]}</span><b></b></div><i><u style="background:${TYPE[S.ch.type].color}"></u></i></div>`).join('') + '<button class="mg-more" id="btnSheet">📋 자세히</button>';
+  $('#btnSheet').onclick = () => { Sound.click(); $('#side').classList.toggle('open'); if (S.ch.afterExtra) requestAnimationFrame(() => S.ch.afterExtra(S)); };
+}
+function updateGoals() {
+  for (const g of S.ch.goals) {
+    const el = $('#goal-' + g.key); if (!el) continue;
+    const v = S.ch.val(S, g.key), met = goalMet(g);
+    let p;
+    if (g.dir === 'up') p = clamp(v / g.target, 0, 1);
+    else { const s0 = S.goalStart[g.key]; p = clamp((s0 - v) / Math.max(1, s0 - g.target), 0, 1); }
+    el.querySelector('i').style.width = (p * 100) + '%';
+    el.querySelector('b').innerHTML = g.dir === 'up' ? `${fmt(v)}${g.unit || ''} <small>/ ${fmt(g.target)}</small>${met ? ' ✔' : ''}` : `${fmt(v)}${g.unit || ''} <small>→ ${g.target}${g.unit || ''} 이하</small>${met ? ' ✔' : ''}`;
+    el.classList.toggle('done', met);
+    if (met && !S.goalDone[g.key]) { S.goalDone[g.key] = true; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); Sound.ding(); }
+    if (!met) S.goalDone[g.key] = false;
+    const mg = $('#mg-' + g.key);
+    if (mg) { mg.querySelector('u').style.width = (p * 100) + '%'; mg.querySelector('b').textContent = g.dir === 'up' ? `${fmt(v)}/${fmt(g.target)}` : `${fmt(v)}%→${g.target}%`; mg.classList.toggle('done', met); }
+    if (g.key === 'pop' && S.m.cap !== undefined) {
+      const cap = S.m.cap, pop = S.pop, full = !met && pop >= cap - 5;
+      const mk = el.querySelector('.capmk'); if (mk) { mk.style.left = clamp(cap / g.target, 0, 1) * 100 + '%'; mk.style.display = cap >= g.target ? 'none' : ''; mk.classList.toggle('full', full); }
+      const cl = el.querySelector('.capline');
+      if (cl) {
+        cl.classList.toggle('full', full); cl.querySelector('.cl-v').textContent = `${fmt(pop)} / ${fmt(cap)}명`;
+        cl.querySelector('.cl-bar i').style.width = clamp(pop / Math.max(1, cap), 0, 1) * 100 + '%';
+        cl.querySelector('.cl-msg').innerHTML = met ? '' : full ? (cap < g.target ? `⚠️ 집이 꽉 찼어요! <b>집을 더 지어야</b> 목표 ${fmt(g.target)}명까지 늘어나요.` : '⚠️ 집이 꽉 찼어요!') : `빈집이 ${fmt(room)}명분 남았어요.`;
+      }
+      if (mg && false) { let bd = mg.querySelector('.mg-full'); if (!bd) { bd = document.createElement('span'); bd.className = 'mg-full'; bd.textContent = '🏠 꽉 참'; mg.appendChild(bd); } bd.style.display = full ? '' : 'none'; }
+      if (full && !S.capWarned) { S.capWarned = true; toast('🏠 집이 꽉 찼어요! 집을 더 지어야 인구가 늘어요.'); }
+      if (!full) S.capWarned = false;
+    }
+  }
+}
+function capBlock(icon, label, cur, cap, unit, goal, fullMsg, roomMsg) {
+  const full = cur < goal && cur >= cap - Math.max(5, cap * 0.02), room = Math.max(0, cap - cur);
+  return `<div class="capline${full ? ' full' : ''}" style="margin:6px 0 8px"><span class="cl-t">${icon} ${label}</span><b class="cl-v">${fmt(cur)} / ${fmt(cap)}${unit}</b><div class="cl-bar"><i style="width:${clamp(cur / Math.max(1, cap), 0, 1) * 100}%"></i></div><div class="cl-msg">${cur >= goal ? '' : full ? fullMsg : roomMsg(room)}</div></div>`;
+}
+function updateExtra() {
+  const ch = S.ch;
+  if (ch.key === 'seoul') { if (!$('#radar')) $('#extraCard').innerHTML = ch.extra(S); drawRadar(S); }
+  else $('#extraCard').innerHTML = ch.extra(S);
+}
+
+/* ---- 팔레트 (건물 카드) ---- */
+function thumb(canvas, id, twBase = 46) {
+  const w = canvas.width = 104 * DPR, h = canvas.height = 78 * DPR, c = canvas.getContext('2d');
+  c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, 104, 78);
+  if (id === 'demolish') { c.font = '44px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🚜', 52, 42); return; }
+  const bh = BLD[id].h, tw = Math.min(twBase, 70 / (bh * 0.5 + 0.9)), iso = new Iso(c, tw), cx = 52, cy = 78 - tw * 0.42;
+  iso.poly([iso.P(cx, cy, -0.5, -0.5), iso.P(cx, cy, 0.5, -0.5), iso.P(cx, cy, 0.5, 0.5), iso.P(cx, cy, -0.5, 0.5)], '#8fd66d');
+  iso.box(cx, cy, -0.5, -0.5, 0.5, 0.5, -tw * 0.12, 0, '#8fd66d', '#7a5a3c', '#654a31');
+  BLD[id].draw(iso, cx, cy, 1, 1, 0, null);
+}
+function setupPalette() {
+  const pal = $('#palette'); pal.innerHTML = '';
+  const items = [...S.ch.palette, { id: 'demolish', cost: 0, desc: '내가 지은 건물 없애기<br>(비용 절반 돌려받음)' }];
+  items.forEach(p => {
+    const el = document.createElement('div'); el.className = 'bcard' + (p.id === 'demolish' ? ' tool' : ''); el.dataset.id = p.id;
+    el.innerHTML = `<canvas></canvas><div class="bn">${p.id === 'demolish' ? '철거' : BLD[p.id].name}</div>${p.cost ? `<div class="bc">💰 ${fmt(p.cost)}</div>` : '<div class="bc" style="color:#888">도구</div>'}<div class="bd">${p.desc}</div>`;
+    thumb(el.querySelector('canvas'), p.id);
+    el.addEventListener('click', () => selectTool(p.id));
+    pal.appendChild(el);
+  });
+}
+function selectTool(id) {
+  Sound.init(); Sound.click();
+  S.tool = S.tool === id ? null : id;
+  document.querySelectorAll('.bcard').forEach(el => el.classList.toggle('sel', el.dataset.id === S.tool));
+  if (S.tool && S.tool !== 'demolish' && !S.selSeen[S.tool]) { S.selSeen[S.tool] = true; tip('sel' + S.tool, true); }
+  if (S.tool === 'demolish') toast('🚜 없앨 건물을 눌러 주세요. (비용의 절반을 돌려받아요)');
+}
+
+/* ---- 지도 터치 ---- */
+const ptrs = new Map(); let gesture = null;
+const midOf = () => { const v = [...ptrs.values()]; return [(v[0][0] + v[1][0]) / 2, (v[0][1] + v[1][1]) / 2, Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1])]; };
+gameCanvas.addEventListener('pointerdown', e => {
+  try { gameCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+  ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 1) gesture = { type: 'tap', sx: e.clientX, sy: e.clientY, px: CAM.px, py: CAM.py };
+  else if (ptrs.size === 2) { const [mx, my, d] = midOf(); gesture = { type: 'pinch', d0: Math.max(20, d), z0: CAM.z, mx, my }; }
+});
+gameCanvas.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId) || !gesture || !BASE) return;
+  ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  const r = gameCanvas.getBoundingClientRect();
+  if (gesture.type === 'pinch' && ptrs.size >= 2) {
+    const [mx, my, d] = midOf();
+    CAM.px += mx - gesture.mx; CAM.py += my - gesture.my; gesture.mx = mx; gesture.my = my;
+    zoomAt(mx - r.left, my - r.top, gesture.z0 * d / gesture.d0);
+  } else if (gesture.type === 'tap' || gesture.type === 'pan') {
+    const dx = e.clientX - gesture.sx, dy = e.clientY - gesture.sy;
+    if (gesture.type === 'tap' && Math.hypot(dx, dy) > 10) gesture.type = 'pan';
+    if (gesture.type === 'pan') { CAM.px = gesture.px + dx; CAM.py = gesture.py + dy; clampCam(); applyCam(); }
+  }
+});
+const endPtr = e => {
+  const g = gesture; ptrs.delete(e.pointerId);
+  if (ptrs.size === 0) { gesture = null; if (g && g.type === 'tap' && e.type === 'pointerup') handleTap(e.clientX, e.clientY); }
+  else if (ptrs.size === 1 && g && g.type === 'pinch') { const [v] = [...ptrs.values()]; gesture = { type: 'pan', sx: v[0], sy: v[1], px: CAM.px, py: CAM.py }; }
+};
+gameCanvas.addEventListener('pointerup', endPtr);
+gameCanvas.addEventListener('pointercancel', endPtr);
+gameCanvas.addEventListener('wheel', e => { e.preventDefault(); const r = gameCanvas.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, CAM.z * (e.deltaY < 0 ? 1.12 : 1 / 1.12)); }, { passive: false });
+function handleTap(clientX, clientY) {
+  if (!S || !VIEW) return;
+  Sound.init();
+  const r = gameCanvas.getBoundingClientRect(), px = clientX - r.left, py = clientY - r.top;
+  let [x, y] = screenToTile(VIEW, px, py);
+  if (S.tool === 'demolish' || !S.tool) { const hit = hitBuilding(px, py); if (hit) { x = hit.x; y = hit.y; } }
+  if (tileAt(S, x, y) === null) return;
+  if (!S.tool) { const b = S.bld[y][x]; if (b) showBuildingInfo(b); else { const info = S.ch.tileInfo && S.ch.tileInfo[S.tiles[y][x]]; if (info) toast(info); } return; }
+  if (S.tool === 'demolish') {
+    const b = S.bld[y][x]; if (!b) { toast('철거할 건물이 없어요.', true); return; }
+    const cost = S.ch.palette.find(p => p.id === b.id).cost, back = Math.round(cost / 2);
+    S.bld[y][x] = null; S.buildings = S.buildings.filter(o => o !== b); S.money += back;
+    dust(S, x, y); floatText(S, x, y, `+${back}`, '#16a34a', 0.8); Sound.demolish(); S.ch.tick(S); updateHUD(); updateGoals(); updateExtra();
+    return;
+  }
+  const res = canBuild(S, S.tool, x, y);
+  if (!res.ok) { if (res.reason) toast(res.reason, true); Sound.error(); S.flash = { x, y, t: performance.now() }; return; }
+  placeBuilding(S.tool, x, y);
+}
+function hitBuilding(px, py) {
+  const list = [...S.buildings].sort((a, b) => (b.x + b.y) - (a.x + a.y));
+  for (const b of list) { const [cx, cy] = tc(VIEW, b.x, b.y), h = BLD[b.id].h * VIEW.th; if (Math.abs(px - cx) < VIEW.tw * 0.42 && py < cy + VIEW.th * 0.45 && py > cy - h - VIEW.th * 0.2) return b; }
+  return null;
+}
+function placeBuilding(id, x, y) {
+  const cost = S.ch.palette.find(p => p.id === id).cost;
+  const b = { id, x, y, t0: performance.now(), v: Math.floor(hash(x, y, S.buildings.length + 7) * 64), inc: 0 };
+  S.money -= cost; S.bld[y][x] = b; S.buildings.push(b);
+  if (S.ch.onPlace) S.ch.onPlace(S, b);
+  dust(S, x, y); floatText(S, x, y, `-${fmt(cost)}`, '#dc2626', 0.6); Sound.build();
+  S.ch.tick(S); S.income = S.income; updateHUD(); updateGoals(); updateExtra();
+  if (!S.done && S.ch.goals.every(g => goalMet(g))) { S.done = true; setTimeout(chapterClear, 700); }
+}
+function showBuildingInfo(b) {
+  const p = S.ch.palette.find(q => q.id === b.id);
+  let extra = '';
+  if (b.glow) extra = '<br><b style="color:#d48a00">✨ 보너스를 받고 있어요!</b>';
+  if (b.warn) extra = '<br><b style="color:#c62828">⚠️ 문화유산 경관을 해치고 있어요!</b>';
+  toast(`<b>${BLD[b.id].name}</b> · ${p.desc.replace(/<br>/g, ' · ')}${b.inc ? ` · 💰 +${b.inc}/초` : ''}${extra}`);
+}
+
+/* ---- 알림, 조언 ---- */
+let toastTimer = null;
+function toast(html, err = false) {
+  const el = $('#toast'); el.innerHTML = html; el.classList.toggle('err', err); el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), err ? 2600 : 3200);
+}
+let bubbleTimer = null;
+function tip(key, force = false) {
+  if (!S) return;
+  const text = S.ch.tipText[key]; if (!text) return;
+  const last = S.tipsShown[key];
+  if (!force && last !== undefined && S.tickN - last < 25) return;
+  S.tipsShown[key] = S.tickN;
+  $('#advisorText').innerHTML = text;
+  const card = $('#advisorCard'); card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+  const bub = $('#bubble'); bub.querySelector('.txt').innerHTML = text; bub.classList.add('show');
+  clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => bub.classList.remove('show'), document.body.classList.contains('mode-phone') ? 6500 : 5200);
+}
+
+/* ---- 대화창 ---- */
+const DLG = { lines: [], i: 0, typing: false, timer: null, done: null, color: '#3f6fd8' };
+const escH = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function typedHTML(text, color) {
+  let html = '';
+  text.split(/(\*\*.+?\*\*)/g).forEach(part => {
+    if (!part) return;
+    const bold = /^\*\*.+\*\*$/.test(part), t = bold ? part.slice(2, -2) : part;
+    const inner = [...t].map(ch => `<span class="tc">${escH(ch)}</span>`).join('');
+    html += bold ? `<b style="color:${color}">${inner}</b>` : inner;
+  });
+  return html;
+}
+function richText(t, color) { return t.replace(/\*\*(.+?)\*\*/g, `<b style="color:${color}">$1</b>`); }
+function playDialog(lines, color, done) {
+  DLG.lines = lines.map(L => Object.assign({}, L, { text: L.text.replace(/\{name\}/g, nm()) })); DLG.i = 0; DLG.done = done; DLG.color = color;
+  $('#dialog').classList.add('show'); showLine();
+}
+function showLine() {
+  const L = DLG.lines[DLG.i], c = CHARS[L.who];
+  $('#dlgPf').innerHTML = portraitSVG(L.who, L.mood || 'happy');
+  $('#dlgName').innerHTML = `${c.name}<small>${c.role}</small>`;
+  const el = $('#dlgText');
+  el.innerHTML = typedHTML(L.text, DLG.color);
+  const spans = el.querySelectorAll('.tc'); let n = 0;
+  DLG.spans = spans; DLG.typing = true; clearInterval(DLG.timer);
+  DLG.timer = setInterval(() => {
+    if (n < spans.length) { spans[n].classList.add('on'); n++; if (n % 3 === 0) Sound.blip(); }
+    if (n >= spans.length) { clearInterval(DLG.timer); DLG.typing = false; }
+  }, 24);
+}
+function dialogNext() {
+  Sound.init();
+  if (DLG.typing) { clearInterval(DLG.timer); DLG.typing = false; DLG.spans.forEach(sp => sp.classList.add('on')); return; }
+  DLG.i++;
+  if (DLG.i >= DLG.lines.length) { $('#dialog').classList.remove('show'); const d = DLG.done; DLG.done = null; if (d) d(); }
+  else showLine();
+}
+$('#dlgBox').addEventListener('click', dialogNext);
+$('#dlgSkip').addEventListener('click', e => { e.stopPropagation(); clearInterval(DLG.timer); DLG.typing = false; DLG.i = DLG.lines.length - 1; dialogNext(); });
+
+function titleCard(ch, done) {
+  const t = TYPE[ch.type], el = $('#titleCard');
+  el.innerHTML = `<div class="tc-num" style="background:${t.color}">훈련 ${ch.id} · ${ch.era}</div><div class="tc-title">${ch.title}</div><div class="tc-sub">📼 도시 시뮬레이터 가동 · ${ch.sub}</div><div class="tc-hint">화면을 누르면 시작해요</div>`;
+  el.classList.add('show');
+  let finished = false;
+  const fin = () => { if (finished) return; finished = true; el.classList.remove('show'); el.onclick = null; done(); };
+  el.onclick = () => { Sound.init(); Sound.click(); fin(); };
+  setTimeout(fin, 3200);
+}
+
+/* ---- 모달 ---- */
+function modal(html) { $('#modalCard').innerHTML = html; $('#modal').classList.add('show'); }
+function closeModal() { $('#modal').classList.remove('show'); }
+
+/* ---- 장 시작 / 완료 ---- */
+function startChapter(id) {
+  Sound.init();
+  const ch = CHAPTERS[id - 1];
+  S = makeState(ch);
+  const t = TYPE[ch.type];
+  $('#hudChapter').innerHTML = `<i style="background:${t.color}">훈련${id}</i><span class="cname">${ch.city}</span><span class="typ"> · ${t.name}</span>`;
+  $('#side').classList.remove('open');
+  $('#advisor .pf').innerHTML = portraitSVG('instructor');
+  $('#bubble .pf').innerHTML = portraitSVG('instructor');
+  $('#advisorText').innerHTML = '교관의 브리핑을 듣고 있어요…';
+  $('#btnSpeed').innerHTML = '▶<span class="lbl"> 1배속</span>';
+  setupPalette(); setupGoals(); updateHUD(); updateGoals(); updateExtra();
+  CAM.z = defaultZoom(); CAM.px = 0; CAM.py = 0;
+  show('screen-game');
+  titleCard(ch, () => playDialog(ch.intro, t.color, () => { S.paused = false; tip('start', true); }));
+}
+function chapterClear() {
+  const ch = S.ch, t = TYPE[ch.type];
+  S.paused = true; S.tool = null; document.querySelectorAll('.bcard').forEach(el => el.classList.remove('sel'));
+  Sound.success(); confetti(t.color);
+  const ban = $('#banner'); ban.classList.add('show');
+  setTimeout(() => { ban.classList.remove('show'); playDialog(ch.outro, t.color, () => showLearnCard(ch)); }, 2100);
+}
+function showLearnCard(ch) {
+  const t = TYPE[ch.type];
+  if (!SAVE.cleared.includes(ch.id)) { SAVE.cleared.push(ch.id); persist(); }
+  modal(`<div class="modal-head" style="background:${t.color}"><canvas id="learnIco"></canvas><div><div style="font-size:15px;opacity:.9;font-family:'Gowun Dodum'">🏅 훈련 ${ch.id} 통과! 배지를 받았어요</div>${t.name} 배지</div></div>
+    <div class="modal-body">
+      <div class="learn-def">${t.name}란? <span style="color:${t.color}">${ch.learn.def}</span></div>
+      <div class="learn-sec">📼 실제로는 이렇게 되었어요 · 기록 속 ${t.name}</div>
+      <div class="learn-grid">${miniKorea(ch)}<div class="ex-list">${ch.learn.examples.map(e => `<div class="ex"><b style="color:${t.color}">${e[0]}</b>${e[1]}</div>`).join('')}</div></div>
+      <div class="learn-note">💡 ${ch.learn.note}</div>
+    </div>
+    <div class="modal-foot"><button class="btn" id="btnLearnNext">훈련 지도로 →</button></div>`);
+  const ic = $('#learnIco'); ic.width = 70 * DPR; ic.height = 58 * DPR; drawIcon(ic, t.icon, 70, 58);
+  $('#btnLearnNext').onclick = () => { Sound.click(); closeModal(); openMap(ch.id); };
+}
+function drawIcon(cv, id, w, h) {
+  const c = cv.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, w, h);
+  const bh = BLD[id].h, tw = Math.min(w * 0.8, (h - 4) / (bh * 0.5 + 0.45)), iso = new Iso(c, tw), cx = w / 2, cy = h - tw * 0.3;
+  iso.poly([iso.P(cx, cy, -0.5, -0.5), iso.P(cx, cy, 0.5, -0.5), iso.P(cx, cy, 0.5, 0.5), iso.P(cx, cy, -0.5, 0.5)], '#8fd66d');
+  BLD[id].draw(iso, cx, cy, 1, 2, 0, null);
+}
+
+/* 축하 꽃가루 */
+function confetti(color) {
+  const cv = $('#fxCanvas'), c = cv.getContext('2d'), r = cv.getBoundingClientRect(), W = r.width, H = r.height;
+  const cols = [color, '#ffc23a', '#ff7a45', '#22b06a', '#3f6fd8', '#ffffff', '#e91e63'];
+  const ps = Array.from({ length: 160 }, () => ({ x: W / 2 + (Math.random() - 0.5) * 80, y: H * 0.45, vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 14 - 4, s: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, col: cols[Math.floor(Math.random() * cols.length)] }));
+  const t0 = performance.now();
+  (function step(now) {
+    c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, H);
+    for (const p of ps) { p.vy += 0.38; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.col; c.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); c.restore(); }
+    if (now - t0 < 3200) requestAnimationFrame(step); else c.clearRect(0, 0, W, H);
+  })(t0);
+}
+
+/* =========================================================
+   10. 대한민국 지도 (훈련 지도)
+   ========================================================= */
+const KOREA = [[126.15,37.75],[126.45,37.80],[126.68,37.95],[126.95,38.05],[127.20,38.30],[127.55,38.32],[127.85,38.30],[128.10,38.33],[128.30,38.45],[128.37,38.62],[128.50,38.35],[128.60,38.18],[128.75,37.95],[128.92,37.75],[129.05,37.62],[129.12,37.48],[129.25,37.30],[129.35,37.05],[129.42,36.80],[129.40,36.55],[129.38,36.30],[129.42,36.10],[129.57,36.08],[129.50,35.95],[129.45,35.75],[129.42,35.55],[129.35,35.35],[129.20,35.18],[129.05,35.07],[128.90,35.08],[128.75,35.05],[128.60,34.98],[128.70,34.85],[128.72,34.75],[128.55,34.72],[128.48,34.85],[128.42,34.85],[128.25,34.90],[128.05,34.92],[127.90,34.78],[127.75,34.72],[127.60,34.80],[127.45,34.62],[127.25,34.55],[127.05,34.60],[126.85,34.48],[126.60,34.32],[126.45,34.38],[126.30,34.55],[126.35,34.80],[126.25,35.05],[126.35,35.30],[126.45,35.55],[126.55,35.80],[126.65,35.98],[126.55,36.15],[126.50,36.35],[126.30,36.55],[126.15,36.75],[126.30,36.95],[126.55,36.92],[126.80,37.00],[126.70,37.15],[126.62,37.30],[126.58,37.45],[126.55,37.60],[126.35,37.62]];
+const JEJU = [[126.15,33.30],[126.25,33.45],[126.55,33.55],[126.85,33.50],[126.95,33.42],[126.85,33.25],[126.55,33.20],[126.30,33.22]];
+const pr = (lon, lat) => [(lon - 125.6) * 81, (38.9 - lat) * 100];
+const ptsStr = arr => arr.map(p => pr(p[0], p[1]).map(n => n.toFixed(1)).join(',')).join(' ');
+function isUnlocked(id) { return SAVE.unlockAll || id === 1 || SAVE.cleared.includes(id - 1) || SAVE.cleared.includes(id); }
+function nextChapter() { return CHAPTERS.find(c => !SAVE.cleared.includes(c.id) && isUnlocked(c.id)); }
+function koreaSVG() {
+  const nxt = nextChapter();
+  let s = `<svg viewBox="0 0 373 600" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ec9f"/><stop offset="1" stop-color="#a5d97e"/></linearGradient>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1d4f73" flood-opacity=".3"/></filter></defs>
+  <polygon points="${ptsStr(KOREA)}" fill="url(#land)" stroke="#fff" stroke-width="3" stroke-linejoin="round" filter="url(#sh)"/>
+  <polygon points="${ptsStr(JEJU)}" fill="url(#land)" stroke="#fff" stroke-width="3" stroke-linejoin="round" filter="url(#sh)"/>
+  <rect x="292" y="36" width="72" height="74" rx="10" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="2"/>
+  <ellipse cx="314" cy="66" rx="7" ry="5.5" fill="url(#land)" stroke="#fff" stroke-width="2"/><circle cx="346" cy="88" r="3" fill="url(#land)" stroke="#fff" stroke-width="1.5"/>
+  <text x="314" y="84" font-size="11" text-anchor="middle" fill="#1d3557" font-family="Jua">울릉도</text><text x="346" y="103" font-size="11" text-anchor="middle" fill="#1d3557" font-family="Jua">독도</text>`;
+  CHAPTERS.forEach(ch => { if (!SAVE.cleared.includes(ch.id)) return; const col = TYPE[ch.type].color; ch.related.forEach(r => { const [x, y] = pr(r[1], r[2]); s += `<circle cx="${x}" cy="${y}" r="5.5" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${x + r[3]}" y="${y + r[4]}" font-size="12.5" font-family="Jua" fill="#1d3557" text-anchor="${r[5] || 'start'}" stroke="#fff" stroke-width="3" paint-order="stroke">${r[0]}</text>`; }); });
+  CHAPTERS.forEach(ch => {
+    const [x, y] = pr(ch.lonlat[0], ch.lonlat[1]), col = TYPE[ch.type].color, done = SAVE.cleared.includes(ch.id), un = isUnlocked(ch.id), isNext = nxt && nxt.id === ch.id;
+    s += `<g class="mk" data-id="${ch.id}" opacity="${un ? 1 : 0.55}">`;
+    if (isNext) s += `<circle cx="${x}" cy="${y}" r="13" fill="${col}" opacity=".5"><animate attributeName="r" values="13;26;13" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;.55" dur="1.6s" repeatCount="indefinite"/></circle>`;
+    s += `<circle cx="${x}" cy="${y}" r="13" fill="${un ? col : '#9aa5b1'}" stroke="#fff" stroke-width="3.5"/><text x="${x}" y="${y + 1}" font-size="14" font-family="Jua" fill="#fff" text-anchor="middle" dominant-baseline="middle">${done ? '✓' : un ? ch.id : '🔒'}</text>`;
+    s += `<text x="${x + ch.label[0]}" y="${y + ch.label[1]}" font-size="16" font-family="Jua" fill="#1d3557" text-anchor="${ch.label[2]}" stroke="#fff" stroke-width="4" paint-order="stroke" dominant-baseline="middle">${ch.city}</text></g>`;
+  });
+  return s + '</svg>';
+}
+function miniKorea(ch) {
+  const col = TYPE[ch.type].color;
+  let s = `<svg viewBox="20 10 330 580" xmlns="http://www.w3.org/2000/svg"><polygon points="${ptsStr(KOREA)}" fill="#dfeecf" stroke="#b9d3a0" stroke-width="3"/><polygon points="${ptsStr(JEJU)}" fill="#dfeecf" stroke="#b9d3a0" stroke-width="3"/>`;
+  const pts = [[ch.city, ...ch.lonlat], ...ch.related.map(r => [r[0], r[1], r[2]])];
+  pts.forEach((p, i) => { const [x, y] = pr(p[1], p[2]); s += `<circle cx="${x}" cy="${y}" r="${i ? 10 : 14}" fill="${col}" stroke="#fff" stroke-width="4"/>`; });
+  return s + '</svg>';
+}
+function openMap(justCleared) {
+  $('#koreaWrap').innerHTML = koreaSVG();
+  $('#koreaWrap').querySelectorAll('.mk').forEach(g => g.addEventListener('click', () => { const id = +g.dataset.id; if (isUnlocked(id)) { Sound.click(); startChapter(id); } }));
+  const nxt = nextChapter();
+  $('#mapSub').innerHTML = `<b>${nm()} 교육생</b>, 시뮬레이터로 우리나라 도시들이 생겨난 순간에 들어가 보세요. <b>앞 훈련의 결과가 다음 훈련의 이유</b>가 돼요! <button class="teacher" id="btnRename">이름 바꾸기</button> <button class="teacher" id="btnBrief">교관 브리핑 다시 듣기</button>`;
+  $('#btnRename').onclick = () => askName(() => openMap());
+  $('#btnBrief').onclick = () => playDialog(PROLOGUE, '#24406b', () => {});
+  $('#badgeRow').innerHTML = `<span class="br-label">🏅 배지 ${SAVE.cleared.length}/5</span>` + CHAPTERS.map(ch => { const t = TYPE[ch.type], got = SAVE.cleared.includes(ch.id); return `<span class="badge${got ? ' got' : ''}" style="${got ? `background:${t.color};border-color:${t.color}` : ''}">${got ? t.name : '?'}</span>`; }).join('');
+  $('#chList').innerHTML = '';
+  CHAPTERS.forEach((ch, idx) => {
+    const t = TYPE[ch.type], done = SAVE.cleared.includes(ch.id), un = isUnlocked(ch.id);
+    const el = document.createElement('div');
+    el.className = 'ch-card' + (!un ? ' locked' : '') + (nxt && nxt.id === ch.id ? ' next' : '');
+    el.innerHTML = `<canvas></canvas><div><span class="ch-tag" style="background:${t.color}">훈련 ${ch.id} · ${ch.era}</span>${done ? ` <span class="ch-tag" style="background:#fff;color:${t.color};box-shadow:inset 0 0 0 2px ${t.color}">🏅 ${t.name}</span>` : ''}<div class="ch-city">${ch.city} <span style="font-size:14px;color:var(--muted);font-family:'Gowun Dodum'">${ch.title}</span></div><div class="ch-goal">🎯 ${ch.goalText}</div></div><div class="ch-state" style="color:${done ? '#22b06a' : un ? t.color : '#9aa5b1'}">${done ? '✅ 완료' : un ? '▶ 도전' : '🔒 잠김'}</div>`;
+    const cv = el.querySelector('canvas'); cv.width = 76 * DPR; cv.height = 64 * DPR; drawIcon(cv, t.icon, 76, 64);
+    el.addEventListener('click', () => { if (un) { Sound.click(); startChapter(ch.id); } });
+    $('#chList').appendChild(el);
+    if (ch.next) { const ln = document.createElement('div'); ln.className = 'ch-link'; ln.innerHTML = done ? `↓ ${ch.next}` : '↓ <span style="opacity:.6">훈련을 마치면 다음 이야기가 열려요</span>'; $('#chList').appendChild(ln); }
+  });
+  $('#btnQuiz').disabled = SAVE.cleared.length < CHAPTERS.length;
+  $('#btnUnlock').textContent = SAVE.unlockAll ? '🔒 교사용: 잠금 다시 켜기' : '🔓 교사용: 모든 장 열기';
+  show('screen-map');
+  if (justCleared && SAVE.cleared.length === CHAPTERS.length) setTimeout(() => toast('🎉 배지 5개를 모두 모았어요! <b>배움 공책 정리하기</b>로 수료해 보세요.'), 400);
+}
+
+/* =========================================================
+   11. 배움 공책 & 임명장
+   ========================================================= */
+const PROLOGUE = [
+  { who: 'instructor', text: '반가워요, **{name} 교육생**! 미래 도시 아카데미에 온 걸 환영해요. 나는 여러분의 훈련을 맡은 **한도윤 교관**이에요.' },
+  { who: 'instructor', text: '지난 시간에는 도시가 무엇인지 배웠죠? 오늘은 우리나라의 여러 도시가 **어떻게 생겨나고 자라 왔는지** 분석하는 훈련을 할 거예요.' },
+  { who: 'instructor', text: '이 장치는 **도시 시뮬레이터**예요. 기록 속 도시를 그대로 재현해서, 그 시절 도시 계획가들이 마주했던 선택을 직접 해 볼 수 있죠.' },
+  { who: 'instructor', text: '시뮬레이션이니까 **실패해도 괜찮아요.** 훈련이 끝나면 **실제로는 어떻게 되었는지** 기록도 함께 보여 줄게요.' },
+  { who: 'instructor', text: '잘 보세요. 도시들은 서로 이어져 있어요. **한 도시에서 생긴 변화가 다음 도시를 만들어 내거든요.** 그 흐름을 따라가 보세요.' },
+  { who: 'instructor', text: '훈련을 하나 마칠 때마다 **도시 유형 배지**를 줄게요. 다섯 개를 모두 모으면 수료예요. 첫 훈련, **1970년대 울산**으로 출발!' }
+];
+function askName(done) {
+  modal(`<div class="modal-head" style="background:#24406b">🎓 교육생 등록</div><div class="modal-body">미래 도시 아카데미에 온 걸 환영해요!<br>교관이 부를 이름을 적어 주세요.<input id="nameInput" class="name-input" maxlength="10" placeholder="이름" value="${SAVE.name || ''}"></div><div class="modal-foot"><button class="btn" id="nameOk">등록하기</button></div>`);
+  const inp = $('#nameInput'); setTimeout(() => inp.focus(), 100);
+  const ok = () => { const v = inp.value.trim(); if (!v) { inp.classList.remove('wrong'); void inp.offsetWidth; inp.classList.add('wrong'); return; } SAVE.name = v; persist(); closeModal(); Sound.click(); done(); };
+  $('#nameOk').onclick = ok; inp.addEventListener('keydown', e => { if (e.key === 'Enter') ok(); });
+}
+function beginTraining() {
+  Sound.init(); Sound.click();
+  const prologue = () => playDialog(PROLOGUE, '#24406b', () => { SAVE.prologue = true; persist(); openMap(); });
+  if (!SAVE.name) askName(prologue); else if (!SAVE.prologue) prologue(); else openMap();
+}
+const QUIZ = [
+  { ans: 'industrial', text: '항구 주변에 산업 단지를 건설하며 발달함.', ex: '울산' },
+  { ans: 'planned', text: '수도권에 집중되어 있는 공공 기관을 다른 지역으로 옮겨 계획적으로 만듦.', ex: '세종특별자치시' },
+  { ans: 'comprehensive', text: '정치, 경제, 교육, 문화의 중심지 역할을 함.', ex: '서울' },
+  { ans: 'newtown', text: '대도시의 문제를 해결하기 위해 건설함.', ex: '김포' },
+  { ans: 'tourism', text: '관광이나 문화 산업이 발달함.', ex: '경주' }
+];
+let quizPick = {};
+function openQuiz() {
+  quizPick = {};
+  $('#quizRows').innerHTML = QUIZ.map((q, i) => `<div class="q-row"><button class="blank" data-i="${i}">( ? )</button><div>${q.text} <span class="q-ex">(${q.ex})</span></div></div>`).join('');
+  $('#quizRows').querySelectorAll('.blank').forEach(b => b.addEventListener('click', () => pickFor(+b.dataset.i)));
+  $('#quizMsg').textContent = ''; $('#btnGrade').textContent = '✔ 채점하기';
+  show('screen-quiz');
+}
+function pickFor(i) {
+  Sound.click();
+  const keys = Object.keys(TYPE);
+  modal(`<div class="modal-head" style="background:#26446f">어떤 도시일까요?</div><div class="modal-body"><div style="margin-bottom:12px">${QUIZ[i].text} <span class="q-ex">(${QUIZ[i].ex})</span></div><div class="picker">${keys.map(k => `<button class="pick" data-k="${k}" style="background:${TYPE[k].color}">${TYPE[k].name}</button>`).join('')}</div></div>`);
+  $('#modalCard').querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
+    quizPick[i] = b.dataset.k; const bl = $(`.blank[data-i="${i}"]`); bl.textContent = TYPE[b.dataset.k].name; bl.className = 'blank filled'; closeModal(); Sound.click();
+  }));
+}
+function grade() {
+  if ($('#btnGrade').dataset.done === '1') { openCert(); return; }
+  let right = 0;
+  QUIZ.forEach((q, i) => { const bl = $(`.blank[data-i="${i}"]`); if (!quizPick[i]) { bl.className = 'blank wrong'; return; } const ok = quizPick[i] === q.ans; bl.className = 'blank filled ' + (ok ? 'right' : 'wrong'); if (ok) right++; });
+  if (right === QUIZ.length) { $('#quizMsg').innerHTML = '🎉 모두 정답! 훌륭해요!'; $('#quizMsg').style.color = '#16834c'; $('#btnGrade').textContent = '🎓 수료증 받기'; $('#btnGrade').dataset.done = '1'; Sound.success(); }
+  else { $('#quizMsg').innerHTML = `${right} / ${QUIZ.length} 정답! 빨간 칸을 다시 골라 보세요.`; $('#quizMsg').style.color = '#c62828'; Sound.error(); }
+}
+function openCert() {
+  $('#btnGrade').dataset.done = '0';
+  const d = new Date(); $('#certDate').textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+  if (!$('#certName').value) $('#certName').value = SAVE.name || '';
+  $('#stamps').innerHTML = Object.keys(TYPE).map(k => `<div class="stamp"><canvas data-k="${k}" style="border-color:${TYPE[k].color}"></canvas><div style="color:${TYPE[k].color}">🏅 ${TYPE[k].name}</div></div>`).join('');
+  $('#stamps').querySelectorAll('canvas').forEach(cv => { cv.width = 80 * DPR; cv.height = 68 * DPR; drawIcon(cv, TYPE[cv.dataset.k].icon, 80, 68); });
+  show('screen-cert');
+}
+
+/* =========================================================
+   12. 타이틀 화면 배경 (살아 움직이는 도시)
+   ========================================================= */
+function makeDemo() {
+  const base = CHAPTERS.find(c => c.key === 'seoul');
+  DEMO = makeState(Object.assign({}, base, { init: base.init, cars: () => 16 }), { demo: true });
+  const pool = ['office', 'apt', 'shop', 'house', 'park', 'univ', 'culture', 'admin', 'office', 'apt', 'subway'];
+  for (let y = 0; y < DEMO.rows; y++) for (let x = 0; x < DEMO.cols; x++) {
+    if (DEMO.tiles[y][x] !== '.' || hash(x, y, 777) > 0.62) continue;
+    const id = pool[Math.floor(hash(x, y, 778) * pool.length)], b = { id, x, y, t0: -99999, v: Math.floor(hash(x, y, 779) * 64), inc: 0 };
+    DEMO.bld[y][x] = b; DEMO.buildings.push(b);
+  }
+  for (let i = 0; i < 12; i++) spawnCar(DEMO);
+}
+
+/* =========================================================
+   13. 버튼 연결 & 시작
+   ========================================================= */
+$('#btnStart').onclick = beginTraining;
+$('#btnHome').onclick = () => { Sound.click(); show('screen-title'); };
+$('#btnQuiz').onclick = () => { Sound.click(); openQuiz(); };
+$('#btnQuizBack').onclick = () => { Sound.click(); openMap(); };
+$('#btnGrade').onclick = grade;
+$('#btnCertMap').onclick = () => { Sound.click(); openMap(); };
+$('#btnCertHome').onclick = () => { Sound.click(); show('screen-title'); };
+function askPassword(done) {
+  modal(`<div class="modal-head" style="background:#26446f">🔒 교사용 기능</div><div class="modal-body">선생님 비밀번호를 입력해 주세요.<input id="pwInput" class="name-input" type="password" inputmode="numeric" maxlength="8" placeholder="비밀번호" autocomplete="off"></div><div class="modal-foot"><button class="btn white sm" id="pwNo">취소</button><button class="btn sm" id="pwOk">확인</button></div>`);
+  const inp = $('#pwInput'); setTimeout(() => inp.focus(), 100);
+  const ok = () => { if (inp.value === '1212') { closeModal(); Sound.click(); done(); } else { inp.value = ''; inp.placeholder = '비밀번호가 달라요'; inp.classList.remove('wrong'); void inp.offsetWidth; inp.classList.add('wrong'); Sound.error(); } };
+  $('#pwOk').onclick = ok; $('#pwNo').onclick = closeModal; inp.addEventListener('keydown', e => { if (e.key === 'Enter') ok(); });
+}
+$('#btnUnlock').onclick = () => askPassword(() => { SAVE.unlockAll = !SAVE.unlockAll; persist(); openMap(); });
+$('#btnReset').onclick = () => askPassword(() => {
+  modal(`<div class="modal-head" style="background:#c62828">기록을 지울까요?</div><div class="modal-body">이 기기의 훈련 기록과 교육생 이름이 모두 지워져요.<br>다음 학생이 교육생 등록부터 새로 시작할 수 있어요.</div><div class="modal-foot"><button class="btn white sm" id="mNo">취소</button><button class="btn sm" id="mYes">지우기</button></div>`);
+  $('#mNo').onclick = closeModal; $('#mYes').onclick = () => { SAVE = { cleared: [], unlockAll: false, name: '', prologue: false }; persist(); closeModal(); show('screen-title'); };
+});
+$('#btnMenu').onclick = () => {
+  Sound.click(); const was = S.paused; S.paused = true;
+  modal(`<div class="modal-head" style="background:#26446f">훈련 지도로 돌아갈까요?</div><div class="modal-body">지금까지 지은 건물은 사라지고, 다음에 이 장을 처음부터 다시 해요.</div><div class="modal-foot"><button class="btn white sm" id="mNo">계속하기</button><button class="btn sm" id="mYes">훈련 지도로</button></div>`);
+  $('#mNo').onclick = () => { closeModal(); S.paused = was; }; $('#mYes').onclick = () => { closeModal(); openMap(); };
+};
+$('#btnStory').onclick = () => { Sound.click(); playDialog(S.ch.intro, TYPE[S.ch.type].color, () => {}); };
+$('#btnSpeed').onclick = () => { Sound.click(); S.speed = S.speed >= 3 ? 1 : S.speed + 1; $('#btnSpeed').innerHTML = `${'▶'.repeat(S.speed)}<span class="lbl"> ${S.speed}배속</span>`; };
+$('#btnMute').onclick = () => { Sound.muted = !Sound.muted; $('#btnMute').textContent = Sound.muted ? '🔇' : '🔊'; };
+document.addEventListener('visibilitychange', () => { if (document.hidden && S) S.acc = 0; });
+
+makeDemo();
+resizeTitle();
+requestAnimationFrame(loop);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S && current === 'screen-game') { setupPalette(); updateHUD(); } });
+</script>
+</body>
+</html>
