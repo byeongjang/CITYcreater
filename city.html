@@ -632,6 +632,149 @@ body.mode-phone .vc-stamp{top:40px;width:54px;height:54px;font-size:12px;}
 body.mode-phone .vc-ok{display:inline;}
 body.mode-phone .vc-stamp{display:none;}
 body.mode-phone .vc-pic{background:radial-gradient(circle at 50% 62%,var(--soft) 0 42px,transparent 43px);}
+/* ===== 새 시스템 ===== */
+.time-opts{flex-wrap:wrap}.time-opts button{min-width:22%}
+.hud-pill .stage{background:rgba(255,255,255,.18);border-radius:8px;padding:1px 6px;margin-left:2px;font-size:12px}
+.hud-pill .stage:empty{display:none}
+.hud-btn.finish{background:#e0703a}
+#zoomCtl button.off{opacity:.45}
+#zoomCtl button.on{background:#ffb300;color:#fff}
+#heatLegend{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(20,32,58,.86);color:#fff;border-radius:12px;padding:6px 12px;font-size:13px;z-index:4;display:none;white-space:nowrap}
+#heatLegend.show{display:block}
+#heatLegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}
+.sys-panel{margin-top:8px;border-radius:14px;background:#f4f7fc;padding:8px 10px}
+.sys-panel.big{background:linear-gradient(135deg,#eefaf6,#f3efff);border:2px solid #cfe9df;animation:sysIn .35s ease}
+@keyframes sysIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sys-h{font-family:Jua,sans-serif;font-size:15px;color:var(--navy);margin-bottom:6px}.sys-h small{font-family:'Gowun Dodum';font-size:11.5px;color:var(--muted)}
+.sys-h.small{font-size:13px;margin-bottom:4px}
+.sys-chips{display:flex;flex-wrap:wrap;gap:6px}.sys-chip{background:#fff;border-radius:10px;padding:3px 9px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sys-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sys-item{display:flex;gap:8px;align-items:flex-start;background:#fff;border-radius:11px;padding:7px 8px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.sys-item .si{font-size:22px;line-height:1}.sys-item>div>b{display:block;font-size:13.5px;color:var(--navy)}.sys-item small{display:block;font-size:11.5px;line-height:1.35;color:#5b6879}
+.tut-tog{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;cursor:pointer}.tut-tog input{width:18px;height:18px;accent-color:#0f766e}
+@media (max-width:700px){.sys-list{grid-template-columns:1fr}}
+#tut{position:fixed;inset:0;z-index:300;display:none}
+#tut.show{display:block}
+#tutSpot{position:fixed;border-radius:14px;box-shadow:0 0 0 4px #ffd54f,0 0 0 9999px rgba(10,18,40,.55);pointer-events:none;transition:all .3s ease;animation:spotP 1.2s ease-in-out infinite}
+@keyframes spotP{50%{box-shadow:0 0 0 7px #ffd54f,0 0 0 9999px rgba(10,18,40,.55)}}
+#tutBox{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(620px,94vw);background:#fff;border-radius:20px;padding:14px 16px;display:flex;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#tutBox.low{bottom:auto;top:auto;bottom:24px}
+#tutBox .pf{width:70px;height:70px;flex:none;border-radius:50%;overflow:hidden;background:#e8f0fb}
+#tutBox .tb{flex:1;min-width:0}.tn{font-family:Jua,sans-serif;color:#0f766e;font-size:14px}.tn span{float:right;color:var(--muted)}
+#tutText{font-size:15.5px;line-height:1.55;margin:4px 0 10px;color:#1d2b3f}
+.tf{display:flex;justify-content:flex-end;gap:8px}
+.quest{background:#eaf7ef;border:2px solid #b7e2c6;border-radius:13px;padding:8px 10px;margin-bottom:10px;font-size:13.5px}
+.quest.hot{background:#fff1e6;border-color:#ffc89a}.quest.idle{background:#f3f5f9;border-color:#e3e8ef;color:#5b6879}
+.quest small{display:block;font-size:11.5px;color:#5b6879;margin-top:3px}.quest.idle small{display:inline;margin-left:6px}
+.q-h{display:flex;justify-content:space-between;font-family:Jua,sans-serif;font-size:15px;color:#1b5e20}.quest.hot .q-h{color:#c2410c}
+.q-t{margin:3px 0 6px;line-height:1.4}.quest .bar{height:7px;background:#d7ecdd}.quest .bar i{background:#22a35f}.quest.hot .bar i{background:#f97316}
+.tax-box{background:#f5f8ff;border-radius:14px;padding:9px 10px;margin-bottom:10px}
+.tax-h{font-family:Jua,sans-serif;font-size:16px;color:var(--navy);margin-bottom:6px}.tax-h small{font-family:'Gowun Dodum';font-size:12px;color:var(--muted);margin-left:6px}
+.tax-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tax-row button{background:#fff;border-radius:11px;padding:7px 4px;border:2px solid #e3e8ef;color:var(--navy)}
+.tax-row button b{display:block;font-size:14px}.tax-row button small{display:block;font-size:10.5px;color:var(--muted);line-height:1.3;margin-top:2px}
+.tax-row button.on{border-color:#3f6fd8;background:#e9f0ff}
+@media (max-width:700px){.tax-row{grid-template-columns:repeat(3,1fr)}}
+.pol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pol{background:#fff;border:2px solid #d9e6e2;border-radius:14px;padding:9px 7px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;color:var(--navy)}
+.pol .pi{font-size:28px}.pol b{font-size:14px}.pol small{font-size:11.5px;color:#5b6879;line-height:1.35;flex:1}
+.pol .pst{margin-top:4px;font-size:12px;border-radius:8px;padding:2px 8px;background:#eef2f8;color:#5b6879}.pol .pst.cost{background:#fff4d6;color:#a16207}.pol .pst.on{background:#0f766e;color:#fff}
+.pol.act{border-color:#0f766e;background:#ecfdf8}.pol[disabled]:not(.act){opacity:.5}
+.pol:not([disabled]):hover{border-color:#0f766e;transform:translateY(-2px)}
+@media (max-width:760px){.pol-grid{grid-template-columns:repeat(2,1fr)}}
+.slots{display:flex;flex-direction:column;gap:8px}
+.slot{display:flex;align-items:center;gap:10px;background:#f6f8fc;border-radius:14px;padding:7px;border:2px solid #e6ebf2}
+.slot.empty{opacity:.75}
+.sl-pic{width:96px;height:66px;border-radius:10px;object-fit:cover;flex:none;background:#dfe7f1;display:flex;align-items:center;justify-content:center;font-size:12px;color:#8a97a8}
+.sl-info{flex:1;min-width:0}.sl-info b{display:block;font-size:14.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sl-info small{display:block;font-size:12px;color:#5b6879;margin-top:2px}
+.sl-d{color:#fff;border-radius:6px;padding:0 5px;font-size:11px}
+.sl-btns{display:flex;gap:6px;flex:none}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.badge{background:#f1f3f7;border-radius:14px;padding:9px;text-align:center;filter:grayscale(1);opacity:.55}
+.badge.got{background:linear-gradient(160deg,#fff7d6,#ffe9a8);filter:none;opacity:1;box-shadow:0 3px 10px rgba(224,156,18,.25)}
+.badge .bi{font-size:30px}.badge b{display:block;font-size:14px;color:var(--navy)}.badge small{display:block;font-size:11px;color:#6b7a90;line-height:1.35}
+.rep-badges{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.rep-badges span{background:#fff4cc;border-radius:9px;padding:2px 8px;font-size:12.5px}
+.graph-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0}.graph-tabs button{background:#eef2f8;border-radius:9px;padding:4px 9px;font-size:12.5px;color:var(--navy)}.graph-tabs button.on{background:var(--navy);color:#fff}
+.graph-leg{display:flex;gap:10px;font-size:12px;color:#5b6879;margin:2px 0}.graph-leg i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:4px;vertical-align:3px}
+.graph-cv{width:100%;height:auto;background:#fbfcfe;border-radius:12px;border:1px solid #e6ebf2}
+#hud .hud-btn .lbl{display:none}
+@media (min-width:1560px){body:not(.mode-phone) #hud .hud-btn .lbl{display:inline}}
+#hud .hud-btn{padding:7px 9px}
+body.mode-phone[data-kind="s2"] #hud{flex-wrap:wrap;row-gap:5px;overflow:visible}
+body.mode-phone[data-kind="s2"] #hud .spacer{flex-basis:100%;height:0;margin:0}
+#heatLegend{bottom:auto;top:10px;left:auto;right:62px;transform:none}
+body.mode-phone #heatLegend{top:58px;right:auto;left:50%;transform:translateX(-50%);font-size:12px}
+
+/* ===== 지도 조작 버튼 (정리) ===== */
+#zoomCtl{gap:8px}
+#zoomCtl .zc-grp{display:flex;flex-direction:column;gap:3px;background:rgba(255,255,255,.92);border-radius:16px;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+#zoomCtl .zc-h{font-size:10px;color:#7a8799;text-align:center;font-family:Jua,sans-serif;letter-spacing:.5px}
+#zoomCtl .zc-grp button{width:46px;height:44px;border-radius:11px;background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;color:#26446f}
+#zoomCtl .zc-grp button:hover{background:#eef3fb}
+#zoomCtl .zc-grp button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#zoomCtl .zc-grp button span{font-size:10px;line-height:1;font-family:'Gowun Dodum',sans-serif;font-weight:700;white-space:nowrap;letter-spacing:-.3px}
+#zoomCtl .zc-grp.tools button{color:#b45309}
+#zoomCtl .zc-grp.tools button.on{background:#ffb300;color:#fff}
+#zoomCtl .zc-grp.tools:has(button[style*="none"]){display:none}
+body.mode-phone #zoomCtl .zc-grp button{width:42px;height:40px}
+body.mode-phone #zoomCtl .zc-h{display:none}
+#palTop{display:flex;align-items:flex-end;gap:6px;padding-right:10px}
+#palTop #palTabs{flex:1;min-width:0}
+#zUndo{flex:none;display:flex;align-items:center;gap:5px;background:#fff4e5;color:#b45309;border:2px solid #fdba74;border-radius:12px 12px 0 0;border-bottom:none;padding:6px 11px;font-size:13.5px;font-family:Jua,sans-serif}
+#zUndo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#zUndo b{font-family:'Gowun Dodum';font-size:12px;background:#f97316;color:#fff;border-radius:7px;padding:0 5px}
+#zUndo b:empty{display:none}
+#zUndo.off{background:#f3f4f6;color:#9aa3af;border-color:#e5e7eb}
+body.mode-phone #zUndo{padding:5px 8px;font-size:12px}
+/* 인구 이동 */
+.hud-pill .rate{font-size:11.5px;border-radius:7px;padding:0 5px;margin-left:3px}
+.hud-pill .rate:empty{display:none}.hud-pill .rate.up{background:#16a34a}.hud-pill .rate.down{background:#dc2626}.hud-pill .rate.full{background:#f59e0b}
+#hudPopPill.click{cursor:pointer}#hudPopPill.click:hover{filter:brightness(1.15)}
+.flow-mini{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;background:#eef4ff;border:2px solid #c9d8f5;border-radius:12px;padding:7px 10px;margin-bottom:10px;font-size:13px;color:var(--navy);text-align:left}
+.flow-mini b.up{color:#16a34a}.flow-mini b.down{color:#dc2626}.flow-mini b.full{color:#d97706}.flow-mini i{font-style:normal;color:#3f6fd8;font-size:12px}
+.flow-mini span:nth-child(2){font-size:11.5px;color:#5b6879}
+.fl-top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.fl-top>div{background:#f4f7fc;border-radius:12px;padding:8px;text-align:center}.fl-top small{display:block;font-size:12px;color:#6b7a90}.fl-top b{font-family:Jua,sans-serif;font-size:20px;color:var(--navy)}
+.fl-top .pos b,.fl-sum .pos,.fl-v.pos{color:#16a34a}.fl-top .neg b,.fl-sum .neg,.fl-v.neg{color:#dc2626}
+.fl-sec{font-family:Jua,sans-serif;font-size:15px;color:var(--navy);margin:4px 0 6px}
+.fl-row{display:flex;align-items:center;gap:9px;padding:6px 4px;border-bottom:1px dashed #e3e8ef}
+.fl-row.block{background:#fff7e6;border-radius:9px}
+.fl-ic{font-size:20px;width:26px;text-align:center}.fl-t{flex:1;min-width:0}.fl-t b{display:block;font-size:14px}.fl-t small{display:block;font-size:12px;color:#6b7a90;line-height:1.35}
+.fl-v{font-family:Jua,sans-serif;font-size:16px;color:#8a97a8;white-space:nowrap}
+.fl-sum{text-align:center;font-size:16px;margin:10px 0 6px}.fl-sum b{font-family:Jua,sans-serif;font-size:19px}
+.fl-tip{background:#fff7e6;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5}.fl-tip div+div{margin-top:4px}
+.fl-note{font-size:12.5px;color:#5b6879;margin-top:8px}
+.bc .jb{margin-left:5px;background:#e0ecff;color:#1d4ed8;border-radius:6px;padding:0 5px;font-size:11.5px;font-family:'Gowun Dodum';font-weight:700}
+.bc .jb.home{background:#fff0d6;color:#b45309}
+/* 말풍선 넘기기 */
+#bubble.show .txt{pointer-events:auto;cursor:pointer}
+#bubble .more{display:block;font-size:11.5px;color:#3f6fd8;margin-top:4px;font-family:Jua,sans-serif}
+#bubble .more:empty{display:none}
+#advisorText .adv-i+.adv-i{margin-top:6px;padding-top:6px;border-top:1px dashed #e3e8ef}
+#advisorText .adv-i.old{font-size:12.5px;color:#7a8799}
+/* 상단 숫자 칸 고정 (숫자가 바뀌어도 흔들리지 않게) */
+#hud .hud-pill{font-variant-numeric:tabular-nums}
+#hudMoney,#hudInc,#hudPop,#hudPopRate,#hudTime,#hudDate,#hudCrisis{display:inline-block;white-space:nowrap}
+#hudMoney{min-width:4.5em;text-align:right}
+#hudInc{min-width:5.6em;text-align:center}
+#hudPop{min-width:3.3em;text-align:right}
+#hudPopRate{min-width:5.8em;text-align:center}
+#hudPopRate:empty{display:none}
+#hudTime{min-width:4.3em;text-align:center}
+#hudDate{min-width:4.9em}
+#hudCrisis{min-width:8.4em}
+
+.st-mini{display:flex;align-items:center;gap:6px;width:100%;font-size:12px;color:#5b6879}
+.st-mini i{flex:1;height:6px;background:#e3e8ef;border-radius:4px;overflow:hidden;display:block}.st-mini em{display:block;height:100%;border-radius:4px}
+.flow-mini i:last-child{margin-left:auto}
+.st-box{background:#f6f8fc;border-radius:12px;padding:9px 11px;margin-bottom:10px;font-size:13px;line-height:1.45}
+.st-h{font-family:Jua,sans-serif;font-size:16px;color:var(--navy);display:flex;justify-content:space-between}
+.st-box .bar{height:8px;margin:5px 0 8px}
+.st-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.st-g span{background:#fff;border-radius:10px;padding:6px 8px;font-size:12px;color:#5b6879}.st-g b{display:block;font-family:Jua,sans-serif;font-size:17px;color:var(--navy)}.st-g small{display:block;font-size:11px}
+.st-fin{background:#fff4e5;border-radius:10px;padding:6px 10px;margin-bottom:8px;font-size:13px;color:#9a3412}
+
+.scn-in{display:block;width:100%;margin:10px 0 8px;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #9fd5de;font-family:'Gowun Dodum',sans-serif}
+.scn-sug{display:flex;flex-wrap:wrap;gap:6px}.scn-sug button{background:#e0f2f5;color:#0e7490;border-radius:10px;padding:5px 10px;font-size:13.5px}
 
 </style>
 </head>
@@ -681,12 +824,15 @@ body.mode-phone .vc-pic{background:radial-gradient(circle at 50% 62%,var(--soft)
     <div class="setup-form">
       <div class="panel-title" style="padding-right:50px">🏗️ 나만의 도시 개발 준비</div>
       <div class="field"><label>🏙️ 우리 도시 이름</label><input id="cityName" maxlength="10" placeholder="예) 푸른바다시"></div>
+      <div class="field"><label>📐 지도 크기</label><div class="goal-chips" id="sizeChips"></div></div>
       <div class="field"><label>🗺️ 지도 번호</label><div class="seed-row"><input id="seedInput" inputmode="numeric" maxlength="4"><button class="btn white sm" id="btnSeedRnd">🎲 새 지도</button></div><small>선생님이 알려 준 번호를 넣으면 반 친구들과 <b>같은 땅</b>에서 시작해요. 같은 땅에서 서로 어떤 도시를 만들었는지 비교해 보세요!</small></div>
       <div class="field"><label>🎯 어떤 곳을 만들어 볼까요? <button class="teacher" id="btnTypes">📋 성적표 종류 자세히</button></label><div class="goal-chips" id="goalChips"></div><small id="goalHint"></small></div>
-      <div class="field"><label>🎚️ 난이도</label><div class="goal-chips" id="diffChips"></div><small id="diffHint"></small></div>
-      <div class="field"><label>⏱ 훈련 시간</label><div class="time-row"><span id="timeLabel">15분</span><button class="teacher" id="btnTime">🔒 교사용: 시간 바꾸기</button></div><small>시간이 끝나면 30년 동안 자란 우리 도시의 성적표가 나와요.</small></div>
+      <div class="field"><label>🎚️ 난이도</label><div class="goal-chips" id="diffChips"></div><small id="diffHint"></small><div id="sysPanel"></div></div>
+      <div class="field"><label>⏱ 훈련 시간</label><div class="time-row"><span id="timeLabel">15분</span><button class="teacher" id="btnTime">⏱ 시간 바꾸기</button></div><small>시간이 끝나면 30년 동안 자란 우리 도시의 성적표가 나와요. ♾️ 무한이면 원할 때 끝내요.</small></div>
       <div class="panel-foot" style="margin-top:auto">
         <button class="btn" id="btnS2Go">🏗️ 도시 개발 시작</button>
+        <button class="btn white sm" id="btnLoad">📂 불러오기</button>
+        <button class="btn white sm" id="btnBadges">🏅 배지</button>
         <button class="btn white sm" id="btnSetupHome">처음 화면</button>
         <span class="spacer"></span><button class="teacher" id="btnReset2">↺ 기록 지우기</button>
       </div>
@@ -702,11 +848,15 @@ body.mode-phone .vc-pic{background:radial-gradient(circle at 50% 62%,var(--soft)
     <div class="hud-pill" id="hudDatePill">📅 <span id="hudDate"></span></div>
     <div class="hud-pill time" id="hudTimePill">⏱ <span id="hudTime"></span></div>
     <div class="hud-pill" id="hudMoneyPill">💰 <span id="hudMoney">0</span> <small class="inc" id="hudInc"></small></div>
+    <div class="hud-pill" id="hudPopPill">👥 <span id="hudPop">0</span><small>명</small> <small class="rate" id="hudPopRate"></small> <small class="stage" id="hudStage"></small></div>
     <div class="hud-pill crisis" id="hudCrisisPill" style="display:none">🚨 <span id="hudCrisis"></span></div>
-    <div class="hud-pill" id="hudPopPill">👥 <span id="hudPop">0</span><small>명</small></div>
     <div class="hud-pill" id="hudGoalPill">🎯 <span id="hudGoal"></span></div>
     <span class="spacer"></span>
-    <button class="hud-btn" id="btnStory">📜<span class="lbl"> 이야기</span></button>
+    <button class="hud-btn" id="btnPolicy">📜<span class="lbl"> 정책</span></button>
+    <button class="hud-btn" id="btnSpeed">⏩ 1배</button>
+    <button class="hud-btn finish" id="btnFinish">🏁<span class="lbl"> 마치기</span></button>
+    <button class="hud-btn" id="btnSave">💾<span class="lbl"> 저장</span></button>
+    <button class="hud-btn" id="btnStory">💬<span class="lbl"> 이야기</span></button>
     <button class="hud-btn" id="btnPause">⏸<span class="lbl"> 멈춤</span></button>
     <button class="hud-btn" id="btnMute">🔊</button>
   </div>
@@ -715,7 +865,16 @@ body.mode-phone .vc-pic{background:radial-gradient(circle at 50% 62%,var(--soft)
       <canvas id="gameCanvas"></canvas>
       <canvas id="fxCanvas"></canvas>
       <div id="miniGoals"></div>
-      <div id="zoomCtl"><button id="zIn" title="크게">＋</button><button id="zOut" title="작게">－</button><button id="zFit" title="처음 크기">⟲</button><button id="zRot" title="지도 돌리기">🔄</button></div>
+      <div id="zoomCtl">
+        <div class="zc-grp"><div class="zc-h">화면</div>
+          <button id="zIn" title="크게 보기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>크게</span></button>
+          <button id="zOut" title="작게 보기"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span>작게</span></button>
+          <button id="zFit" title="처음 화면으로"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.2"/></svg><span>처음대로</span></button>
+          <button id="zRot" title="지도를 90° 돌리기"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.2h-4.2"/></svg><span>돌리기</span></button>
+        </div>
+        <div class="zc-grp tools" id="zcTools"><button id="zHeat" title="오염·교통 문제 지도"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>문제 지도</span></button></div>
+      </div>
+      <div id="heatLegend"></div>
       <div id="toast"></div>
       <div id="bubble"><div class="pf"></div><div class="txt"></div></div>
       <div id="banner">체험 완료! 🎉</div>
@@ -727,7 +886,7 @@ body.mode-phone .vc-pic{background:radial-gradient(circle at 50% 62%,var(--soft)
       <div class="card" id="advisorCard"><h4>💬 교관의 조언</h4><div id="advisor"><div class="pf"></div><div id="advisorText"></div></div></div>
     </div>
   </div>
-  <div id="palWrap"><div id="palTabs"></div><div id="palette"></div></div>
+  <div id="palWrap"><div id="palTop"><div id="palTabs"></div><button id="zUndo" title="방금 지은 것을 10초 안에 취소하고 돈을 모두 돌려받아요"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>건설 취소 <b id="undoLeft"></b></button></div><div id="palette"></div></div>
 </div>
 
 <!-- 1단계 정리 -->
@@ -782,6 +941,9 @@ body.mode-phone .vc-pic{background:radial-gradient(circle at 50% 62%,var(--soft)
 <div id="titleCard"></div>
 <div id="modal"><div class="modal-card" id="modalCard"></div></div>
 </div>
+
+<!-- 튜토리얼 -->
+<div id="tut"><div id="tutSpot"></div><div id="tutBox"><div class="pf"></div><div class="tb"><div class="tn">한도윤 교관 · 새 기능 익히기 <span id="tutNum"></span></div><div id="tutText"></div><div class="tf"><button class="btn white sm" id="tutSkip">건너뛰기</button><button class="btn sm" id="tutNext">다음 ▶</button></div></div></div></div>
 
 <script>
 'use strict';
@@ -1256,6 +1418,12 @@ function drawGroundStatic(ctx, iso, st, x, y, cx, cy) {
   else if (c === 'S') base = '#a3abb4';
   else if (c === 'b') base = '#b9c0c7';
   else if (c === 'T') base = '#e3d7bd';
+  else if (c === 'X') base = '#9a8866';
+  else if (c === 'J') base = '#5fae4a';
+  else if (c === 'Y') base = '#a0916f';
+  else if (c === 'K') base = '#7d6d5a';
+  else if (c === 'O') base = '#6fb85a';
+  else if (c === 'Q') base = st.info && st.info.special === 'tea' ? '#b8a77c' : '#6d5a44';
   else if (c === 'g') base = hash(hx, hy, 9) > 0.5 ? '#b3c868' : '#aac262';
   // 섬 옆면 (디오라마 느낌)
   const depth = th * 0.75;
@@ -1459,7 +1627,7 @@ function drawWorld(ctx, iso, st, V, now, opts = {}) {
   const objs = [], fx = [];
   for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) {
     const c = st.tiles[y][x];
-    if ('tmphSbMTB'.includes(c) && !st.bld[y][x]) objs.push({ d: x + y, f: () => { const [cx, cy] = tc(V, x, y); drawPreset(ctx, iso, st, x, y, c, cx, cy, now, fx); } });
+    if ('tmphSbMTBXJYKOQ'.includes(c) && !st.bld[y][x]) objs.push({ d: x + y, f: () => { const [cx, cy] = tc(V, x, y); drawPreset(ctx, iso, st, x, y, c, cx, cy, now, fx); } });
   }
   pushBuildings(objs, ctx, iso, st, V, now, fx);
   for (const car of st.cars) objs.push({ d: car.fx + car.fy + 0.03, f: () => drawCar(ctx, iso, V, car) });
@@ -1991,7 +2159,7 @@ const FAC = {
   ecoriver: { up: 1, cat: 'eco', cost: 250, tiles: 'v', emo: '🐟', out: { env: 4, eco: 6, cul: 1 },
     desc: '강 위 1칸 · 동식물이 사는 하천 · 친환경성↑', tileText: '생태 하천은 <b>강</b> 위에 만들어요. 파란 강을 눌러 보세요.',
     learn: '다양한 동식물이 살 수 있도록 강을 <b>생태 하천</b>으로 가꿔요. 집 가까이 있으면 주민들의 산책로가 돼요.' },
-  wetland: { up: 2, cat: 'eco', cost: 400, tiles: '.s', emo: '🦢', out: { env: 6, eco: 10, tour: 2 }, rule: (s, x, y) => nb4(s, x, y).some(c => c !== null && isWater(c)), ruleText: '습지 보호 구역은 <b>강이나 바다와 맞닿은 땅</b>에 만들어요.',
+  wetland: { up: 2, cat: 'eco', cost: 400, tiles: '.sK', emo: '🦢', out: { env: 6, eco: 10, tour: 2 }, rule: (s, x, y) => nb4(s, x, y).some(c => c !== null && isWater(c)), ruleText: '습지 보호 구역은 <b>강이나 바다와 맞닿은 땅</b>에 만들어요.',
     desc: '물가 2칸 · 야생 동식물 보호 · 친환경성↑', tileText: '습지 보호 구역은 <b>강이나 바다 옆의 평평한 땅·모래사장</b>에 만들어요.',
     learn: '다양한 야생 동식물이 사는 곳을 <b>습지 보호 구역</b>으로 지정해요. 가까운 고깃배와 양식장도 물이 깨끗해져 더 잘 돼요.' },
   npark: { up: 3, cat: 'eco', cost: 600, tiles: 'tg', emo: '🏞️', out: { env: 10, eco: 14, tour: 6, jobs: 10 },
@@ -2023,7 +2191,7 @@ const FAC = {
   stadium: { up: 6, cat: 'public', cost: 800, tiles: '.A', emo: '🏟️', out: { cul: 9, tour: 6, jobs: 30, money: 6 }, desc: '운동·여가', learn: '<b>운동장</b>에서 경기를 보거나 운동하며 여가를 즐겨요.' },
   museum: { up: 4, cat: 'public', cost: 700, tiles: '.A', emo: '🏺', out: { cul: 5, tour: 5, jobs: 15, money: 3 }, bonus: (s, x, y) => near(s, 'heritage', x, y, 2), bonusMul: { tour: 2 },
     desc: '문화유산 가까우면 관광 2배', learn: '<b>박물관</b>에서 옛 물건과 역사를 배워요.' },
-  hotel: { up: 3, cat: 'tour', cost: 600, tiles: '.A', emo: '🏯', out: { tour: 6, money: 6, jobs: 20 }, bonus: (s, x, y) => near(s, 'heritage', x, y, 2), bonusMul: { tour: 2 },
+  hotel: { up: 3, cat: 'tour', cost: 600, tiles: '.A', emo: '🏯', out: { tour: 6, money: 6, jobs: 35 }, bonus: (s, x, y) => near(s, 'heritage', x, y, 2), bonusMul: { tour: 2 },
     desc: '문화유산 가까우면 관광 2배', learn: '전통 멋을 살린 <b>한옥 호텔</b>이에요.', bonusLearn: '문화유산 가까이라 관광객이 2배로 찾아와요! 🏯' },
   info: { up: 2, cat: 'tour', cost: 300, tiles: '.A', emo: 'ℹ️', out: { tour: 3, jobs: 5 }, bonus: (s, x, y) => near(s, 'spot', x, y, 3), bonusMul: { tour: 2 },
     desc: '볼거리 가까우면 관광 2배', learn: '<b>관광 안내소</b>에서 여행 정보를 알려 줘요.' },
@@ -2031,19 +2199,23 @@ const FAC = {
   rail: { up: 10, cat: 'traffic', cost: 900, tiles: '.A', emo: '🚆', out: { transit: 4, money: 2, jobs: 15 }, desc: '교통 혼잡↓↓', learn: '<b>도시철도</b>로 많은 사람이 한 번에 이동해요.' }
 };
 const PAL_ORDER = {
-  nature: ['paddy', 'greenhouse', 'mushroom', 'ranch', 'fishboat', 'seafarm'],
-  eco: ['park', 'ecoriver', 'wetland', 'npark'],
+  nature: ['paddy', 'greenhouse', 'mushroom', 'ranch', 'fishboat', 'seafarm', 'reclaim'],
+  eco: ['park', 'ecoriver', 'wetland', 'npark', 'recycle', 'sewage', 'cleanup'],
   life: ['house', 'apt', 'aptc', 'shop', 'market', 'mart', 'dept', 'school', 'hospital'],
   industry: ['factory', 'warehouse', 'port', 'refinery', 'shipyard', 'office'],
-  public: ['gov', 'univ', 'culture', 'stadium', 'museum'],
+  public: ['gov', 'univ', 'culture', 'stadium', 'museum', 'pump'],
   tour: ['beach', 'ski', 'resort', 'inn', 'food', 'hotel', 'info'],
   traffic: ['road', 'subway', 'rail']
 };
 const facName = id => BLD[id].name;
-const PUBLIC = ['park', 'npark', 'wetland', 'ecoriver', 'school', 'hospital', 'gov', 'univ', 'culture', 'stadium', 'museum', 'subway', 'rail', 'info'];
+const PUBLIC = ['recycle', 'sewage', 'pump', 'park', 'npark', 'wetland', 'ecoriver', 'school', 'hospital', 'gov', 'univ', 'culture', 'stadium', 'museum', 'subway', 'rail', 'info'];
 const INCOME_RATE = { money: 0.8, ind: 0.8, agri: 0.15, admin: 0.3, tour: 0.25, conv: 0.3, cul: 0.15, eco: 0.25, cap: 0.012 };
 /* 시설 하나의 대략적인 초당 수입 − 유지비 (카드에 보여 줄 값) */
-function estNet(id) { const f = FAC[id], o = f.out || {}; let v = -(f.up || 0); for (const k in INCOME_RATE) v += (o[k] || 0) * INCOME_RATE[k]; return v; }
+function estNet(id) {
+  const f = FAC[id], o = f.out || {}; let v = 0; for (const k in INCOME_RATE) v += (o[k] || 0) * INCOME_RATE[k];
+  if (o.jobs && typeof S !== 'undefined' && S && S.m && S.m.staff) { const s = S.m.staff; v *= Math.min(1, s.workers / Math.max(1, s.jobs + o.jobs)); }
+  return v - (f.up || 0);
+}
 function tileReasonGeneric(c) {
   if (isWater(c)) return c === 'v' ? '강 위에는 생태 하천과 다리만 만들 수 있어요.' : '바다에는 고깃배, 양식장, 항구만 만들 수 있어요.';
   if (c === 'r') return '도로 위에는 지을 수 없어요.';
@@ -2053,6 +2225,12 @@ function tileReasonGeneric(c) {
   if (c === 'g') return '산비탈에는 목장, 스키장, 휴양 시설, 집, 공원 등을 지을 수 있어요.';
   if (c === 's') return '모래사장에는 해수욕장, 숙박 시설, 식당 등을 지을 수 있어요.';
   if ('MTB'.includes(c)) return '소중한 문화유산이에요! 그 위에는 지을 수 없어요.';
+  if (c === 'Y') return '🧹 정화 사업을 하고 있어요. 조금만 기다리면 깨끗한 땅이 돼요.';
+  if (c === 'K') return '🦀 갯벌이에요! 습지 보호 구역으로 지정하거나, 🚛 매립해서 땅으로 만들 수 있어요.';
+  if (c === 'O') return '♨️ 온천이에요! 그 위에는 지을 수 없어요. 가까이에 휴양 시설·숙박 시설을 지으면 관광객이 많이 와요.';
+  if (c === 'Q') return '🌿 소중한 특산물 밭이에요! 그 위에는 지을 수 없어요. 가까이에 농장이나 시장을 지으면 좋아요.';
+  if (c === 'X') return '☣️ 오염된 땅이에요! 그 위에는 지을 수 없어요. 가까이 있는 집·농장·관광지도 피해를 입어요.';
+  if (c === 'J') return '⛰️ 아름다운 절경이에요! 그 위에는 지을 수 없어요. 가까이에 국립공원이나 관광 시설을 지으면 효과가 커요.';
   if (c === 'S' || c === 'h') return '이미 사람들이 살고 있는 곳이에요.';
   return '여기에는 지을 수 없어요.';
 }
@@ -2072,6 +2250,138 @@ const TILE_INFO = {
   M: '👑 <b>문화유산</b>(옛 왕의 무덤): 가까이 한옥 호텔이나 박물관을 지으면 관광객이 늘어요.',
   T: '🏛️ <b>문화유산</b>(옛 천문대): 가까이 한옥 호텔이나 박물관을 지으면 관광객이 늘어요.',
   B: '🛕 <b>문화유산</b>(옛 절): 가까이 한옥 호텔이나 박물관을 지으면 관광객이 늘어요.'
+};
+
+/* 새 지형: ☣️ 환경 오염 지역 · ⛰️ 절경 */
+const _drawPreset0 = drawPreset;
+drawPreset = function (ctx, iso, st, x, y, c, cx, cy, now, fx) {
+  if (c !== 'X' && c !== 'J') return _drawPreset0(ctx, iso, st, x, y, c, cx, cy, now, fx);
+  const th = iso.th, P = (a, b, z = 0) => iso.P(cx, cy, a, b, z), hx = x, hy = y, t = (now || 0) / 1000;
+  if (c === 'X') {
+    iso.quad(cx, cy, -0.46, -0.46, 0.46, 0.46, 0.5, '#8e7d5f');
+    iso.ell(cx, cy, -0.12 + hash(hx, hy, 1) * 0.2, 0.08, 0.2, 0.6, 'rgba(48,40,60,.78)');
+    iso.ell(cx, cy, -0.1 + hash(hx, hy, 1) * 0.2, 0.06, 0.08, 0.8, 'rgba(160,120,200,.45)');
+    if (hash(hx, hy, 7) > 0.45) {
+      iso.boxC(cx, cy, -0.34, -0.36, 0.06, -0.02, 0, th * 0.55, '#7d7368');
+      iso.fL(cx, cy, -0.02, -0.3, -0.18, th * 0.15, th * 0.35, '#3d3a37'); iso.fL(cx, cy, -0.02, -0.08, 0.02, th * 0.15, th * 0.35, '#3d3a37');
+      iso.boxC(cx, cy, -0.3, -0.32, -0.2, -0.22, th * 0.55, th * 1.45, '#8b5a3c');
+      for (let i = 0; i < 3; i++) { const k = ((t * 0.35 + i / 3 + hash(hx, hy, 9)) % 1), [sx, sy] = P(-0.25, -0.27, th * (1.5 + k * 1.6)); ctx.fillStyle = `rgba(90,86,80,${0.45 * (1 - k)})`; ctx.beginPath(); ctx.arc(sx + k * 8, sy, th * (0.16 + k * 0.28), 0, Math.PI * 2); ctx.fill(); }
+    } else {
+      [[0.18, -0.25], [0.3, -0.05], [0.05, 0.25]].forEach(([a, b], i) => { if (hash(hx, hy, 20 + i) < 0.25) return; const col = ['#b45309', '#a16207', '#4d7c0f'][i]; iso.boxC(cx, cy, a - 0.06, b - 0.06, a + 0.06, b + 0.06, 0, th * 0.3, col); iso.quad(cx, cy, a - 0.06, b - 0.06, a + 0.06, b + 0.06, th * 0.3 + 0.4, '#facc15'); });
+      iso.boxC(cx, cy, -0.36, 0.1, -0.12, 0.32, 0, th * 0.22, '#6b6257');
+    }
+    const [wx, wy] = P(0.3, 0.3, th * 0.25); ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(wx, wy - 7); ctx.lineTo(wx + 6, wy + 4); ctx.lineTo(wx - 6, wy + 4); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#111'; ctx.font = 'bold 8px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', wx, wy + 3);
+  } else {
+    const H = th * (1.6 + hash(hx, hy, 3) * 0.9), rock = ['#a7a29a', '#b5b0a6', '#9b968e'][Math.floor(hash(hx, hy, 4) * 3)];
+    const pk = [[-0.22, -0.12, 1], [0.16, -0.2, 0.72], [0.02, 0.2, 0.55]];
+    pk.forEach(([a, b, s]) => {
+      const h = H * s, w = 0.17 * (0.8 + s * 0.4), base = [P(a - w, b + w), P(a + w, b + w), P(a + w, b - w)], top = P(a, b, h), mid = P(a + w * 0.2, b, h * 0.55);
+      iso.poly([base[0], base[1], mid, top], shade(rock, 0.05)); iso.poly([base[1], base[2], top, mid], shade(rock, -0.22));
+      iso.tree(cx, cy, a, b, 0.45, 'cone', hx * 3 + hy, h * 0.98);
+    });
+    if (hash(hx, hy, 6) > 0.4) {
+      const [fx0, fy0] = P(-0.04, 0.12, H * 0.8), [fx1, fy1] = P(-0.04, 0.12, 0);
+      const g = ctx.createLinearGradient(0, fy0, 0, fy1); g.addColorStop(0, 'rgba(160,220,255,.9)'); g.addColorStop(1, 'rgba(230,248,255,.95)'); ctx.fillStyle = g; ctx.fillRect(fx0 - 3, fy0, 6, fy1 - fy0);
+      ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1; for (let i = 0; i < 3; i++) { const k = (t * 0.9 + i / 3) % 1; ctx.beginPath(); ctx.moveTo(fx0 - 2 + i * 2, fy0 + (fy1 - fy0) * k); ctx.lineTo(fx0 - 2 + i * 2, fy0 + (fy1 - fy0) * Math.min(1, k + 0.15)); ctx.stroke(); }
+      iso.ell(cx, cy, -0.04, 0.2, 0.18, 0.6, 'rgba(120,200,250,.85)'); iso.ell(cx, cy, -0.04, 0.2, 0.09, 0.8, 'rgba(255,255,255,.7)');
+    }
+  }
+};
+
+/* ===== 새 시설: 재활용 센터 · 하수 처리장 · 방재 시설 · 정화 사업 · 갯벌 매립 ===== */
+Object.assign(BLD, {
+  recycle: { name: '재활용 센터', h: 1.1, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k, c = iso.ctx;
+    iso.quad(cx, cy, -0.48, -0.48, 0.48, 0.48, 0.5, '#b9c3b4');
+    iso.boxC(cx, cy, -0.42, -0.42, 0.26, 0.12, 0, H * 0.78, '#e8efe2');
+    iso.fL(cx, cy, 0.12, -0.36, -0.02, 0, H * 0.5, '#5b7a4f');
+    iso.gable(cx, cy, -0.44, -0.44, 0.28, 0.14, H * 0.78, H * 0.2, 'x', '#43a047', '#e8efe2');
+    [['#1e88e5', -0.36], ['#fdd835', -0.16], ['#43a047', 0.04], ['#e53935', 0.24]].forEach(([col, a]) => { iso.boxC(cx, cy, a, 0.26, a + 0.14, 0.4, 0, H * 0.3, col); iso.quad(cx, cy, a, 0.26, a + 0.14, 0.4, H * 0.3 + 0.5, shade(col, -0.2)); });
+    const [px, py] = iso.P(cx, cy, 0.27, -0.15, H * 0.62); c.fillStyle = '#2e7d32'; c.beginPath(); c.arc(px, py, iso.th * 0.2, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff'; c.font = `bold ${Math.max(7, iso.th * 0.26)}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('♻', px, py + 0.5);
+  } },
+  sewage: { name: '하수 처리장', h: 0.9, draw(iso, cx, cy, k, v, t) {
+    const H = iso.th * k, c = iso.ctx;
+    iso.quad(cx, cy, -0.48, -0.48, 0.48, 0.48, 0.5, '#c5cbd0');
+    for (const [a, b] of [[-0.2, -0.16], [0.18, 0.2]]) {
+      iso.ell(cx, cy, a, b, 0.24, H * 0.18, '#9aa3ab'); iso.ell(cx, cy, a, b, 0.2, H * 0.2, '#4fb3bf');
+      const ph = (t || 0) / 900 + a * 9, [p0, q0] = iso.P(cx, cy, a, b, H * 0.21), [p1, q1] = iso.P(cx, cy, a + Math.cos(ph) * 0.18, b + Math.sin(ph) * 0.18, H * 0.21);
+      c.strokeStyle = '#e0e6ea'; c.lineWidth = 2; c.beginPath(); c.moveTo(p0, q0); c.lineTo(p1, q1); c.stroke();
+    }
+    iso.boxC(cx, cy, 0.14, -0.42, 0.42, -0.12, 0, H * 0.7, '#dfe5ea'); iso.quad(cx, cy, 0.14, -0.42, 0.42, -0.12, H * 0.7 + 0.5, '#1e88e5');
+  } },
+  pump: { name: '방재 시설', h: 1.0, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k;
+    iso.quad(cx, cy, -0.48, -0.48, 0.48, 0.48, 0.5, '#b0b8bf');
+    iso.boxC(cx, cy, -0.46, 0.3, 0.46, 0.44, 0, H * 0.32, '#8d969d');
+    iso.boxC(cx, cy, -0.34, -0.36, 0.22, 0.16, 0, H * 0.85, '#eceff1');
+    iso.fL(cx, cy, 0.16, -0.3, 0.1, H * 0.6, H * 0.72, '#f57c00');
+    iso.quad(cx, cy, -0.36, -0.38, 0.24, 0.18, H * 0.85 + 0.5, '#546e7a');
+    for (const a of [0.28, 0.38]) iso.boxC(cx, cy, a, -0.2, a + 0.06, -0.14, 0, H * 0.55, '#1565c0');
+  } },
+  cleanup: { name: '오염 정화 사업', h: 0.9, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k;
+    iso.quad(cx, cy, -0.46, -0.46, 0.46, 0.46, 0.5, '#9a8866');
+    iso.boxC(cx, cy, -0.24, -0.1, 0.2, 0.24, H * 0.12, H * 0.45, '#fbc02d'); iso.boxC(cx, cy, -0.3, -0.16, 0.26, 0.3, 0, H * 0.14, '#424242');
+    iso.boxC(cx, cy, -0.18, -0.06, 0.04, 0.12, H * 0.45, H * 0.75, '#fdd835');
+    const c = iso.ctx, [a1, b1] = iso.P(cx, cy, 0.1, 0.0, H * 0.6), [a2, b2] = iso.P(cx, cy, 0.42, -0.28, H * 0.95), [a3, b3] = iso.P(cx, cy, 0.44, -0.36, H * 0.2);
+    c.strokeStyle = '#f9a825'; c.lineWidth = Math.max(2, iso.th * 0.1); c.lineCap = 'round'; c.beginPath(); c.moveTo(a1, b1); c.lineTo(a2, b2); c.lineTo(a3, b3); c.stroke();
+  } },
+  reclaim: { name: '갯벌 매립', h: 0.8, draw(iso, cx, cy, k, v) {
+    const H = iso.th * k;
+    iso.quad(cx, cy, -0.46, -0.46, 0.46, 0.46, 0.5, '#7f6f5c'); iso.quad(cx, cy, -0.46, -0.46, 0.05, 0.46, 0.8, '#b59a6a');
+    iso.boxC(cx, cy, -0.1, -0.2, 0.34, 0.12, H * 0.1, H * 0.5, '#e65100'); iso.boxC(cx, cy, -0.36, -0.2, -0.1, 0.12, H * 0.1, H * 0.6, '#ffb300');
+    iso.boxC(cx, cy, -0.36, -0.22, 0.36, 0.14, 0, H * 0.12, '#37474f');
+  } }
+});
+Object.assign(FAC, {
+  recycle: { up: 1.5, cat: 'eco', cost: 450, tiles: '.A', emo: '♻️', out: { env: 3, jobs: 25 }, showIf: () => FEAT('land'), rule: adjRoad, ruleText: '재활용 센터는 쓰레기차가 드나드는 <b>도로 옆</b>에 지어요.',
+    desc: '도로 옆 · 주민 쓰레기 오염 −25%', learn: '<b>재활용 센터</b>에서 쓰레기를 나누어 다시 쓰면 쓰레기로 생기는 오염이 줄어요.' },
+  sewage: { up: 1.8, cat: 'eco', cost: 500, tiles: '.A', emo: '💧', out: { env: 4, jobs: 15 }, showIf: () => FEAT('land'), rule: (s, x, y) => near(s, 'river', x, y, 2) || DIRS.some(([a, b]) => tileAt(s, x + a, y + b) === 'w'), ruleText: '하수 처리장은 깨끗해진 물을 흘려보낼 <b>강이나 바다 가까이</b>(2칸 안)에 지어요.',
+    desc: '물가 · 공장 오염 −15% · 오염 지역의 물 피해를 막아요', learn: '<b>하수 처리장</b>은 더러운 물을 깨끗하게 만들어 강과 바다로 보내요. 공장 폐수로 생기는 오염도 줄어요.' },
+  pump: { up: 1.5, cat: 'public', cost: 400, tiles: '.gA', emo: '🛡️', out: { jobs: 8 }, showIf: () => FEAT('land'),
+    desc: '주변 3칸 재해(침수·산사태) 피해를 막아요', learn: '<b>방재 시설</b>(빗물 펌프장·옹벽 등)은 큰비가 올 때 마을을 지켜 줘요. 위험한 곳에는 미리 대비해야 해요.' },
+  cleanup: { up: 0, cat: 'eco', cost: 300, tiles: 'X', tool: 'Y', emo: '🧹', out: {}, showIf: s => FEAT('land') && s.cache.pollzone.length > 0,
+    desc: '오염 지역 1칸 · 반년 뒤 깨끗한 땅', tileText: '정화 사업은 <b>☣️ 오염 지역</b>에서 해요. 갈색 오염된 땅을 눌러 보세요.',
+    learn: '오염된 땅을 <b>정화</b>하면 다시 쓸 수 있는 땅이 돼요. 그 자리에 공원을 만들면 <b>재생 공원</b>이 돼요. (서울 난지도 쓰레기 매립지 → 월드컵 공원)' },
+  reclaim: { up: 0, cat: 'nature', cost: 150, tiles: 'K', tool: '.', emo: '🚛', out: {}, showIf: s => FEAT('land') && s.cache.tidal.length > 0,
+    desc: '갯벌 1칸 → 땅 · 생태·친환경성↓', tileText: '매립은 <b>🦀 갯벌</b>에서 해요.',
+    learn: '갯벌을 <b>매립</b>하면 땅이 생기지만, 그곳에 살던 생물이 사라지고 바다를 깨끗하게 해 주던 힘도 사라져요.' }
+});
+
+const _drawPreset1 = drawPreset;
+drawPreset = function (ctx, iso, st, x, y, c, cx, cy, now, fx) {
+  if (!'YKOQ'.includes(c)) return _drawPreset1(ctx, iso, st, x, y, c, cx, cy, now, fx);
+  const th = iso.th, P = (a, b, z = 0) => iso.P(cx, cy, a, b, z), t = (now || 0) / 1000, hx = x, hy = y;
+  if (c === 'Y') {
+    iso.quad(cx, cy, -0.46, -0.46, 0.46, 0.46, 0.5, '#a0916f');
+    for (let i = 0; i < 5; i++) { const a = -0.42 + i * 0.21; iso.boxC(cx, cy, a, 0.4, a + 0.04, 0.44, 0, th * 0.3, i % 2 ? '#212121' : '#fbc02d'); iso.boxC(cx, cy, 0.4, a, 0.44, a + 0.04, 0, th * 0.3, i % 2 ? '#fbc02d' : '#212121'); }
+    BLD.cleanup.draw(iso, cx, cy, 0.8, 0);
+    const k = st.cleaning && st.cleaning.find(q => q.x === x && q.y === y);
+    if (k) { const r = clamp(1 - (k.until - st.tickN) / Math.round(st.secPerYear * 0.6), 0, 1), [bx, by] = P(0, 0, th * 1.5), w = iso.tw * 0.4; ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(bx - w / 2, by, w, 5); ctx.fillStyle = '#4ade80'; ctx.fillRect(bx - w / 2, by, w * r, 5); }
+  } else if (c === 'K') {
+    iso.quad(cx, cy, -0.5, -0.5, 0.5, 0.5, 0.3, '#806f5b');
+    iso.ell(cx, cy, -0.18 + hash(hx, hy, 1) * 0.2, 0.12, 0.16, 0.5, 'rgba(140,190,210,.55)');
+    iso.ell(cx, cy, 0.2, -0.18 + hash(hx, hy, 2) * 0.2, 0.11, 0.5, 'rgba(160,205,225,.5)');
+    const [a1, b1] = P(-0.5, -0.1 + hash(hx, hy, 3) * 0.2, 0.5), [a2, b2] = P(0.5, 0.1, 0.5); ctx.strokeStyle = 'rgba(120,180,210,.7)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(a1, b1); ctx.quadraticCurveTo((a1 + a2) / 2, (b1 + b2) / 2 + 4, a2, b2); ctx.stroke();
+    if (hash(hx, hy, 5) > 0.4) { const [cxx, cyy] = P(0.1 + Math.sin(t * 0.7 + hx) * 0.08, 0.22, 1); ctx.fillStyle = '#e4572e'; ctx.beginPath(); ctx.ellipse(cxx, cyy, 2.6, 1.8, 0, 0, Math.PI * 2); ctx.fill(); }
+    if (hash(hx, hy, 6) > 0.55) { const [bx, by] = P(-0.22, -0.2, th * 0.25); ctx.fillStyle = '#fafafa'; ctx.beginPath(); ctx.ellipse(bx, by, 3.2, 1.9, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#555'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx, by + 1.5); ctx.lineTo(bx, by + th * 0.2); ctx.stroke(); }
+  } else if (c === 'O') {
+    iso.ell(cx, cy, 0, 0, 0.42, 0.5, '#9e9e9e'); iso.ell(cx, cy, 0, 0, 0.34, 1.2, '#5ec7c1'); iso.ell(cx, cy, -0.06, -0.06, 0.16, 1.5, 'rgba(255,255,255,.35)');
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, [rx, ry] = P(Math.cos(a) * 0.38, Math.sin(a) * 0.38, th * 0.1); ctx.fillStyle = ['#8d8d8d', '#a5a5a5', '#7d7d7d'][i % 3]; ctx.beginPath(); ctx.ellipse(rx, ry, iso.tw * 0.05, iso.th * 0.06, 0, 0, Math.PI * 2); ctx.fill(); }
+    for (let i = 0; i < 4; i++) { const k = (t * 0.3 + i / 4) % 1, [sx, sy] = P(-0.1 + i * 0.07, 0.02, th * (0.3 + k * 1.6)); ctx.fillStyle = `rgba(255,255,255,${0.5 * (1 - k)})`; ctx.beginPath(); ctx.arc(sx + Math.sin(t + i) * 4, sy, th * (0.12 + k * 0.22), 0, Math.PI * 2); ctx.fill(); }
+  } else if (c === 'Q') {
+    const tea = st.info && st.info.special === 'tea';
+    if (tea) {
+      iso.quad(cx, cy, -0.5, -0.5, 0.5, 0.5, 0.4, '#b8a77c');
+      for (let r = 0; r < 3; r++) { const b = -0.32 + r * 0.32; for (let i = 0; i < 4; i++) { const a = -0.36 + i * 0.24; iso.ell(cx, cy, a, b, 0.13, th * 0.2, i % 2 ? '#3f8f3a' : '#4fa047'); iso.ell(cx, cy, a - 0.03, b - 0.03, 0.07, th * 0.28, '#7cc26a'); } }
+    } else {
+      iso.quad(cx, cy, -0.5, -0.5, 0.5, 0.5, 0.4, '#6d5a44');
+      for (const b of [-0.28, 0.12]) { iso.boxC(cx, cy, -0.42, b, 0.42, b + 0.04, 0, th * 0.42, '#5d4037'); iso.boxC(cx, cy, -0.42, b + 0.22, 0.42, b + 0.26, 0, th * 0.26, '#5d4037');
+        const p = [P(-0.44, b, th * 0.46), P(0.44, b, th * 0.46), P(0.44, b + 0.28, th * 0.3), P(-0.44, b + 0.28, th * 0.3)]; iso.poly(p, 'rgba(25,25,30,.86)'); }
+      for (let i = 0; i < 4; i++) iso.ell(cx, cy, -0.3 + i * 0.2, 0.42, 0.05, th * 0.06, '#66bb6a');
+    }
+  }
 };
 
 /* =========================================================
@@ -2187,12 +2497,13 @@ const S1_PROLOGUE = [
    E. 2단계 · 지도 번호로 만드는 랜덤 지도
    ========================================================= */
 function mulberry(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-function genMap(seed) {
-  const N = 20, R = mulberry(seed * 7919 + 13), ri = (a, b) => a + Math.floor(R() * (b - a + 1));
+const MAP_SIZES = { s: [16, '작은 지도'], m: [20, '보통 지도'], l: [26, '큰 지도'] };
+function genMap(seed, size = 'm') {
+  const N = (MAP_SIZES[size] || MAP_SIZES.m)[0], R = mulberry(seed * 7919 + 13), ri = (a, b) => a + Math.floor(R() * (b - a + 1));
   const g = Array.from({ length: N }, () => Array(N).fill('.'));
   const inb = (x, y) => x >= 0 && y >= 0 && x < N && y < N;
   const isW = c => c === 'v' || c === 'w';
-  const info = { seed, coast: R() < 0.8, city: false, heritage: false, zone: false };
+  const info = { seed, size, coast: R() < 0.8, city: false, heritage: false, zone: false, polluted: false, scenic: false };
   if (info.coast) {
     let d = ri(2, 4); const seaW = [];
     for (let y = 0; y < N; y++) { const r = R(); d = clamp(d + (r < 0.25 ? -1 : r > 0.75 ? 1 : 0), 2, 5); seaW[y] = d; for (let x = N - d; x < N; x++) g[y][x] = 'w'; }
@@ -2201,15 +2512,15 @@ function genMap(seed) {
   }
   // 산
   const top = R() < 0.5, my = top ? ri(1, 4) : ri(N - 5, N - 2), mx = ri(1, 4), peaks = [[mx, my]];
-  for (let i = ri(3, 4); i > 0; i--) peaks.push([clamp(mx + ri(-1, 2), 0, 7), clamp(my + ri(-2, 2), 0, N - 1)]);
-  if (R() < 0.6) { const px = ri(7, 12), py = top ? ri(N - 6, N - 3) : ri(2, 5); peaks.push([px, py]); if (R() < 0.6) peaks.push([px + 1, py]); if (R() < 0.4) peaks.push([px, py + 1]); }
+  for (let i = ri(3, 4); i > 0; i--) peaks.push([clamp(mx + ri(-1, 2), 0, Math.round(N * 0.35)), clamp(my + ri(-2, 2), 0, N - 1)]);
+  if (R() < 0.6) { const px = ri(Math.round(N * 0.35), Math.round(N * 0.6)), py = top ? ri(N - 6, N - 3) : ri(2, 5); peaks.push([px, py]); if (R() < 0.6) peaks.push([px + 1, py]); if (R() < 0.4) peaks.push([px, py + 1]); }
   peaks.forEach(([x, y]) => { if (g[y][x] === '.') g[y][x] = 'm'; });
   const ml = []; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (g[y][x] === 'm') ml.push([x, y]);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     if (g[y][x] !== '.') continue; const d = minDist(ml, x, y);
     if (d === 1) g[y][x] = 'g'; else if (d === 2) g[y][x] = R() < 0.6 ? 'g' : 't'; else if (d <= 4 && R() < 0.33) g[y][x] = 't';
   }
-  for (let k = ri(2, 3); k > 0; k--) { const cx = ri(2, N - 6), cy = ri(0, N - 1); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (inb(cx + a, cy + b) && g[cy + b][cx + a] === '.' && R() < 0.65) g[cy + b][cx + a] = 't'; }
+  for (let k = ri(2, 3) + (N > 20 ? 2 : 0); k > 0; k--) { const cx = ri(2, N - 6), cy = ri(0, N - 1); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (inb(cx + a, cy + b) && g[cy + b][cx + a] === '.' && R() < 0.65) g[cy + b][cx + a] = 't'; }
   // 강: 산에서 바다(또는 지도 끝)로. 가로로 흐르다가 세로로 두 칸씩 꺾어 흘러요.
   { let x = clamp(mx + 2, 0, N - 1), y = clamp(my + (top ? 2 : -2), 0, N - 1); const vy = top ? 1 : -1;
     const put = (a, b) => { if (g[b][a] !== 'm') g[b][a] = 'v'; };
@@ -2238,16 +2549,67 @@ function genMap(seed) {
   }
   if (R() < 0.33) {
     for (let tries = 0; tries < 40; tries++) {
-      const x = ri(4, 13), y = ri(1, N - 3), cells = [[x, y, 'M'], [x + 1, y + 1, 'M'], [x + 2, y, R() < 0.5 ? 'T' : 'B']];
+      const x = ri(4, N - 7), y = ri(1, N - 3), cells = [[x, y, 'M'], [x + 1, y + 1, 'M'], [x + 2, y, R() < 0.5 ? 'T' : 'B']];
       if (cells.every(([a, b]) => inb(a, b) && g[b][a] === '.')) { cells.forEach(([a, b, c]) => g[b][a] = c); info.heritage = true; break; }
     }
   }
   if (R() < 0.3) {
     for (let tries = 0; tries < 40; tries++) {
-      const x = ri(4, 14), y = ri(1, N - 4); let cnt = 0;
+      const x = ri(4, N - 6), y = ri(1, N - 4); let cnt = 0;
       for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) if (inb(x + a, y + b) && g[y + b][x + a] === '.') cnt++;
       if (cnt >= 7) { for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) if (g[y + b][x + a] === '.') g[y + b][x + a] = 'A'; info.zone = true; break; }
     }
+  }
+  // 환경 오염 지역: 옛 공장 터와 쓰레기 매립지 (오염이 심한 채로 시작해요)
+  if (R() < 0.3) {
+    for (let tries = 0; tries < 60; tries++) {
+      const x = ri(3, N - 6), y = ri(2, N - 4), cells = [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1], [x + 2, y + (R() < 0.5 ? 0 : 1)]];
+      if (cells.filter(([a, b]) => inb(a, b) && g[b][a] === '.').length >= 4) { cells.forEach(([a, b]) => { if (inb(a, b) && g[b][a] === '.') g[b][a] = 'X'; }); info.polluted = true; break; }
+    }
+  }
+  // 절경: 산 가까이의 폭포와 기암괴석
+  if (R() < 0.35) {
+    const pk = []; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (g[y][x] === 'm') pk.push([x, y]);
+    const okc = (a, b) => inb(a, b) && '.gt'.includes(g[b][a]);
+    for (let tries = 0; tries < 80 && pk.length; tries++) {
+      const [px, py] = pk[ri(0, pk.length - 1)], x = px + ri(-2, 2), y = py + ri(-2, 2);
+      if (!okc(x, y) || (x === px && y === py)) continue;
+      const nb = [[x + 1, y], [x, y + 1], [x - 1, y], [x, y - 1]].filter(([a, b]) => okc(a, b));
+      if (nb.length < 2) continue;
+      [[x, y], nb[0], nb[1]].forEach(([a, b]) => g[b][a] = 'J'); info.scenic = true; break;
+    }
+  }
+  const N4 = (x, y) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, b]) => inb(a, b));
+  // 갯벌: 바닷가의 얕은 바다
+  if (info.coast && R() < 0.4) {
+    const cand = []; for (let y = 1; y < N - 1; y++) for (let x = 0; x < N; x++) if (g[y][x] === 'w' && N4(x, y).some(([a, b]) => '.s'.includes(g[b][a]))) cand.push([x, y]);
+    if (cand.length) {
+      const seen = new Set(), q = [cand[ri(0, cand.length - 1)]], want = ri(5, 7);
+      while (q.length && seen.size < want) { const [x, y] = q.shift(), k = y * N + x; if (seen.has(k) || g[y][x] !== 'w') continue; seen.add(k); g[y][x] = 'K'; N4(x, y).forEach(([a, b]) => { if (g[b][a] === 'w' && (N4(a, b).some(([c, d]) => '.sK'.includes(g[d][c])))) q.push([a, b]); }); }
+      if (seen.size >= 3) info.tidal = true;
+    }
+  }
+  // 온천
+  if (R() < 0.25) {
+    const cand = []; for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) if ('.g'.includes(g[y][x]) && N4(x, y).some(([a, b]) => 'mgt'.includes(g[b][a]))) cand.push([x, y]);
+    if (cand.length) { const [x, y] = cand[ri(0, cand.length - 1)]; g[y][x] = 'O'; info.spring = true; }
+  }
+  // 특산물 밭 (녹차는 산비탈, 인삼은 들)
+  if (R() < 0.3) {
+    const tea = R() < 0.5, base = tea ? 'g' : '.';
+    for (let tries = 0; tries < 80; tries++) {
+      const x = ri(1, N - 3), y = ri(1, N - 3), cells = [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]];
+      if (cells.filter(([a, b]) => g[b][a] === base).length >= 3) { cells.forEach(([a, b]) => { if (g[b][a] === base) g[b][a] = 'Q'; }); info.special = tea ? 'tea' : 'ginseng'; break; }
+    }
+  }
+  // 재해 위험 지역 (침수 · 산사태)
+  if (R() < 0.45) {
+    info.hazard = [];
+    const fl = []; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (g[y][x] === '.' && N4(x, y).some(([a, b]) => g[b][a] === 'v')) fl.push([x, y]);
+    if (fl.length && R() < 0.75) { const [sx, sy] = fl[ri(0, fl.length - 1)]; fl.filter(([x, y]) => Math.abs(x - sx) + Math.abs(y - sy) <= 3).slice(0, 7).forEach(([x, y]) => info.hazard.push([x, y, 'f'])); }
+    const sl = []; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if ('.g'.includes(g[y][x]) && N4(x, y).some(([a, b]) => g[b][a] === 'm')) sl.push([x, y]);
+    if (sl.length && (R() < 0.6 || !info.hazard.length)) { const [sx, sy] = sl[ri(0, sl.length - 1)]; sl.filter(([x, y]) => Math.abs(x - sx) + Math.abs(y - sy) <= 3).slice(0, 6).forEach(([x, y]) => info.hazard.push([x, y, 's'])); }
+    if (!info.hazard.length) delete info.hazard;
   }
   return { tiles: g.map(r => r.join('')), info };
 }
@@ -2256,6 +2618,9 @@ function mapFeatures(info, tiles) {
   if (s.includes('w')) f.push('🌊 바다'); if (s.includes('s')) f.push('🏖️ 모래사장'); if (s.includes('m')) f.push('🏔️ 산');
   if (s.includes('v')) f.push('🏞️ 강'); f.push('🌱 들');
   if (info.city) f.push('🏙️ 이웃 대도시 (집 부족·교통 혼잡)'); if (info.heritage) f.push('👑 문화유산'); if (info.zone) f.push('🏛️ 계획 구역');
+  if (info.polluted) f.push('☣️ 환경 오염 지역 (오염이 심해요)'); if (info.scenic) f.push('⛰️ 절경 (국립공원·관광 보너스)');
+  if (info.tidal) f.push('🦀 갯벌 (생태·어업 보너스)'); if (info.spring) f.push('♨️ 온천 (관광 보너스)'); if (info.special) f.push(info.special === 'tea' ? '🍵 녹차밭 (특산물)' : '🌱 인삼밭 (특산물)');
+  if (info.hazard) { const hf = info.hazard.some(h => h[2] === 'f'), hs = info.hazard.some(h => h[2] === 's'); f.push(`⚠️ 재해 위험 지역 (${[hf ? '침수' : '', hs ? '산사태' : ''].filter(Boolean).join('·')})`); }
   return f;
 }
 
@@ -2277,17 +2642,19 @@ function newState(kind, tiles, extra = {}) {
   return st;
 }
 function refreshCache(st) {
-  const C = st.cache = { river: [], port: [], heritage: [], peak: [], home: [], spot: [], station: [], produce: [], forest: 0, h: 0 }; st.ver = (st.ver || 0) + 1;
+  const C = st.cache = { river: [], port: [], heritage: [], peak: [], home: [], spot: [], station: [], produce: [], pollzone: [], scenic: [], tidal: [], spring: [], special: [], pump: [], forest: 0, h: 0 }; st.ver = (st.ver || 0) + 1;
   for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) {
     const c = st.tiles[y][x];
     if (c === 'v') C.river.push([x, y]); else if (c === 'p') C.port.push([x, y]); else if (c === 'm') C.peak.push([x, y]);
-    else if ('MTB'.includes(c)) { C.heritage.push([x, y]); C.spot.push([x, y]); } else if (c === 'h') { C.home.push([x, y]); C.h++; } else if (c === 't') C.forest++;
+    else if ('MTB'.includes(c)) { C.heritage.push([x, y]); C.spot.push([x, y]); } else if (c === 'X' || c === 'Y') C.pollzone.push([x, y]); else if (c === 'J') { C.scenic.push([x, y]); C.spot.push([x, y]); }
+    else if (c === 'K') C.tidal.push([x, y]); else if (c === 'O') { C.spring.push([x, y]); C.spot.push([x, y]); } else if (c === 'Q') C.special.push([x, y]); else if (c === 'h') { C.home.push([x, y]); C.h++; } else if (c === 't') C.forest++;
   }
   for (const b of st.buildings) {
     const cs = cellsOf(b).map(([x, y]) => [x, y]);
     if (['house', 'apt', 'aptc'].includes(b.id)) C.home.push(...cs);
     if (['beach', 'ski'].includes(b.id)) C.spot.push(...cs);
     if (['subway', 'rail'].includes(b.id)) C.station.push(...cs);
+    if (b.id === 'pump') C.pump.push(...cs);
     if (['paddy', 'greenhouse', 'ranch', 'mushroom', 'fishboat', 'seafarm'].includes(b.id)) C.produce.push(...cs);
   }
   st.roads = tilesOf(st, 'r');
@@ -2298,6 +2665,8 @@ function rotateAll(st) {
   for (let y = 0; y < N; y++) { nt.push([]); nb.push([]); no.push([]); nu.push([]); }
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const [a, b] = f(x, y); nt[b][a] = st.tiles[y][x]; nb[b][a] = st.bld[y][x]; no[b][a] = st.orig[y][x]; nu[b][a] = st.under[y][x]; }
   st.tiles = nt; st.bld = nb; st.orig = no; st.under = nu;
+  if (st.meta) { const nm = []; for (let y = 0; y < N; y++) nm.push([]); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const [a, b] = f(x, y); nm[b][a] = st.meta[y][x]; } st.meta = nm; }
+  (st.cleaning || []).forEach(c => { [c.x, c.y] = f(c.x, c.y); });
   st.buildings.forEach(b => { [b.x, b.y] = f(b.x, b.y); if (b.cells) b.cells = b.cells.map(([x, y, p]) => [...f(x, y), p]); });
   st.cars.forEach(c => { [c.x, c.y] = f(c.x, c.y); [c.nx, c.ny] = f(c.nx, c.ny); c.fx = lerp(c.x, c.nx, c.t); c.fy = lerp(c.y, c.ny, c.t); });
   st.parts.forEach(q => { [q.x, q.y] = f(q.x, q.y); });
@@ -2322,12 +2691,13 @@ function checkBuild(st, id, x, y, money = true) {
   let best = null, fail = null;
   for (const cells of footFits(st, id, x, y)) {
     if (!cells.every(([a, b]) => { const t = tileAt(st, a, b); return t !== null && !st.bld[b][a] && f.tiles.includes(t); })) { fail = fail || 'room'; continue; }
-    if (f.rule && !cells.some(([a, b]) => f.rule(st, a, b))) { fail = 'rule'; continue; }
+    if (st.kind === 's2' && POLLUTER[id] && cells.some(([a, b]) => near(st, 'scenic', a, b, 2))) { fail = 'scenic'; continue; }
+    if (f.rule && !cells.some(([a, b]) => f.rule(st, a, b))) { fail = fail === 'scenic' ? fail : 'rule'; continue; }
     if (st.kind === 's1' && f.rule1 && !cells.some(([a, b]) => f.rule1(st, a, b))) { fail = 'rule1'; continue; }
-    const warn = warnFor(st, id, cells), bonus = !!(f.bonus && cells.some(([a, b]) => f.bonus(st, a, b))), sc = (warn ? -10 : 0) + (bonus ? 5 : 0);
+    const warn = warnFor(st, id, cells), bonus = !!(f.bonus && cells.some(([a, b]) => f.bonus(st, a, b))) || (st.kind === 's2' && SCENIC_PLUS.includes(id) && cells.some(([a, b]) => near(st, 'scenic', a, b, 2))), sc = (warn ? -10 : 0) + (bonus ? 5 : 0);
     if (!best || sc > best.sc) best = { cells, warn, bonus, sc };
   }
-  if (!best) return { ok: false, reason: fail === 'rule' ? f.ruleText : fail === 'rule1' ? f.ruleText1 : `${jo(facName(id), '은', '는')} <b>${FOOT[id].label}</b>을 차지해요. 주변에 알맞은 빈 땅이 모자라요.` };
+  if (!best) return { ok: false, reason: fail === 'scenic' ? '⛰️ <b>절경</b> 가까이(2칸 안)에는 공장을 지을 수 없어요. 아름다운 경치를 지켜야 해요.' : fail === 'rule' ? f.ruleText : fail === 'rule1' ? f.ruleText1 : `${jo(facName(id), '은', '는')} <b>${FOOT[id].label}</b>을 차지해요. 주변에 알맞은 빈 땅이 모자라요.` };
   const hint = best.warn ? 'warn' : best.bonus ? 'bonus' : 'ok';
   if (money && st.kind === 's2' && st.money < f.cost) return { ok: false, hint, reason: `예산이 부족해요! 💰 ${fmt(f.cost)}이 필요해요. 돈이 모일 때까지 조금만 기다려요.` };
   return { ok: true, hint, warn: best.warn, cells: best.cells };
@@ -2358,14 +2728,17 @@ function placeFac(id, x, y) {
   S.seen[id] = true;
   const res = checkBuild(S, id, x, y, false), cells = res.cells || [[x, y, 'main']], warn = res.warn;
   if (S.kind === 's2') S.money -= f.cost;
-  let glow = false;
+  let glow = false, nb = null;
   if (f.tool) {
     S.under[y][x] = S.tiles[y][x]; S.tiles[y][x] = f.tool; S.ground = null;
   } else {
     glow = !!(f.bonus && cells.some(([a, b]) => f.bonus(S, a, b)));
     const b = { id, x, y, cells, t0: performance.now(), v: Math.floor(hash(x, y, S.buildings.length + 7) * 64), inc: 0, glow };
-    cells.forEach(([a, c]) => { S.bld[c][a] = b; }); S.buildings.push(b);
+    cells.forEach(([a, c]) => { S.bld[c][a] = b; }); S.buildings.push(b); nb = b;
   }
+  if (S.kind === 's2') { S.undo = { type: 'build', id, x, y, cost: f.cost, tick: S.tickN, b: nb, tool: f.tool ? [x, y] : null }; setTimeout(updateUndoBtn, 0); }
+  if (id === 'cleanup') { S.under[y][x] = null; S.undo = null; S.cleaning = S.cleaning || []; S.cleaning.push({ x, y, until: S.tickN + Math.round(S.secPerYear * 0.6) }); toast(`🧹 정화 사업 시작! <b>반년</b> 뒤에 깨끗한 땅이 돼요.`); }
+  if (id === 'reclaim') { S.under[y][x] = null; S.undo = null; S.reclaimed = (S.reclaimed || 0) + 1; ensureMeta(S); S.meta[y][x] = 'M'; toast(`🚛 갯벌을 메워 땅을 만들었어요. 하지만 갯벌 생물이 사라져 <b>생태와 친환경성이 줄어요.</b>`, true); }
   refreshCache(S);
   cells.forEach(([a, c]) => dust(S, a, c)); Sound.build();
   if (S.kind === 's2') floatText(S, x, y, `-${fmt(f.cost)}`, '#dc2626', 0.6); else floatText(S, x, y, f.emo, '#333', 1.2);
@@ -2393,7 +2766,7 @@ function demolishAt(x, y) {
     S.cars = S.cars.filter(c => !((c.x === x && c.y === y) || (c.nx === x && c.ny === y)));
     if (S.kind === 's2') { S.money += back; floatText(S, x, y, `+${back}`, '#16a34a', 0.8); }
   } else { toast('없앨 수 있는 건물이 없어요. (처음부터 있던 땅과 마을은 없앨 수 없어요)', true); return; }
-  refreshCache(S); dust(S, x, y); Sound.demolish();
+  refreshCache(S); dust(S, x, y); Sound.demolish(); if (S.kind === 's2') { S.undo = null; updateUndoBtn(); }
   if (S.kind === 's1') { updateS1Goals(); setupPaletteState(); } else { computeS2(S); updateS2Panel(); updateHUD(); }
 }
 /* ---- 여러 칸 건물 그리기 (칸마다 깊이를 따로 줘서 겹침 순서를 맞춰요) ---- */
@@ -2437,9 +2810,10 @@ function tickS1() {
 const COAST = ['fishboat', 'seafarm', 'beach'];
 /* 난이도: 학습용(실패 없음) · 게임용(위기가 오래 가면 실패) · 도전용(훨씬 빠듯 + 교관 팁 없음 + 인구 유출 + 감산 사건) */
 const DIFF = {
-  learn: { name: '📘 학습용', color: '#3f6fd8', money: 2500, up: 1, prob: 1, gap: 40, range: 0 },
-  game: { name: '🎮 게임용', color: '#c62828', money: 2000, up: 1.25, prob: 1.5, gap: 28, crisisYears: 2.2, debtYears: 1.8, th: { short: 55, cong: 65, poll: 65, comfort: 72 }, range: 0 },
-  challenge: { name: '🔥 도전용', color: '#5b21b6', money: 1700, up: 1.45, prob: 1.9, gap: 22, crisisYears: 1.8, debtYears: 1.4, th: { short: 50, cong: 60, poll: 60, comfort: 67 }, range: 1, noTips: true, leave: true, harm: true }
+  learn: { name: '📘 학습용', color: '#3f6fd8', money: 2500, up: 1, prob: 1, gap: 40, range: 0, feats: ['undo', 'sky'] },
+  game: { name: '🎮 게임용', color: '#c62828', money: 2000, up: 1.25, prob: 1.5, gap: 28, crisisYears: 2.2, debtYears: 1.8, th: { short: 55, cong: 65, poll: 65, comfort: 72 }, range: 0, feats: ['undo', 'sky', 'graph', 'badge'] },
+  gameplus: { name: '🧩 게임용 확장', color: '#0f766e', money: 2000, up: 1.25, prob: 1.5, gap: 28, crisisYears: 2.2, debtYears: 1.8, th: { short: 55, cong: 65, poll: 65, comfort: 72 }, range: 0, feats: ['undo', 'sky', 'graph', 'badge', 'flow', 'staff', 'quest', 'tax', 'policy', 'heat', 'land'] },
+  challenge: { name: '🔥 도전용', color: '#5b21b6', money: 1700, up: 1.45, prob: 1.9, gap: 22, crisisYears: 1.8, debtYears: 1.4, th: { short: 50, cong: 60, poll: 60, comfort: 67 }, range: 1, noTips: true, leave: true, harm: true, flowNeg: 1.35, flowPos: 0.85, feats: ['undo', 'sky', 'graph', 'badge', 'flow', 'staff', 'quest', 'tax', 'policy', 'heat', 'land'] }
 };
 const DF = st => DIFF[(st && st.diff) || 'learn'];
 const HARD = DIFF.game;
@@ -2465,7 +2839,7 @@ function crisisCheck() {
   if (S.crisisT >= lim) failS2(S.crisisWhy); else if (S.debtT >= dlim) failS2('debt');
 }
 function failS2(why) {
-  S.done = true; S.paused = true; S.tool = null; S.failed = { why, year: yearOf() };
+  S.done = true; S.paused = true; S.tool = null; S.failed = { why, year: yearOf() }; slotClearAuto();
   document.querySelectorAll('.bcard').forEach(el => el.classList.remove('sel')); Sound.error();
   S.log.push(`${yearOf()}년차 💥 도시 운영 실패: ${FAIL_TEXT[why][0]}`);
   playDialog([{ who: 'instructor', mood: 'sad', text: FAIL_TEXT[why][1] + ' 이번 훈련은 여기까지예요. 성적표를 보며 무엇이 문제였는지 살펴볼까요?' }], '#c62828', openReport);
@@ -2477,6 +2851,7 @@ const POLLUTER = { factory: 1, refinery: 1.6, shipyard: 1 };
 const RESID = ['house', 'apt', 'aptc'], AQUA = ['fishboat', 'seafarm'], FARM = ['paddy', 'greenhouse', 'ranch', 'mushroom'];
 const TOURISTY = ['beach', 'resort', 'hotel', 'inn', 'ski', 'museum'], SENSITIVE = ['school', 'hospital'], SHOPS = ['market', 'shop'], BIGSHOP = ['mart', 'dept'], TALL = ['apt', 'aptc', 'office', 'dept'];
 const ECO = ['park', 'npark', 'wetland', 'ecoriver'];
+const SCENIC_PLUS = ['park', 'npark', 'wetland', 'ecoriver', 'beach', 'resort', 'hotel', 'inn', 'ski', 'museum', 'info', 'food'];
 const nearCells = (st, ids, cells, d = 2, self = null) => st.buildings.filter(q => q !== self && ids.includes(q.id) && cells.some(([x, y]) => cellsOf(q).some(([a, b]) => cheb(a, b, x, y) <= d)));
 const nearB = (st, ids, b, d = 2) => nearCells(st, ids, cellsOf(b), d, b);
 const anyNear = (st, key, cells, d) => cells.some(([x, y]) => near(st, key, x, y, d));
@@ -2493,12 +2868,17 @@ function warnFor(st, id, cells) {
   if (SHOPS.includes(id) && nearCells(st, BIGSHOP, cells, R).length) return '가까운 대형 마트·백화점에 <b>손님을 빼앗겨요.</b>';
   if (BIGSHOP.includes(id) && nearCells(st, SHOPS, cells, R).length) return '가까운 시장과 상가가 <b>손님을 빼앗겨요.</b>';
   if (TALL.includes(id) && anyNear(st, 'heritage', cells, H)) return '높은 건물이 <b>문화유산의 경관을 해쳐</b> 관광객이 줄어요.';
+  if (TALL.includes(id) && anyNear(st, 'scenic', cells, 1 + DF(st).range)) return '높은 건물이 <b>절경을 가려</b> 관광객이 줄어요.';
+  if ([...RESID, ...AQUA, ...FARM, ...TOURISTY, ...SENSITIVE].includes(id) && anyNear(st, 'pollzone', cells, 2)) return '☣️ <b>오염 지역</b>이 가까워 피해를 입어요.';
+  if (st.meta && !['pump', 'park', 'npark', 'wetland', 'ecoriver'].includes(id) && cells.some(([x, y]) => 'fs'.includes(st.meta[y][x] || '-')) && !anyNear(st, 'pump', cells, 3)) return '⚠️ <b>재해 위험 지역</b>이에요. 큰비가 오면 피해를 입어요. 근처에 <b>방재 시설</b>을 지으면 안전해요.';
   return null;
 }
 function computeS2(st) {
   const T = { eco: 0, agri: 0, ind: 0, tour: 0, admin: 0, cul: 0, conv: 0, money: 0, jobs: 0, cap: 0, envPos: 0, envNeg: 0, transit: 0, traffic: 0 }, md = st.mods;
   const closed = active(st, 'closeCoast'), P = Object.keys(POLLUTER), D = DF(st), R = 2 + D.range, H = 1 + D.range;
   let resPen = 0, parkPlus = 0, herPen = 0;
+  const staffOn = D.feats.includes('staff'), jobsAll = st.buildings.reduce((a, b) => a + (FAC[b.id].out.jobs || 0), 0) + st.cache.port.length * 30;
+  const workers = Math.round(st.pop * 0.6), SR = staffOn && jobsAll > 0 ? Math.min(1, workers / jobsAll) : 1;
   for (const b of st.buildings) {
     const f = FAC[b.id], notes = [], o = Object.assign({}, f.out); let bad = false, good = !!(f.bonus && cellsOf(b).some(([x, y]) => f.bonus(st, x, y)));
     if (good && f.bonusMul) for (const k in f.bonusMul) o[k] = (o[k] || 0) * f.bonusMul[k];
@@ -2513,6 +2893,36 @@ function computeS2(st) {
       if (RESID.includes(b.id)) { const p = 4 * polW * (b.id === 'house' ? 1 : 1.5); resPen += p; bad = true; notes.push({ t: `🏭 공장 소음과 매연 때문에 살기 불편해요 (친환경성 −${Math.round(p)})`, bad: 1 }); }
       if (SENSITIVE.includes(b.id)) { resPen += 3 * polW; bad = true; notes.push({ t: '🏭 공장이 가까워 학생과 환자가 힘들어해요', bad: 1 }); }
     }
+    const zone = st.cache.pollzone.length && anyNear(st, 'pollzone', cellsOf(b), 2), cs_ = cellsOf(b);
+    if (zone) {
+      if (AQUA.includes(b.id) && !nearB(st, ['sewage'], b, 4).length) { o.agri *= 0.5; bad = true; notes.push({ t: '☣️ 오염 지역에서 흘러나온 물 때문에 생산이 절반이에요', bad: 1 }); }
+      if (FARM.includes(b.id)) { o.agri *= 0.6; bad = true; notes.push({ t: '☣️ 오염된 땅 때문에 농작물이 잘 자라지 않아요', bad: 1 }); }
+      if (TOURISTY.includes(b.id)) { o.tour = (o.tour || 0) * 0.5; bad = true; notes.push({ t: '☣️ 오염 지역이 가까워 관광객이 줄었어요', bad: 1 }); }
+      if (RESID.includes(b.id)) { resPen += 5; bad = true; notes.push({ t: '☣️ 오염 지역의 냄새와 먼지 때문에 살기 불편해요 (친환경성 −5)', bad: 1 }); }
+      if (SENSITIVE.includes(b.id)) { resPen += 4; bad = true; notes.push({ t: '☣️ 오염 지역이 가까워 학생과 환자가 힘들어해요', bad: 1 }); }
+    }
+    if (st.cache.tidal.length && anyNear(st, 'tidal', cs_, 2)) {
+      if (AQUA.includes(b.id)) { o.agri *= 1.3; good = true; notes.push({ t: '🦀 갯벌 덕분에 물고기와 조개가 많아요 (생산 1.3배)' }); }
+      if (b.id === 'wetland') { o.eco *= 1.5; good = true; notes.push({ t: '🦀 갯벌을 보호 구역으로 지정했어요 (생태 1.5배)' }); }
+    }
+    if (st.cache.spring.length && anyNear(st, 'spring', cs_, 2) && ['resort', 'inn', 'hotel', 'food'].includes(b.id)) { o.tour = (o.tour || 0) * 1.6 + 1; good = true; notes.push({ t: '♨️ 온천을 찾는 관광객이 많아요 (관광 1.6배)' }); }
+    if (st.cache.special.length && anyNear(st, 'special', cs_, 2)) {
+      const sp = st.info.special === 'tea' ? '🍵 녹차' : '🌱 인삼';
+      if (FARM.includes(b.id)) { o.agri *= 1.3; good = true; notes.push({ t: `${sp} 재배 기술을 함께 써서 농사가 잘 돼요 (1.3배)` }); }
+      if (['market', 'mart', 'food', 'shop'].includes(b.id)) { o.money = (o.money || 0) * 1.4 + 1; good = true; notes.push({ t: `${sp} 특산물을 팔아 수입이 늘어요 (1.4배)` }); }
+    }
+    if (b.id === 'park' && st.meta && cs_.some(([x, y]) => st.meta[y][x] === 'R')) { o.env *= 1.5; o.tour = (o.tour || 0) + 3; o.cul = (o.cul || 0) + 2; good = true; notes.push({ t: '♻️ 버려진 땅을 되살린 재생 공원이에요! (친환경 1.5배 · 관광 +3)' }); }
+    if (st.meta) {
+      const hz = cs_.map(([x, y]) => st.meta[y][x]).find(v => v === 'f' || v === 's');
+      if (hz && !anyNear(st, 'pump', cs_, 3)) { bad = true; notes.push({ t: hz === 'f' ? '⚠️ 침수 위험 지역이에요. 큰비가 오면 물에 잠길 수 있어요 (방재 시설로 막을 수 있어요)' : '⚠️ 산사태 위험 지역이에요. 큰비가 오면 흙이 무너질 수 있어요 (방재 시설로 막을 수 있어요)', bad: 1 }); }
+    }
+    if (b.dmg && b.dmg > st.tickN) { ['agri', 'ind', 'tour', 'admin', 'cul', 'conv', 'money'].forEach(k => { if (o[k]) o[k] *= 0.3; }); bad = true; notes.push({ t: '🔧 재해 피해를 복구하고 있어요 (생산 30%)', bad: 1 }); }
+    if (st.cache.scenic.length && anyNear(st, 'scenic', cellsOf(b), 2) && st.cable !== 'cable') {
+      if (b.id === 'npark') { o.eco *= 1.5; o.tour = (o.tour || 0) + 10; good = true; notes.push({ t: '⛰️ 절경을 품은 국립공원이에요! (생태 1.5배 · 관광 +10)' }); }
+      else if (ECO.includes(b.id)) { o.eco = (o.eco || 0) * 1.3; o.env = (o.env || 0) * 1.2; good = true; notes.push({ t: '⛰️ 절경 가까이라 자연을 지키는 효과가 커요 (생태 1.3배)' }); }
+      if (SCENIC_PLUS.includes(b.id) && !ECO.includes(b.id)) { o.tour = (o.tour || 0) * 1.5 + 2; good = true; notes.push({ t: '⛰️ 절경을 보러 온 관광객이 많아요 (관광 1.5배)' }); }
+      if (TALL.includes(b.id) && anyNear(st, 'scenic', cellsOf(b), H)) { herPen += 4; bad = true; notes.push({ t: '⛰️ 높은 건물이 절경을 가려 관광객이 줄었어요 (관광 −4)', bad: 1 }); }
+    }
     if (polW && ECO.includes(b.id)) { o.eco *= 0.5; o.env *= 0.5; bad = true; notes.push({ t: '🏭 공장 때문에 자연이 훼손되었어요 (효과 절반)', bad: 1 }); }
     if (AQUA.includes(b.id) && nearB(st, ['wetland'], b).length) { o.agri *= 1.3; good = true; notes.push({ t: '🦢 습지 덕분에 물이 깨끗해져 더 많이 잡혀요 (1.3배)' }); }
     if (['resort', 'inn', 'info'].includes(b.id) && nearB(st, ['npark'], b).length) { o.tour *= 1.5; good = true; notes.push({ t: '🏞️ 국립공원 가까이라 관광객이 늘었어요 (1.5배)' }); }
@@ -2524,10 +2934,11 @@ function computeS2(st) {
     if (b.id === 'food' && (nearB(st, AQUA, b).length || anyNear(st, 'port', cellsOf(b), 2))) { o.money *= 1.5; good = true; notes.push({ t: '🐟 신선한 해산물로 손님이 늘었어요 (돈 1.5배)' }); }
     if (RESID.includes(b.id) && anyNear(st, 'station', cellsOf(b), 2)) { o.conv = (o.conv || 0) + 1; good = true; notes.push({ t: '🚇 역이 가까워 출퇴근이 편해요 (편의성 +1)' }); }
     if (closed && COAST.includes(b.id)) { o.agri = 0; o.tour = 0; o.money = 0; notes.push({ t: '⛱️ 태풍 때문에 잠시 쉬고 있어요' }); }
+    if (SR < 1 && o.jobs) { ['agri', 'ind', 'tour', 'admin', 'cul', 'conv', 'money'].forEach(k => { if (o[k]) o[k] *= SR; }); if (o.env < 0) o.env *= SR; if (SR < 0.95) notes.push({ t: `⚙️ 일할 사람이 모자라 ${Math.round(SR * 100)}%만 일하고 있어요` }); }
     b.o = o; b.notes = notes; b.warn = bad; b.glow = good && !bad;
     for (const k in o) { const v = o[k]; if (k === 'env') { if (v > 0) T.envPos += v; else T.envNeg -= v; } else T[k] += v; }
   }
-  const ports = st.cache.port.length; T.money += ports * 4; T.agri += ports; T.jobs += ports * 30;
+  const ports = st.cache.port.length; T.money += ports * 4 * SR; T.agri += ports * SR; T.jobs += ports * 30;
   T.tour = Math.max(0, T.tour - herPen);
   if (active(st, 'drought')) T.agri *= 0.5;
   if (active(st, 'festival')) T.tour *= 1.5;
@@ -2536,34 +2947,42 @@ function computeS2(st) {
   if (active(st, 'factoryMove')) { T.ind *= 0.5; T.jobs *= 0.85; }
   if (active(st, 'tourDrop')) T.tour *= 0.55;
   if (active(st, 'shopClose')) T.conv *= 0.55;
-  const cap = st.baseCap + T.cap + (md.capBonus || 0);
+  { const kN = st.cache.tidal.length, rc = st.reclaimed || 0, qN = st.cache.special.length;
+    T.eco += kN * 1.5 - rc * 2; T.agri += qN * 3; T.money += qN * 0.6; T.tour += qN;
+    if (st.cable === 'cable') T.tour += 30; else if (st.cable === 'trail') T.tour += 12; else if (st.cable === 'keep') T.eco += 4;
+    st.natBonus = Math.min(6, kN * 0.8) - Math.min(10, rc * 1.2) - (st.cable === 'cable' ? 4 : 0); }
+  if (polOn(st, 'learn')) T.cul *= 1.5; if (polOn(st, 'fest')) T.tour *= 1.5; if (polOn(st, 'local')) T.conv *= 1.5; if (polOn(st, 'job')) T.jobs *= 1.2;
+  const cap = Math.round((st.baseCap + T.cap + (md.capBonus || 0)) * (polOn(st, 'house') ? 1.15 : 1)), TX = taxOf(st);
   const cityOn = !!(st.info && st.info.city), yrs = st.secPerYear ? st.tickN / st.secPerYear : 0;
   const push = cityOn ? Math.round(Math.min(1300, 400 + 30 * yrs)) : 0, cityCar = cityOn ? 5 : 0, citySmog = cityOn ? 9 : 0;
-  const trafficMod = (md.trafficMod || 1) * (active(st, 'carFree') ? 0.75 : 1);
+  const trafficMod = (md.trafficMod || 1) * (active(st, 'carFree') ? 0.75 : 1) * (polOn(st, 'bus') ? 0.7 : 1);
   const capR = 5 + st.roads.length * 0.22 + T.transit * 4 + (md.parking || 0);
   const load = (st.pop / 100 + T.traffic + cityCar) * trafficMod;
   const cong = st.pop < 150 && !cityOn ? 0 : clamp(Math.round(load / capR * 55), 0, 100);
-  const poll = T.envNeg * (md.pollMod || 1) + st.pop / 250 * (md.trashMod || 1) + citySmog * (md.pollMod || 1);
+  const zoneP = st.cache.pollzone.length, zoneSmog = zoneP ? 4 + zoneP * 1.4 : 0, zoneMul = zoneP ? 1.25 : 1;
+  const nRec = countB(st, 'recycle'), nSew = countB(st, 'sewage'), trashMul = Math.max(0.4, 1 - 0.25 * nRec), envMul = Math.max(0.5, 1 - 0.15 * nSew);
+  const poll = (T.envNeg * (md.pollMod || 1) * zoneMul * envMul + st.pop / 250 * (md.trashMod || 1) * zoneMul * trashMul + (citySmog + zoneSmog) * (md.pollMod || 1)) * (polOn(st, 'recycle') ? 0.7 : 1);
   const green = T.envPos + Math.min(10, st.cache.forest * 0.12) + (md.green || 0) + Math.min(20, parkPlus);
   const prevC = st.m.comfort === undefined ? 70 : st.m.comfort;
   const attract = clamp(0.72 + (prevC - 50) / 200 + Math.min(T.cul, 40) / 200 + Math.min(T.conv, 40) / 200, 0.6, 1.4);
-  const demand = (T.jobs + 60) * attract + push;
+  const demand = ((T.jobs + 60) * attract + push) * TX[2];
   const short = demand <= cap ? 0 : clamp(Math.round((demand - cap) / Math.max(cap, 120) * 100), 0, 100);
-  const comfort = clamp(Math.round(72 + green - poll - Math.min(45, resPen) - cong * 0.12 - short * 0.1 - st.pen), 0, 100);
+  const comfort = clamp(Math.round(72 + (st.natBonus || 0) + (polOn(st, 'tree') ? 8 : 0) + green - poll - Math.min(45, resPen) - cong * 0.12 - short * 0.1 - st.pen), 0, 100);
   let leave = 0;
   if (D.leave && st.tickN > 20) {
     const pP = clamp(Math.round(Math.max(0, poll + Math.min(45, resPen) * 0.5 - green * 0.4) * 1.6), 0, 100);
     leave = clamp(Math.max(0, short - 25) / 75 * 0.5 + Math.max(0, cong - 35) / 65 * 0.45 + Math.max(0, pP - 35) / 65 * 0.5 + Math.max(0, 60 - comfort) / 60 * 0.6 + (st.money < 0 ? 0.3 : 0), 0, 1);
   }
   const demandL = demand * (1 - leave * 0.25);
-  st.m = { leave, pop: st.pop, agri: r1(T.agri), ind: r1(T.ind), tour: r1(T.tour), admin: r1(T.admin), cul: r1(T.cul), conv: r1(T.conv), comfort, eco: r1(T.eco), cong, short, poll: Math.round(Math.max(0, poll + Math.min(45, resPen) * 0.5 - green * 0.4)), resPen: Math.round(resPen), push, cap, jobs: T.jobs, transit: T.transit, demand: Math.round(demandL) };
+  const flow = D.feats.includes('flow') ? computeFlow(st, { jobs: T.jobs, comfort, conv: T.conv, cul: T.cul, cong, tx: TX, push, leave, cap }) : null;
+  st.m = { staff: staffOn ? { rate: SR, workers, jobs: jobsAll } : null, flow, leave, pop: st.pop, agri: r1(T.agri), ind: r1(T.ind), tour: r1(T.tour), admin: r1(T.admin), cul: r1(T.cul), conv: r1(T.conv), comfort, eco: r1(T.eco), cong, short, poll: Math.round(Math.max(0, poll + Math.min(45, resPen) * 0.5 - green * 0.4)), resPen: Math.round(resPen), push, cap, jobs: T.jobs, transit: T.transit, demand: Math.round(demandL) };
   /* ---- 돈: 들어오는 돈(+)과 나가는 돈(−) ---- */
   let upPub = 0, upOther = ports * 3, roadsMine = 0; const upBy = {};
   for (const b of st.buildings) { const u = FAC[b.id].up || 0; if (PUBLIC.includes(b.id)) upPub += u; else upOther += u; upBy[b.id] = (upBy[b.id] || 0) + u; }
   if (ports) upBy.port = ports * 3;
   for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) if (st.under[y][x] && st.tiles[y][x] === 'r') roadsMine++;
   const pollP = clamp(Math.round(st.m.poll * 1.6), 0, 100);
-  const inc = [['🏛️', '나라 지원금 (행정이 클수록 늘어요)', 10 + T.admin * 0.3], ['🦢', '자연 보호 지원금 (국립공원·습지 등)', T.eco * 0.25], ['👥', '주민 세금', st.pop * 0.015], ['🌾', '농수산물 판매', T.agri * 0.15], ['🏭', '공업 생산품 판매', T.ind * 0.8],
+  const inc = [['🏛️', '나라 지원금 (행정이 클수록 늘어요)', 10 + T.admin * 0.3], ['🦢', '자연 보호 지원금 (국립공원·습지 등)', T.eco * 0.25], ['👥', '주민 세금' + (TX[1] !== 1 ? ` (세금 ${TX[0]})` : ''), st.pop * 0.015 * TX[1]], ['🌾', '농수산물 판매', T.agri * 0.15], ['🏭', '공업 생산품 판매', T.ind * 0.8],
     ['🧳', '관광객이 쓰는 돈', T.tour * 0.25], ['🛒', '상점 이용 (편의성)', T.conv * 0.3], ['🎭', '공연·관람료·수업료 (문화·교육)', T.cul * 0.15], ['💼', '시설 영업 수입 (식당·회사·항구 등)', T.money * 0.8], ['♻️', '재활용 수입', md.recycle || 0]];
   const UM = D.up, PM = D.prob;
   const exp = [['🏫', '공공 시설 유지비 (학교·병원·공원·행정·역·자연 보호 등)', upPub * UM], ['🔧', '다른 시설 유지비 (공장·상점·관광·농장 등)', upOther * UM], ['🛣️', '도로·다리 관리비', roadsMine * 0.2 * UM],
@@ -2575,8 +2994,9 @@ function computeS2(st) {
 function tickS2() {
   S.tickN++;
   computeS2(S);
-  growPop(S, Math.round(Math.min(S.m.cap, S.m.demand)), S.m.cap);
-  if (S.m.leave > 0) {
+  if (S.m.flow) flowTick(); else growPop(S, Math.round(Math.min(S.m.cap, S.m.demand)), S.m.cap);
+  if (S.m.flow) {}
+  else if (S.m.leave > 0) {
     const lost = Math.round(S.pop * S.m.leave * 0.008 + (Math.random() < S.m.leave ? 1 : 0));
     S.leftYr = S.leftYr || []; S.leftYr.push(lost); if (S.leftYr.length > Math.round(S.secPerYear)) S.leftYr.shift();
     if (lost > 0) {
@@ -2590,6 +3010,9 @@ function tickS2() {
   if (S.tickN % 2 === 0) { const list = S.buildings.filter(b => b.o && Object.keys(b.o).some(k => b.o[k] > 0 && k !== 'cap' && k !== 'jobs')); for (let i = 0; i < Math.min(4, list.length); i++) { const b = list[Math.floor(Math.random() * list.length)]; floatText(S, b.x, b.y, FAC[b.id].emo, '#333', BLD[b.id].h * 0.9); } }
   if (S.income > 0 && S.tickN % 6 === 0) Sound.coin();
   updateHUD(); updateS2Panel();
+  recordHist(); checkGrowth(); questTick(); updateUndoBtn(); staffTick(); cleanTick();
+  if (S.tickN % 60 === 0) autoSave();
+  if (S.inf && S.tickN % Math.round(S.secPerYear * 10) === 0) { Sound.success(); toast(`🎉 ${yearOf() - 1}년 돌파! ${escH(S.cityName)}가 계속 자라고 있어요.`); }
   if (S.tickN >= S.totalSec) { endS2(); return; }
   if (DF(S).th) { crisisCheck(); if (S.done) return; }
   maybeEvent();
@@ -2630,7 +3053,7 @@ function goodPoint(id) {
   setTimeout(() => say(`😊 <b>도시 생활의 좋은 점</b><br>${g.text(facName(id))}`, 'resident'), 1600);
   S.log.push(`${yearOf()}년차 😊 좋은 점: ${g.sum}`);
 }
-const yearOf = () => Math.min(30, 1 + Math.floor(S.tickN / S.secPerYear));
+const yearOf = () => S.inf ? 1 + Math.floor(S.tickN / S.secPerYear) : Math.min(30, 1 + Math.floor(S.tickN / S.secPerYear));
 
 /* ---- 사건 ---- */
 const NOTHING = (pen, extra) => ({ ic: '😐', t: '그냥 둬요', d: '문제가 더 커지고 친환경성이 떨어져요', cost: 0, bad: true, fx: s => { s.pen += pen; if (extra) extra(s); } });
@@ -2692,6 +3115,32 @@ const EVENTS = {
   snow: { notice: true, icon: '❄️', title: '눈이 펑펑 내려요!', color: '#4fc3f7', who: 'resident', mood: 'happy',
     say: '스키장에 눈이 가득 쌓여서 스키 타러 온 사람들로 북적여요!', when: s => countB(s, 'ski') >= 1,
     fx: s => { setTemp(s, 'snow', s.secPerYear); return '1년 동안 관광 1.3배'; } },
+  /* ---- 땅의 특징 사건 ---- */
+  cable: { icon: '🚡', title: '절경에 케이블카를 놓자는 제안이 왔어요!', color: '#0e7490', who: 'merchant', mood: 'happy',
+    say: '{scenic}에 케이블카를 놓으면 관광객이 엄청 몰려올 거예요! 대신 산을 깎고 기둥을 세워야 해요.',
+    learn: '자연을 <b>개발</b>하면 편리하고 돈을 벌 수 있지만, 한번 훼손된 자연은 되돌리기 어려워요. <b>개발과 보전</b> 사이에서 균형을 찾아야 해요.',
+    when: s => FEAT('land') && s.cache.scenic.length > 0 && !s.cable && s.tickN > s.secPerYear * 3,
+    choices: [
+      { ic: '🚡', t: '케이블카를 놓아요', d: '관광 +30 · 친환경성 −4 · 절경 보너스 사라짐', cost: 500, fx: s => { s.cable = 'cable'; } },
+      { ic: '🥾', t: '생태 탐방로만 만들어요', d: '관광 +12 · 자연은 그대로', cost: 250, fx: s => { s.cable = 'trail'; } },
+      { ic: '🌲', t: '있는 그대로 지켜요', d: '생태 +4 · 돈이 들지 않아요', cost: 0, fx: s => { s.cable = 'keep'; } }
+    ] },
+  reclaimOffer: { icon: '🏗️', title: '갯벌을 메워 공장 땅을 만들자고 해요!', color: '#78350f', who: 'merchant', mood: 'happy',
+    say: '갯벌을 메우면 넓은 땅이 생겨요. 회사가 땅값으로 돈도 준대요!',
+    learn: '<b>갯벌</b>은 많은 생물이 사는 곳이고, 바닷물을 깨끗하게 해 줘요. 메우면 땅은 얻지만 <b>생태계가 사라져요</b>.',
+    when: s => s.cache.tidal.length >= 3 && s.tickN > s.secPerYear * 4,
+    choices: [
+      { ic: '🚛', t: '갯벌 2칸을 메워요', d: '💰 +700 · 땅 2칸 · 생태·친환경성 감소', cost: 0, fx: s => { const k = s.cache.tidal.slice(0, 2); ensureMeta(s); k.forEach(([x, y]) => { s.tiles[y][x] = '.'; s.meta[y][x] = 'M'; s.reclaimed = (s.reclaimed || 0) + 1; }); s.money += 700; s.ground = null; refreshCache(s); } },
+      { ic: '🦀', t: '갯벌을 지켜요', d: '생태계를 지켜요', cost: 0, fx: s => { s.tidalKept = true; } }
+    ] },
+  specialFest: { notice: true, icon: '🎊', title: '특산물 축제가 열렸어요!', color: '#15803d', who: 'farmer', mood: 'happy',
+    say: '올해 특산물이 아주 잘 자랐어요! 축제에 사람들이 몰려와요.', when: s => s.cache.special.length > 0 && s.tickN > s.secPerYear * 2,
+    fx: s => { const n = 150 + s.cache.special.length * 60; s.money += n; setTemp(s, 'festival', Math.round(s.secPerYear / 2)); return `💰 +${n} · 반년 동안 관광이 늘어요 (${s.info.special === 'tea' ? '🍵 녹차' : '🌱 인삼'} 축제)`; } },
+  heavyRain: { notice: true, bad: true, icon: '🌧️', title: '집중 호우가 쏟아졌어요!', color: '#1e3a8a', who: 'resident', mood: 'surprised',
+    say: '며칠 동안 비가 쏟아졌어요! 강물이 넘치고 산비탈의 흙이 무너질까 걱정이에요.',
+    when: s => !!s.meta && s.tickN > s.secPerYear * 2 && s.buildings.some(b => cellsOf(b).some(([x, y]) => 'fs'.includes(s.meta[y][x] || '-'))),
+    fx: s => disasterHit(s) }
+  ,
   /* ---- 도전용 감산 사건 ---- */
   brain: { icon: '🎓', title: '젊은이들이 떠나려고 해요!', color: '#6a1b9a', who: 'resident', mood: 'sad',
     say: '공부하고 일할 곳을 찾아 젊은이들이 큰 도시로 떠나려고 해요.',
@@ -2738,14 +3187,14 @@ function maybeEvent() {
   if (c.length) { c.sort((a, b) => b[1] - a[1]); openEvent(c[0][0]); return; }
   const H = DF(S).harm;
   if (S.tickN - S.lastEvent > (H ? 50 : 70) && Math.random() < (H ? 0.045 : 0.035)) {
-    const nat = ['typhoon', 'drought', 'festival', 'harvest', 'snow', ...(H ? ['brain', 'factoryMove', 'tourDrop', 'shopClose', 'flu'] : [])].filter(k => EVENTS[k].when(S) && ago(k) > (EVENTS[k].bad || EVENTS[k].choices && EVENTS[k].choices.some(c => c.bad && !EVENTS[k].problem) ? 200 : 150) && (!(H && ['brain', 'factoryMove', 'tourDrop', 'shopClose', 'flu'].includes(k)) || S.tickN > S.secPerYear * 3));
+    const nat = ['typhoon', 'drought', 'festival', 'harvest', 'snow', 'cable', 'reclaimOffer', 'specialFest', 'heavyRain', 'heavyRain', ...(H ? ['brain', 'factoryMove', 'tourDrop', 'shopClose', 'flu'] : [])].filter(k => EVENTS[k].when(S) && !(['cable', 'reclaimOffer'].includes(k) && S.evLast[k] !== undefined) && ago(k) > (EVENTS[k].bad || EVENTS[k].choices && EVENTS[k].choices.some(c => c.bad && !EVENTS[k].problem) ? 200 : 150) && (!(H && ['brain', 'factoryMove', 'tourDrop', 'shopClose', 'flu'].includes(k)) || S.tickN > S.secPerYear * 3));
     if (nat.length) openEvent(nat[Math.floor(Math.random() * nat.length)]);
   }
 }
 function openEvent(key) {
   const E = EVENTS[key]; S.lastEvent = S.tickN; S.evLast[key] = S.tickN; Sound.ding();
   const head = `<div class="modal-head" style="background:${E.color}">${E.icon} ${E.title}</div>`;
-  const who = `<div class="ev-who"><div class="pf">${portraitSVG(E.who, E.mood)}</div><div class="say">${E.say}</div></div>`;
+  const who = `<div class="ev-who"><div class="pf">${portraitSVG(E.who, E.mood)}</div><div class="say">${E.say.replace('{scenic}', `<b>${escH(scenicLabel())}</b>`)}</div></div>`;
   if (E.notice) {
     const res = E.fx(S);
     modal(`${head}<div class="modal-body">${who}<div class="ev-note">${E.bad ? '💥' : '🎁'} ${res}</div></div><div class="modal-foot"><button class="btn" id="evOk">${E.bad ? '알겠어요' : '좋아요!'}</button></div>`);
@@ -2825,6 +3274,643 @@ function envUses(st) {
   if (st.cache.heritage.length && st.buildings.some(b => ['hotel', 'museum', 'info'].includes(b.id) && b.glow)) out.push(['👑 문화유산', ['한옥 호텔·박물관으로 관광']]);
   return out;
 }
+
+/* =========================================================
+   T. 난이도별 새 시스템
+   ⑥ 되돌리기 · ⑧ 밤낮·계절 (학습용부터)
+   ② 연도별 그래프 · ④ 성장 단계·배지 (게임용부터)
+   ① 주민 요청 · ③ 세금 · ⑤ 정책 카드 · ⑦ 문제 지도 (게임용 확장부터)
+   ========================================================= */
+const FEAT = k => !!(S && S.kind === 's2' && DF(S).feats.includes(k));
+const SYS_INFO = {
+  undo: ['↩️', '되돌리기', '방금 지은 건물을 <b>10초 안에</b> 되돌리면 돈을 모두 돌려받아요.'],
+  sky: ['🌗', '밤낮·계절', '시간이 흐르면 밤과 낮, 봄·여름·가을·겨울이 바뀌어요.'],
+  graph: ['📈', '연도별 그래프', '성적표에서 인구·돈·도시 문제가 해마다 어떻게 변했는지 그래프로 돌아봐요.'],
+  badge: ['🏅', '성장 단계·배지', '인구가 늘면 마을 → 읍 → 소도시 → 도시 → 대도시로 자라요. 도전 과제를 이루면 배지를 받아요.'],
+  staff: ['⚙️', '일자리 가동률', '주민의 60%가 일해요. 일자리보다 일할 사람이 적으면 공장·회사·가게가 덜 일해서 <b>돈과 점수가 줄어요</b>.'],
+  land: ['🗺️', '땅의 특징 더하기', '<b>갯벌·온천·특산물 밭·재해 위험 지역</b>이 나타나고, <b>오염 정화·재활용 센터·하수 처리장·방재 시설</b>을 쓸 수 있어요. 절경에 이름을 짓고 개발과 보전 사이에서 고민하는 사건도 생겨요.'],
+  flow: ['👥', '인구 이동', '일자리·친환경성·편의성·세금에 따라 사람들이 이사 오거나 떠나요. 위쪽 <b>👥 인구</b>를 누르면 이유를 볼 수 있어요.'],
+  quest: ['🙋', '주민 요청', '주민이 필요한 시설을 부탁해요. 기한 안에 들어주면 <b>보상</b>을 받고, 못 들어주면 주민이 실망해 <b>떠나요</b>.'],
+  tax: ['🧾', '세금 정하기', '위쪽 <b>💰 돈</b>을 눌러 세금을 정해요. 세금이 높으면 돈은 늘지만 이사 오는 사람이 줄어요.'],
+  policy: ['📜', '정책 카드', '돈을 내고 1년 동안 도시를 돕는 정책을 펼쳐요. 한 번에 <b>2개까지</b> 쓸 수 있어요.'],
+  heat: ['🗺️', '문제 지도', '지도 옆 <b>🗺️ 버튼</b>을 누르면 오염과 교통이 심한 곳이 색으로 보여요.'],
+  noTips: ['🤐', '교관 조언 없음', '훈련이 시작되면 교관이 조언하지 않아요.'],
+  leave: ['👋', '인구 유출', '집 부족·교통·오염·적자가 심하면 주민이 도시를 떠나요.'],
+  harm: ['💥', '감산 사건', '젊은이 유출, 공장 이전, 독감처럼 점수를 깎는 사건이 생겨요.'],
+  range: ['📏', '넓은 피해 범위', '공장·대형 상점이 주변에 주는 피해 범위가 3칸으로 넓어요.'],
+  numbers: ['📉', '훨씬 빠듯한 살림', '시작 돈이 적고, 유지비와 도시 문제 비용이 훨씬 커요.']
+};
+const NEW_SYS = { learn: ['undo', 'sky'], game: ['graph', 'badge'], gameplus: ['land', 'flow', 'staff', 'quest', 'tax', 'policy', 'heat'], challenge: ['numbers', 'noTips', 'leave', 'harm', 'range'] };
+
+/* ---------- ⑥ 되돌리기 ---------- */
+function canUndo() { return !!(S && S.undo && S.tickN - S.undo.tick <= 10 && !S.done); }
+function updateUndoBtn() { const b = $('#zUndo'); if (!b) return; const ok = canUndo(); b.classList.toggle('off', !ok); $('#undoLeft').textContent = ok ? `${Math.max(1, 10 - (S.tickN - S.undo.tick))}초` : ''; }
+function doUndo() {
+  Sound.click();
+  if (!canUndo()) { toast(S && S.undo ? '되돌리기는 짓고 나서 <b>10초 안에만</b>할 수 있어요.' : '되돌릴 건물이 없어요.', true); return; }
+  const u = S.undo; S.undo = null;
+  if (u.type === 'build') {
+    if (u.tool) { const [x, y] = u.tool; if (S.under[y][x] !== null) { S.tiles[y][x] = S.under[y][x]; S.under[y][x] = null; S.ground = null; S.cars = S.cars.filter(c => !((c.x === x && c.y === y) || (c.nx === x && c.ny === y))); } }
+    else { const b = u.b; if (!S.buildings.includes(b)) return; cellsOf(b).forEach(([a, c]) => { S.bld[c][a] = null; dust(S, a, c); }); S.buildings = S.buildings.filter(o => o !== b); }
+    S.money += u.cost; floatText(S, u.x, u.y, `+${fmt(u.cost)}`, '#16a34a', 0.8);
+    toast(`↩️ <b>${facName(u.id)}</b>을(를) 되돌리고 💰 ${fmt(u.cost)}을 모두 돌려받았어요.`);
+  }
+  refreshCache(S); Sound.demolish(); computeS2(S); updateS2Panel(); updateHUD(); updateUndoBtn();
+}
+
+/* ---------- ⑧ 밤낮 · 계절 ---------- */
+const SEASONS = [['🌸', '봄'], ['☀️', '여름'], ['🍁', '가을'], ['❄️', '겨울']];
+const seasonOf = st => Math.floor(((st.tickN % st.secPerYear) / st.secPerYear) * 4) % 4;
+function nightLevel(now) {
+  const p = (now / 1000 % 90) / 90; // 90초에 하루
+  if (p < 0.62) return 0; if (p < 0.7) return (p - 0.62) / 0.08; if (p < 0.9) return 1; return 1 - (p - 0.9) / 0.1;
+}
+let RENDERING = false;
+const LIT = ['house', 'apt', 'aptc', 'shop', 'market', 'mart', 'dept', 'office', 'hotel', 'inn', 'food', 'hospital', 'gov', 'culture', 'stadium', 'univ', 'school', 'museum', 'subway', 'rail', 'factory', 'refinery'];
+function drawSky(ctx, iso, st, V, now) {
+  const W = V.W, H = V.H, se = seasonOf(st), t = now / 1000;
+  if (se === 3) { ctx.fillStyle = 'rgba(235,245,255,.13)'; ctx.fillRect(0, 0, W, H); }
+  else if (se === 2) { ctx.fillStyle = 'rgba(255,170,60,.06)'; ctx.fillRect(0, 0, W, H); }
+  const n = nightLevel(now);
+  if (n > 0) {
+    ctx.fillStyle = `rgba(10,18,58,${0.52 * n})`; ctx.fillRect(0, 0, W, H);
+    if (n > 0.3) { ctx.fillStyle = '#fff'; for (let i = 0; i < 45; i++) { const sx = hash(i, 5, 2) * W, sy = hash(i, 9, 4) * H * 0.4; ctx.globalAlpha = n * (0.35 + 0.45 * Math.sin(t * 2 + i * 1.7)) ; ctx.fillRect(sx, sy, 1.6, 1.6); } ctx.globalAlpha = 1; }
+    drawNightCity(ctx, iso, st, V, now, n);
+    for (const b of st.buildings) {
+      if (WIN[b.id] || (FOOT[b.id] && FOOT[b.id].cells.some(c => WIN[c[2]]))) continue;
+      if (!LIT.includes(b.id)) continue;
+      const cs = cellsOf(b), mx = cs.reduce((a, c) => a + c[0], 0) / cs.length, my = cs.reduce((a, c) => a + c[1], 0) / cs.length;
+      const [cx, cy] = tc(V, mx, my), h = (BLD[b.id].h || 1) * (FOOT[b.id] && FOOT[b.id].scaled ? 1.6 : 1), [px, py] = iso.P(cx, cy, 0, 0, h * 0.55);
+      const r = V.tw * (cs.length > 1 ? 0.5 : 0.32), fl = 0.75 + 0.25 * Math.sin(t * 2 + b.v);
+      const g = ctx.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(255,214,120,${0.55 * n * fl})`); g.addColorStop(1, 'rgba(255,214,120,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = `rgba(255,236,170,${0.95 * n})`;
+    (st.roads || []).forEach(([x, y], i) => { if ((x + y) % 2) return; const [cx, cy] = tc(V, x, y), [px, py] = iso.P(cx, cy, 0.3, -0.3, 0.25); ctx.beginPath(); ctx.arc(px, py, Math.max(1.2, V.tw * 0.025), 0, Math.PI * 2); ctx.fill(); });
+  }
+  const P = [[255, 183, 213], null, [232, 120, 40], [255, 255, 255]][se];
+  if (P) {
+    const N = se === 3 ? 70 : 34;
+    for (let i = 0; i < N; i++) {
+      const h1 = hash(i, 7, 11), h2 = hash(i, 3, 29), sp = se === 3 ? 26 + h1 * 22 : 38 + h1 * 30;
+      const x = ((h2 * W + t * (se === 3 ? 8 : 30) + Math.sin(t * 1.3 + i) * 14) % W + W) % W, y = ((h1 * H + t * sp) % (H + 20)) - 10;
+      ctx.fillStyle = `rgba(${P[0]},${P[1]},${P[2]},${se === 3 ? 0.85 : 0.8})`;
+      ctx.beginPath(); if (se === 3) ctx.arc(x, y, 1.5 + h1 * 1.8, 0, Math.PI * 2); else ctx.ellipse(x, y, 3.2, 1.8, t * 2 + i, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+}
+
+/* ---------- ⑦ 문제 지도 ---------- */
+function heatGrid(st, mode) {
+  const key = mode + '|' + st.ver + '|' + Math.floor(st.tickN / 3);
+  if (st.heat && st.heat.key === key) return st.heat.g;
+  const g = st.tiles.map(r => r.map(() => 0)), R = 2 + DF(st).range;
+  const dist = (b, x, y) => Math.min(...cellsOf(b).map(([a, c]) => Math.max(Math.abs(a - x), Math.abs(c - y))));
+  if (mode === 'poll') {
+    for (const b of st.buildings) {
+      const w = POLLUTER[b.id], gr = ECO.includes(b.id) ? (b.id === 'npark' ? 1.4 : 0.8) : 0;
+      if (!w && !gr) continue;
+      for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) { const d = dist(b, x, y); if (w && d <= R + 1) g[y][x] += w * (1 - d / (R + 2)); if (gr && d <= 2) g[y][x] -= gr * (1 - d / 3); }
+    }
+    for (const [x0, y0] of st.cache.pollzone) for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) { const d = Math.max(Math.abs(x - x0), Math.abs(y - y0)); if (d <= 3) g[y][x] += 0.55 * (1 - d / 4); }
+    if (st.info && st.info.city) for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) if (st.tiles[y][x] === 'S') for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const a = x + dx, c = y + dy; if (a >= 0 && c >= 0 && a < st.cols && c < st.rows) g[c][a] += 0.25; }
+    for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) g[y][x] = clamp(g[y][x] / 3, -1, 1);
+  } else {
+    const k = 0.5 + (st.m.cong || 0) / 80;
+    for (const [x, y] of st.roads || []) {
+      let v = 0;
+      for (const b of st.buildings) { const d = dist(b, x, y); if (d > 3) continue; const o = FAC[b.id].out || {}; v += ((o.cap || 0) / 60 + (o.jobs || 0) / 50 + (o.traffic || 0)) * (1 - d / 4); }
+      if (anyNear(st, 'station', [[x, y]], 3)) v *= 0.5;
+      g[y][x] = clamp(v / 4.5 * k, 0, 1);
+    }
+  }
+  st.heat = { key, g }; return g;
+}
+function drawHeat(ctx, iso, st, V, now) {
+  const g = heatGrid(st, st.heatMode);
+  for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) {
+    const v = g[y][x]; if (Math.abs(v) < 0.06) continue;
+    const [cx, cy] = tc(V, x, y), P = (a, b) => iso.P(cx, cy, a, b, 0), dia = [P(-0.5, -0.5), P(0.5, -0.5), P(0.5, 0.5), P(-0.5, 0.5)];
+    let col;
+    if (v < 0) col = `rgba(34,197,94,${0.2 + 0.3 * -v})`;
+    else { const r = 255, gg = Math.round(220 - 190 * v); col = `rgba(${r},${gg},40,${0.22 + 0.4 * v})`; }
+    iso.poly(dia, col);
+  }
+}
+function setHeat(mode) {
+  S.heatMode = mode; S.heat = null;
+  $('#zHeat').classList.toggle('on', !!mode);
+  const L = $('#heatLegend');
+  if (!mode) { L.classList.remove('show'); return; }
+  L.innerHTML = mode === 'poll' ? '🌫️ <b>오염 지도</b> · <i style="background:#ffdc28"></i>조금 <i style="background:#ff2828"></i>심함 <i style="background:#22c55e"></i>자연이 지켜 줌' : '🚗 <b>교통 지도</b> · <i style="background:#ffdc28"></i>조금 막힘 <i style="background:#ff2828"></i>많이 막힘 (역이 가까우면 덜 막혀요)';
+  L.classList.add('show');
+}
+
+/* 여러 겹 그리기: 대도시 매연 · 문제 지도 · 밤낮·계절 */
+function drawOverlays(ctx, iso, st, V, now) {
+  if (st.info && st.info.city) drawSmog(ctx, iso, st, V, now);
+  drawHazard(ctx, iso, st, V, now); if (!RENDERING || true) drawScenicName(ctx, iso, st, V);
+  if (st.heatMode && !RENDERING) drawHeat(ctx, iso, st, V, now);
+  if (DF(st).feats.includes('sky') && !RENDERING) drawSky(ctx, iso, st, V, now);
+}
+
+/* ---------- ② 연도별 기록 ---------- */
+function recordHist() {
+  if (!FEAT('graph')) return;
+  const y = Math.floor(S.tickN / S.secPerYear);
+  S.hist = S.hist || [];
+  if (S.hist.length && S.hist[S.hist.length - 1].y === y) return;
+  if (S.tickN % Math.round(S.secPerYear) !== 1 && S.hist.length) return;
+  const m = S.m; S.hist.push({ y, pop: m.pop, money: Math.round(S.money), short: m.short, cong: m.cong, poll: clamp(Math.round(m.poll * 1.6), 0, 100), comfort: m.comfort });
+}
+const GRAPH_TABS = [['pop', '👥 인구', [['pop', '인구', '#3f6fd8']]], ['money', '💰 돈', [['money', '가진 돈', '#e09c12']]], ['prob', '🚨 도시 문제', [['short', '집 부족', '#ef5350'], ['cong', '교통 혼잡', '#8e24aa'], ['poll', '환경 오염', '#6d4c41']]], ['comfort', '🌿 친환경성', [['comfort', '친환경성', '#22a35f']]]];
+function drawGraph(cv, tab) {
+  const H = S.hist || [], c = cv.getContext('2d'), W = cv.width, Hh = cv.height, L = 52, Rr = 14, T = 16, B = 30;
+  c.clearRect(0, 0, W, Hh); c.font = '13px "Gowun Dodum", sans-serif';
+  const def = GRAPH_TABS.find(t => t[0] === tab), keys = def[2];
+  if (H.length < 2) { c.fillStyle = '#8a97a8'; c.textAlign = 'center'; c.fillText('2년 이상 지나야 그래프가 그려져요.', W / 2, Hh / 2); return; }
+  let lo = Infinity, hi = -Infinity; H.forEach(h => keys.forEach(([k]) => { lo = Math.min(lo, h[k]); hi = Math.max(hi, h[k]); }));
+  if (tab === 'prob' || tab === 'comfort') { lo = 0; hi = 100; } else { lo = Math.min(0, lo); if (hi - lo < 10) hi = lo + 10; }
+  const X = i => L + (W - L - Rr) * i / (H.length - 1), Y = v => T + (Hh - T - B) * (1 - (v - lo) / (hi - lo));
+  c.strokeStyle = '#e5eaf1'; c.fillStyle = '#8a97a8'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4, y = Y(v); c.beginPath(); c.moveTo(L, y); c.lineTo(W - Rr, y); c.stroke(); c.fillText(fmt(Math.round(v)), L - 6, y); }
+  if (lo < 0) { c.strokeStyle = '#c3cbd6'; c.beginPath(); c.moveTo(L, Y(0)); c.lineTo(W - Rr, Y(0)); c.stroke(); }
+  c.textAlign = 'center'; c.textBaseline = 'top'; const step = Math.max(1, Math.ceil(H.length / 8));
+  H.forEach((h, i) => { if (i % step === 0 || i === H.length - 1) c.fillText(`${h.y + 1}년`, X(i), Hh - B + 8); });
+  keys.forEach(([k, n, col]) => {
+    c.strokeStyle = col; c.lineWidth = 2.5; c.lineJoin = 'round'; c.beginPath(); H.forEach((h, i) => { const x = X(i), y = Y(h[k]); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
+    c.fillStyle = col; H.forEach((h, i) => { c.beginPath(); c.arc(X(i), Y(h[k]), 2.6, 0, Math.PI * 2); c.fill(); });
+  });
+}
+function graphHtml() {
+  if (!FEAT('graph')) return '';
+  return `<div class="rep-sec">📈 해마다 어떻게 변했을까?</div><div class="graph-tabs" id="gTabs">${GRAPH_TABS.map((t, i) => `<button data-t="${t[0]}" class="${i ? '' : 'on'}">${t[1]}</button>`).join('')}</div><div class="graph-leg" id="gLeg"></div><canvas id="gCanvas" width="560" height="220" class="graph-cv"></canvas>`;
+}
+function wireGraph() {
+  const cv = $('#gCanvas'); if (!cv) return;
+  const go = t => { document.querySelectorAll('#gTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); const def = GRAPH_TABS.find(x => x[0] === t); $('#gLeg').innerHTML = def[2].map(([, n, col]) => `<span><i style="background:${col}"></i>${n}</span>`).join(''); drawGraph(cv, t); };
+  document.querySelectorAll('#gTabs button').forEach(b => b.onclick = () => { Sound.click(); go(b.dataset.t); });
+  go('pop');
+}
+
+/* ---------- ④ 성장 단계 · 배지 ---------- */
+const STAGES = [[0, '🏡', '마을'], [700, '🏘️', '읍'], [2000, '🏙️', '소도시'], [4500, '🌆', '도시'], [8000, '🌃', '대도시']];
+const stageOf = pop => { let i = 0; STAGES.forEach((s, k) => { if (pop >= s[0]) i = k; }); return i; };
+const cntB = (s, ids) => s.buildings.filter(b => ids.includes(b.id)).length;
+const BADGES = [
+  ['first', '🌱', '첫 삽', '처음으로 시설을 지었어요.', s => s.buildings.length >= 1],
+  ['p1000', '🏘️', '천 명의 이웃', '인구 1,000명을 넘었어요.', s => s.pop >= 1000],
+  ['p5000', '🌆', '오천 명의 도시', '인구 5,000명을 넘었어요.', s => s.pop >= 5000],
+  ['rich', '💰', '알뜰 살림꾼', '돈을 5,000 넘게 모았어요.', s => s.money >= 5000],
+  ['green', '🌿', '초록 도시', '인구 1,500명이 넘는데 친환경성 85점 이상이에요.', s => s.pop >= 1500 && s.m.comfort >= 85],
+  ['nature', '🦢', '자연 지킴이', '자연 보호 시설을 5곳 만들었어요.', s => cntB(s, ECO) >= 5],
+  ['flow', '🚇', '막힘없는 도시', '인구 2,000명이 넘는데 교통 혼잡 20% 이하예요.', s => s.pop >= 2000 && s.m.cong <= 20],
+  ['ind', '🏭', '산업 역군', '공업 150을 넘었어요.', s => s.m.ind >= 150],
+  ['tour', '🧳', '관광 명소', '관광 200을 넘었어요.', s => s.m.tour >= 200],
+  ['cul', '🎭', '문화의 도시', '문화·교육 150을 넘었어요.', s => s.m.cul >= 150],
+  ['solve', '🎯', '문제 해결사', '도시 문제 사건을 5개 해결했어요.', s => (s.solved || 0) >= 5],
+  ['rescue', '🛟', '위기 탈출', '위기 80%까지 갔다가 무사히 벗어났어요.', s => s.rescued],
+  ['y30', '📅', '30년 개근', '도시를 30년 동안 키웠어요.', s => s.tickN >= s.secPerYear * 30 - 1],
+  ['friend', '🙋', '주민의 친구', '주민 요청을 5개 들어주었어요.', s => (s.questOk || 0) >= 5],
+  ['regen', '♻️', '땅의 재생', '오염 지역을 모두 정화했어요.', s => !!s.regen],
+  ['safe', '🛡️', '안전한 도시', '집중 호우에도 피해가 하나도 없었어요.', s => !!s.safeOK],
+  ['tidal', '🦀', '갯벌 지킴이', '갯벌을 하나도 메우지 않고 30년을 지켰어요.', s => s.info && s.info.tidal && !s.reclaimed && s.tickN >= s.secPerYear * 30 - 1]
+];
+function checkGrowth() {
+  if (!FEAT('badge')) return;
+  const st = stageOf(S.pop);
+  if (st > (S.stageMax || 0)) {
+    S.stageMax = st; const [, ic, n] = STAGES[st];
+    Sound.success(); confetti('#3f6fd8'); const ban = $('#banner'); ban.textContent = `${ic} ${jo(n, '으로', '로')} 성장했어요!`; ban.classList.add('show'); setTimeout(() => ban.classList.remove('show'), 2200);
+    S.log.push(`${yearOf()}년: ${ic} ${jo(S.cityName, '이', '가')} ${jo(n, '으로', '로')} 성장했어요.`);
+  }
+  if (S.danger && S.danger.r >= 0.8) S.wasHot = true; else if (S.wasHot && S.danger && S.danger.r === 0) { S.rescued = true; S.wasHot = false; }
+  S.badges = S.badges || [];
+  for (const [k, ic, n, d, test] of BADGES) {
+    if (S.badges.includes(k)) continue;
+    if (k === 'friend' && !FEAT('quest')) continue;
+    try { if (!test(S)) continue; } catch (e) { continue; }
+    S.badges.push(k); SAVE.badges = SAVE.badges || []; const fresh = !SAVE.badges.includes(k); if (fresh) { SAVE.badges.push(k); persist(); }
+    Sound.coin(); toast(`🏅 배지 획득! <b>${ic} ${n}</b>${fresh ? ' <small style="color:#ffd54f">NEW</small>' : ''}<br><small>${d}</small>`);
+    S.log.push(`${yearOf()}년: 🏅 '${n}' 배지를 받았어요.`);
+    break;
+  }
+}
+function stageTag() { if (!FEAT('badge')) return ''; const [, ic, n] = STAGES[stageOf(S.pop)]; return `${ic} ${n}`; }
+function openBadges() {
+  Sound.click(); const got = SAVE.badges || [];
+  modal(`<div class="modal-head" style="background:#7c4dff">🏅 내 배지 모음 <small style="font-family:'Gowun Dodum';font-size:14px">${got.length} / ${BADGES.length}</small></div><div class="modal-body"><div style="margin-bottom:8px">게임용 난이도부터 배지를 받을 수 있어요. 한 번 받은 배지는 이 기기에 계속 남아요.</div><div class="badge-grid">${BADGES.map(([k, ic, n, d]) => `<div class="badge ${got.includes(k) ? 'got' : ''}"><div class="bi">${ic}</div><b>${n}</b><small>${d}</small></div>`).join('')}</div></div><div class="modal-foot"><button class="btn sm" id="bgOk">닫기</button></div>`);
+  $('#bgOk').onclick = () => { Sound.click(); closeModal(); };
+}
+
+/* ---------- ① 주민 요청 ---------- */
+const JOB_IDS = ['factory', 'office', 'market', 'mart', 'dept', 'warehouse', 'refinery', 'shipyard', 'greenhouse', 'paddy', 'ranch', 'fishboat', 'seafarm', 'hotel', 'inn', 'food', 'shop'];
+const QUESTS = [
+  { k: 'hospital', ic: '🏥', who: 'resident', text: '아플 때 갈 <b>병원</b>이 없어요. 병원을 지어 주세요!', ids: ['hospital'], n: 1, when: s => s.pop >= 700 && !cntB(s, ['hospital']) },
+  { k: 'park', ic: '🌳', who: 'resident', text: '아이들과 산책할 곳이 없어요. <b>도시 공원</b>이나 <b>생태 하천</b>을 만들어 주세요.', ids: ['park', 'ecoriver'], n: 1, when: s => s.m.comfort < 68 },
+  { k: 'school', ic: '🏫', who: 'resident', text: '아이들이 다닐 <b>학교</b>가 필요해요.', ids: ['school'], n: 1, when: s => s.pop >= 500 && !cntB(s, ['school']) },
+  { k: 'transit', ic: '🚇', who: 'resident', text: '출퇴근길이 너무 막혀요. <b>지하철역</b>이나 <b>도시철도역</b>을 지어 주세요.', ids: ['subway', 'rail'], n: 1, when: s => s.m.cong >= 35 },
+  { k: 'home', ic: '🏠', who: 'resident', text: '살 집이 모자라요. <b>집이나 아파트</b>를 2채 더 지어 주세요.', ids: ['house', 'apt', 'aptc'], n: 2, when: s => s.m.short >= 25 },
+  { k: 'job', ic: '💼', who: 'resident', text: '일할 곳이 부족해요. <b>일자리가 생기는 시설</b>(공장·회사·시장·농장 등)을 2곳 지어 주세요.', ids: JOB_IDS, n: 2, when: s => s.m.jobs < s.pop * 0.6 },
+  { k: 'shop', ic: '🛒', who: 'merchant', text: '물건을 살 곳이 너무 멀어요. <b>상가·시장·마트</b> 중 하나를 지어 주세요.', ids: ['shop', 'market', 'mart', 'dept'], n: 1, when: s => s.m.conv < 10 && s.pop >= 400 },
+  { k: 'culture', ic: '🎭', who: 'resident', text: '주말에 즐길 곳이 없어요. <b>문화 시설</b>(문화 센터·박물관·경기장·대학교)을 지어 주세요.', ids: ['culture', 'museum', 'stadium', 'univ'], n: 1, when: s => s.m.cul < 25 && s.pop >= 1200 },
+  { k: 'nature', ic: '🦢', who: 'guide', text: '사라져 가는 동식물을 지켜 주세요. <b>습지 보호 구역</b>이나 <b>국립공원</b>을 지정해 주세요.', ids: ['wetland', 'npark'], n: 1, when: s => !cntB(s, ['wetland', 'npark']) && s.buildings.length >= 8 },
+  { k: 'recycle', ic: '♻️', who: 'resident', text: '쓰레기가 너무 많아 냄새가 나요. <b>재활용 센터</b>를 지어 주세요.', ids: ['recycle'], n: 1, when: s => s.pop >= 900 && !cntB(s, ['recycle']) && s.m.comfort < 70 },
+  { k: 'pump', ic: '🛡️', who: 'resident', text: '큰비가 오면 우리 동네가 위험해요. 위험 지역 가까이에 <b>방재 시설</b>을 지어 주세요.', ids: ['pump'], n: 1, when: s => !!s.meta && !cntB(s, ['pump']) && s.buildings.some(b => cellsOf(b).some(([x, y]) => 'fs'.includes(s.meta[y][x] || '-'))) },
+  { k: 'farm', ic: '🌾', who: 'farmer', text: '우리 도시에서 기른 <b>먹거리</b>가 있으면 좋겠어요. 논·비닐하우스·목장·고깃배 중 2곳을 지어 주세요.', ids: ['paddy', 'greenhouse', 'ranch', 'fishboat', 'seafarm', 'mushroom'], n: 2, when: s => s.m.agri < 10 && s.buildings.length >= 6 }
+];
+function questTick() {
+  if (!FEAT('quest')) return;
+  const q = S.quest;
+  if (q) {
+    const Q = QUESTS.find(x => x.k === q.k), have = cntB(S, Q.ids) - q.base;
+    if (have >= Q.n) {
+      S.money += q.reward; S.questOk = (S.questOk || 0) + 1; S.quest = null; S.questEnd = S.tickN;
+      const mv = FEAT('flow') ? Math.max(0, Math.min(Math.round(S.pop * 0.06) + 25, S.m.cap - S.pop)) : 0; S.pop += mv;
+      Sound.success(); confetti('#22a35f'); toast(`🙋 주민 요청 해결! ${Q.ic} 💰 보상 +${fmt(q.reward)}${mv ? `<br>소문을 듣고 <b>${fmt(mv)}명</b>이 이사 왔어요!` : (FEAT('flow') ? '<br><small>집이 꽉 차서 더 이사 오지는 못했어요.</small>' : '')}`); S.log.push(`${yearOf()}년: 🙋 주민 요청(${Q.ic}) 해결 · 보상 +${q.reward}`);
+      floatText(S, Math.floor(S.cols / 2), Math.floor(S.rows / 2), `+${q.reward}`, '#16a34a', 1);
+    } else if (S.tickN >= q.until) {
+      const n = Math.round(S.pop * 0.05); S.pop = Math.max(20, S.pop - n); S.left = (S.left || 0) + n; S.pen += 8; S.quest = null; S.questEnd = S.tickN; S.questFail = (S.questFail || 0) + 1;
+      Sound.error(); toast(`😞 주민 요청(${Q.ic})을 들어주지 못했어요. 실망한 주민 ${fmt(n)}명이 떠났어요.`, true); S.log.push(`${yearOf()}년: 😞 주민 요청(${Q.ic})을 들어주지 못해 ${n}명이 떠났어요.`);
+    }
+    return;
+  }
+  if (S.tickN < S.secPerYear * 1.2 || S.tickN - (S.questEnd || 0) < S.secPerYear * 0.8) return;
+  const list = QUESTS.filter(Q => Q.k !== S.questLast && Q.when(S));
+  if (!list.length) return;
+  const Q = list[Math.floor(Math.random() * list.length)], ch = S.diff === 'challenge';
+  S.quest = { k: Q.k, base: cntB(S, Q.ids), until: S.tickN + Math.round(S.secPerYear * (ch ? 1.2 : 1.5)), start: S.tickN, reward: (250 + 150 * Q.n) * (ch ? 1.2 : 1) | 0 };
+  S.questLast = Q.k;
+  Sound.click(); say(`${Q.ic} <b>주민 요청!</b> ${Q.text}<br><small>기한 안에 들어주면 💰 ${fmt(S.quest.reward)}을 받아요.</small>`, Q.who);
+}
+function questCardHtml() {
+  if (!FEAT('quest')) return '';
+  const q = S.quest;
+  if (!q) return `<div class="quest idle">🙋 <b>주민 요청</b> · 지금은 부탁이 없어요<small>해결 ${S.questOk || 0} · 실패 ${S.questFail || 0}</small></div>`;
+  const Q = QUESTS.find(x => x.k === q.k), have = Math.min(Q.n, cntB(S, Q.ids) - q.base), left = Math.max(0, q.until - S.tickN), r = left / (q.until - q.start);
+  return `<div class="quest ${r < 0.3 ? 'hot' : ''}"><div class="q-h">${Q.ic} <b>주민 요청</b> <span>${have} / ${Q.n}</span></div><div class="q-t">${Q.text}</div><div class="bar"><i style="width:${r * 100}%"></i></div><small>남은 시간 ${left}초 · 보상 💰 ${fmt(q.reward)}</small></div>`;
+}
+
+/* ---------- ③ 세금 ---------- */
+const TAX = [['아주 낮게', 0.5, 1.12], ['낮게', 0.75, 1.06], ['보통', 1, 1], ['높게', 1.3, 0.93], ['아주 높게', 1.6, 0.84]];
+const taxOf = st => (st.kind === 's2' && DF(st).feats.includes('tax')) ? TAX[st.tax === undefined ? 2 : st.tax] : TAX[2];
+function taxHtml() {
+  if (!FEAT('tax')) return '';
+  const t = S.tax === undefined ? 2 : S.tax;
+  return `<div class="tax-box"><div class="tax-h">🧾 세금 정하기 <small>세금이 높으면 돈은 늘지만 이사 오는 사람이 줄어요</small></div><div class="tax-row">${TAX.map(([n, inc, dem], i) => `<button data-t="${i}" class="${i === t ? 'on' : ''}"><b>${n}</b><small>세금 ×${inc} · 이사 ${dem >= 1 ? '+' : '−'}${Math.round(Math.abs(dem - 1) * 100)}%</small></button>`).join('')}</div></div>`;
+}
+
+/* ---------- ⑤ 정책 카드 ---------- */
+const POLICIES = [
+  ['bus', '🚌', '대중교통의 날', '1년 동안 교통 혼잡이 30% 줄어요.', 350],
+  ['recycle', '♻️', '분리수거 캠페인', '1년 동안 환경 오염이 30% 줄어요.', 350],
+  ['tree', '🌳', '나무 심기 운동', '1년 동안 친환경성 +8점', 300],
+  ['house', '🏗️', '주택 지원', '1년 동안 살 수 있는 사람이 15% 늘어요.', 500],
+  ['learn', '📚', '평생 학습 강좌', '1년 동안 문화·교육 1.5배', 400],
+  ['fest', '🎉', '지역 축제 홍보', '1년 동안 관광 1.5배', 450],
+  ['local', '🛍️', '지역 상품권', '1년 동안 편의성 1.5배', 400],
+  ['job', '💼', '일자리 박람회', '1년 동안 일자리 20% 증가', 450]
+];
+const polOn = (st, k) => active(st, 'pol_' + k);
+const polCost = c => Math.round(c * (S.diff === 'challenge' ? 1.3 : 1));
+function openPolicy() {
+  if (!FEAT('policy')) return;
+  Sound.click(); const was = S.paused; S.paused = true;
+  const render = () => {
+    const on = POLICIES.filter(p => polOn(S, p[0])).length;
+    modal(`<div class="modal-head" style="background:#0f766e">📜 정책 카드 <small style="font-family:'Gowun Dodum';font-size:14px">진행 중 ${on} / 2</small></div><div class="modal-body"><div style="margin-bottom:8px">정책은 <b>1년 동안</b> 효과가 있어요. 끝난 정책은 1년이 지나야 다시 쓸 수 있어요.</div><div class="pol-grid">${POLICIES.map(([k, ic, n, d, c]) => {
+      const act = polOn(S, k), cd = (S.polCd || {})[k] > S.tickN, cost = polCost(c), dis = act || cd || on >= 2 || S.money < cost;
+      const st = act ? `<span class="pst on">진행 중 · ${S.temp['pol_' + k] - S.tickN}초</span>` : cd ? `<span class="pst">다시 쓰려면 ${S.polCd[k] - S.tickN}초</span>` : `<span class="pst cost">💰 ${fmt(cost)}</span>`;
+      return `<button class="pol ${act ? 'act' : ''}" data-k="${k}" ${dis ? 'disabled' : ''}><div class="pi">${ic}</div><b>${n}</b><small>${d}</small>${st}</button>`; }).join('')}</div>${on >= 2 ? '<div class="ev-note">정책은 한 번에 2개까지만 쓸 수 있어요.</div>' : ''}</div><div class="modal-foot"><button class="btn sm" id="polOk">닫기</button></div>`);
+    $('#modalCard').querySelectorAll('.pol:not([disabled])').forEach(b => b.onclick = () => {
+      const P = POLICIES.find(p => p[0] === b.dataset.k), cost = polCost(P[4]);
+      S.money -= cost; setTemp(S, 'pol_' + P[0], S.secPerYear); S.polCd = S.polCd || {}; S.polCd[P[0]] = S.tickN + Math.round(S.secPerYear * 2);
+      S.polUsed = (S.polUsed || 0) + 1; S.log.push(`${yearOf()}년: 📜 '${P[2]}' 정책을 펼쳤어요.`);
+      Sound.coin(); toast(`${P[1]} <b>${P[2]}</b> 시작! ${P[3]}`); computeS2(S); updateHUD(); updateS2Panel(); render();
+    });
+    $('#polOk').onclick = () => { Sound.click(); closeModal(); S.paused = was; };
+  };
+  render();
+}
+
+/* ---------- 무한 모드 · 배속 · 도시 마치기 ---------- */
+function setSpeed(n) { S.speed = n; $('#btnSpeed').innerHTML = `⏩<span class="lbl"> </span>${n}배`; }
+function finishInf() {
+  Sound.click(); const was = S.paused; S.paused = true;
+  modal(`<div class="modal-head" style="background:#e0703a">🏁 도시를 마칠까요?</div><div class="modal-body"><b>${yearOf()}년</b> 동안 키운 ${escH(S.cityName)}의 성적표를 받아요.<br><small>마치기 전에 💾 저장해 두면 나중에 이어서 할 수도 있어요.</small></div><div class="modal-foot"><button class="btn white sm" id="mNo">계속하기</button><button class="btn sm" id="mYes">🏁 마치기</button></div>`);
+  $('#mNo').onclick = () => { closeModal(); S.paused = was; };
+  $('#mYes').onclick = () => { closeModal(); slotClearAuto(); S.done = true; S.paused = true; Sound.success(); confetti('#e0703a'); playDialog([{ who: 'instructor', text: `**${yearOf()}년** 동안 정말 수고 많았어요! **{city}**가 어떻게 자랐는지 성적표를 살펴볼까요?` }], '#e0703a', openReport); };
+}
+
+/* ---------- 저장 (5칸 + 자동 저장) ---------- */
+const SLOT_KEY = 'citySim4Slots';
+function slotsGet() { try { const v = JSON.parse(localStorage.getItem(SLOT_KEY) || 'null'); if (v && Array.isArray(v.slots)) return v; } catch (e) {} return { slots: [null, null, null, null, null], auto: null }; }
+function slotsPut(v) { try { localStorage.setItem(SLOT_KEY, JSON.stringify(v)); return true; } catch (e) { toast('저장 공간이 모자라서 저장하지 못했어요. 안 쓰는 저장 칸을 지워 주세요.', true); return false; } }
+const SKIP = ['bld', 'cars', 'parts', 'cache', 'hl', 'ground', 'overlay', 'carTarget', 'flash', 'tool', 'acc', 'undo', 'roads', 'heat', 'fin', 'paused', 'userPause'];
+function snapshot() {
+  const o = {};
+  for (const k in S) { if (SKIP.includes(k) || typeof S[k] === 'function') continue; o[k] = S[k]; }
+  o.buildings = S.buildings.map(b => ({ id: b.id, x: b.x, y: b.y, cells: b.cells, v: b.v, inc: b.inc }));
+  o.inf = !!S.inf; delete o.totalSec;
+  let thumb = '';
+  try { RENDERING = true; const cv = renderCity(240, 165); thumb = cv.toDataURL('image/jpeg', 0.7); } catch (e) {} finally { RENDERING = false; }
+  return { v: 1, at: Date.now(), name: nm(), city: S.cityName, year: yearOf(), pop: S.pop, diff: S.diff, inf: !!S.inf, seed: S.seed, thumb, st: JSON.stringify(o) };
+}
+function restore(sv) {
+  const o = JSON.parse(sv.st);
+  const st = newState('s2', o.tiles.map(r => r.join('')), {});
+  Object.assign(st, o);
+  st.totalSec = o.inf ? Infinity : Math.round(o.secPerYear * 30);
+  st.buildings = o.buildings.map(b => Object.assign({}, b, { t0: performance.now() - 5000, glow: false }));
+  st.bld = st.tiles.map(r => r.map(() => null)); st.buildings.forEach(b => cellsOf(b).forEach(([a, c]) => { st.bld[c][a] = b; }));
+  st.cars = []; st.parts = []; st.ground = null; st.heat = null; st.heatMode = null; st.done = false; st.paused = true; st.userPause = false; st.acc = 0;
+  st.carTarget = s => 3 + s.pop / 110; refreshCache(st); ensureMeta(st); for (let i = 0; i < 6; i++) spawnCar(st);
+  return st;
+}
+function slotWrite(i, auto) {
+  if (!S || S.kind !== 's2' || S.done) return false;
+  const v = slotsGet(), snap = snapshot();
+  if (auto) v.auto = snap; else v.slots[i] = snap;
+  return slotsPut(v);
+}
+function slotClearAuto() { const v = slotsGet(); if (v.auto) { v.auto = null; slotsPut(v); } }
+function autoSave() { if (S && S.kind === 's2' && !S.done && current === 'screen-game') slotWrite(0, true); }
+const slotWhen = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
+function slotCard(s, label, i, mode) {
+  if (!s) return `<div class="slot empty"><div class="sl-pic">빈 칸</div><div class="sl-info"><b>${label}</b><small>비어 있어요</small></div>${mode === 'save' && i >= 0 ? `<button class="btn sm" data-save="${i}">💾 여기에 저장</button>` : ''}</div>`;
+  const D = DIFF[s.diff] || DIFF.learn;
+  return `<div class="slot"><img class="sl-pic" src="${s.thumb}" alt=""><div class="sl-info"><b>${label} · ${escH(s.city)}</b><small>${escH(s.name)} · ${s.year}년차 · 👥 ${fmt(s.pop)}명</small><small><span class="sl-d" style="background:${D.color}">${D.name}</span>${s.inf ? ' ♾️ 무한' : ''} · 🗺️ ${s.seed} · ${slotWhen(s.at)}</small></div><div class="sl-btns">${mode === 'save' ? (i >= 0 ? `<button class="btn white sm" data-save="${i}">💾 덮어쓰기</button>` : '') : `<button class="btn sm" data-load="${i}">📂 불러오기</button><button class="btn white sm" data-del="${i}">🗑️</button>`}</div></div>`;
+}
+function openSlots(mode) {
+  Sound.click();
+  const was = S && S.kind === 's2' ? S.paused : null; if (mode === 'save') S.paused = true;
+  const render = () => {
+    const v = slotsGet();
+    modal(`<div class="modal-head" style="background:#26446f">${mode === 'save' ? '💾 도시 저장하기' : '📂 저장한 도시 불러오기'}</div><div class="modal-body"><div style="margin-bottom:8px">${mode === 'save' ? '저장할 칸을 골라 주세요. 저장은 <b>이 기기의 이 브라우저</b>에만 남아요.' : '이어서 할 도시를 골라 주세요. 자동 저장은 1분마다, 그리고 나갈 때 저절로 저장돼요.'}</div>
+      <div class="slots">${mode === 'load' ? slotCard(v.auto, '⏱️ 자동 저장', 'auto', 'load') : ''}${v.slots.map((s, i) => slotCard(s, `${i + 1}번 칸`, i, mode)).join('')}</div></div>
+      <div class="modal-foot"><button class="btn sm" id="slOk">닫기</button></div>`);
+    $('#slOk').onclick = () => { Sound.click(); closeModal(); if (mode === 'save' && was !== null) S.paused = was; };
+    $('#modalCard').querySelectorAll('[data-save]').forEach(b => b.onclick = () => {
+      const i = +b.dataset.save, go = () => { if (slotWrite(i)) { Sound.success(); toast(`💾 ${i + 1}번 칸에 저장했어요!`); } render(); };
+      if (v.slots[i]) { confirmBox(`${i + 1}번 칸을 덮어쓸까요?`, `<b>${escH(v.slots[i].city)}</b> (${escH(v.slots[i].name)}, ${v.slots[i].year}년차)이 지워지고 지금 도시로 바뀌어요.`, '덮어쓰기', go, render); } else go();
+    });
+    $('#modalCard').querySelectorAll('[data-load]').forEach(b => b.onclick = () => { const k = b.dataset.load, s = k === 'auto' ? v.auto : v.slots[+k]; if (s) { closeModal(); loadCity(s); } });
+    $('#modalCard').querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      const k = b.dataset.del, s = k === 'auto' ? v.auto : v.slots[+k];
+      confirmBox('저장한 도시를 지울까요?', `<b>${escH(s.city)}</b> (${escH(s.name)}, ${s.year}년차)이 완전히 지워져요.`, '지우기', () => { const w = slotsGet(); if (k === 'auto') w.auto = null; else w.slots[+k] = null; slotsPut(w); render(); }, render);
+    });
+  };
+  render();
+}
+function confirmBox(title, msg, yes, ok, back) {
+  modal(`<div class="modal-head" style="background:#c62828">${title}</div><div class="modal-body">${msg}</div><div class="modal-foot"><button class="btn white sm" id="cbNo">취소</button><button class="btn sm" id="cbYes" style="background:#c62828">${yes}</button></div>`);
+  $('#cbNo').onclick = () => { Sound.click(); back(); }; $('#cbYes').onclick = () => { Sound.click(); ok(); };
+}
+function loadCity(sv) {
+  Sound.init();
+  try { S = restore(sv); } catch (e) { toast('저장한 도시를 불러오지 못했어요.', true); return; }
+  setupSeed = S.seed; setupTarget = S.target || ''; SAVE.s2diff = S.diff; persist();
+  beginS2Screen();
+  playDialog([{ who: 'instructor', text: `**${escH(S.cityName)}**를 불러왔어요! **${yearOf()}년차**부터 이어서 도시를 키워 볼까요?` }], '#e0703a', () => { S.paused = false; });
+}
+
+/* ---------- 튜토리얼 ---------- */
+const TUT_STEPS = {
+  flow: { sel: '#hudPopPill', t: '👥 이 난이도에서는 **일자리**가 많고, **친환경성**과 **편의성**이 높을수록 사람들이 빨리 이사 와요. 반대면 떠나기도 해요. 위쪽 **인구**를 누르면 이사 오고 떠나는 이유를 볼 수 있어요. 시설 카드의 **💼 숫자**는 그 시설이 만드는 일자리예요.' },
+  staff: { sel: '#flowMini', t: '⚙️ **가동률**도 꼭 살펴보세요. 주민의 60%가 일하는데, 일자리보다 일할 사람이 적으면 공장·회사·가게가 **덜 일해서** 돈과 점수가 줄어요. 유지비는 그대로 나가니 집과 일터의 **균형**을 맞추세요!' },
+  quest: { sel: '#questBox', t: '🙋 **주민 요청**이 여기에 나타나요. 주민이 부탁한 시설을 **남은 시간 안에** 지어 주면 보상을 받아요. 시간이 지나면 실망한 주민이 떠나요!' },
+  tax: { sel: '#hudMoneyPill', t: '🧾 위쪽 **💰 돈**을 누르면 **세금**을 정할 수 있어요. 세금을 높이면 돈은 늘지만 이사 오는 사람이 줄어요. 도시 상황에 맞게 조절해 보세요.' },
+  policy: { sel: '#btnPolicy', t: '📜 **정책** 버튼을 누르면 정책 카드를 쓸 수 있어요. 돈을 내면 1년 동안 교통·오염·관광 같은 문제를 도와줘요. 한 번에 2개까지!' },
+  heat: { sel: '#zHeat', t: '🗺️ 이 버튼을 누를 때마다 **오염 지도 → 교통 지도 → 끄기** 순서로 바뀌어요. 빨간 곳은 문제가 심한 곳이에요. 집은 빨간 곳을 피해서 지어 보세요.' },
+  undo: { sel: '#zUndo', t: '↩️ 잘못 지었다면 **10초 안에** 이 버튼을 눌러요. 돈을 모두 돌려받아요.' },
+  challenge: { sel: '#hudCrisisPill', t: '🔥 도전용에서는 살기 힘들면 **주민이 떠나고**, 점수를 깎는 **사건**도 생겨요. 공장과 대형 상점의 피해 범위도 **3칸**으로 넓어요. 그리고 훈련이 시작되면 저는 조언하지 않아요. 행운을 빌어요!' }
+};
+function runTutorial(keys, done) {
+  let i = 0; const box = $('#tut');
+  const end = () => { box.classList.remove('show'); SAVE.tut = SAVE.tut || {}; SAVE.tut[S.diff] = true; persist(); done(); };
+  const step = () => {
+    if (i >= keys.length) { end(); return; }
+    const T = TUT_STEPS[keys[i]], el = T.sel && $(T.sel), vis = el && el.offsetParent !== null && el.getBoundingClientRect().width > 0;
+    const spot = $('#tutSpot');
+    if (vis) { const r = el.getBoundingClientRect(), p = 6; Object.assign(spot.style, { display: 'block', left: r.left - p + 'px', top: r.top - p + 'px', width: r.width + p * 2 + 'px', height: r.height + p * 2 + 'px' }); } else spot.style.display = 'none';
+    $('#tutText').innerHTML = escH(fillText(T.t)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    $('#tutNum').textContent = `${i + 1} / ${keys.length}`; $('#tutNext').textContent = i === keys.length - 1 ? '시작하기 ▶' : '다음 ▶';
+    const below = vis && el.getBoundingClientRect().top < window.innerHeight * 0.45; $('#tutBox').classList.toggle('low', below);
+    box.classList.add('show');
+  };
+  $('#tutNext').onclick = () => { Sound.click(); i++; step(); };
+  $('#tutSkip').onclick = () => { Sound.click(); end(); };
+  $('#tutBox .pf').innerHTML = portraitSVG('instructor');
+  step();
+}
+function tutKeys(diff) {
+  const k = [];
+  if (diff === 'gameplus' || diff === 'challenge') k.push('flow', 'staff', 'quest', 'tax', 'policy', 'heat', 'undo');
+  if (diff === 'challenge') k.push('challenge');
+  return k;
+}
+
+/* ---------- 설정 화면: 난이도 설명 · 튜토리얼 ---------- */
+function sysPanelHtml(d) {
+  const order = Object.keys(DIFF), idx = order.indexOf(d);
+  const list = NEW_SYS[d], before = order.slice(0, idx).map(k => DIFF[k].name.split(' ').slice(1).join(' '));
+  const big = d === 'gameplus' || d === 'challenge';
+  const head = big ? `<div class="sys-h">✨ 이 난이도에서 새로 생기는 것 ${idx ? `<small>(${before.join(' · ')}의 규칙도 모두 들어 있어요)</small>` : ''}</div>` : `<div class="sys-h small">${idx ? `${before.join(' · ')} 규칙 + ` : ''}새 기능</div>`;
+  const items = list.map(k => { const [ic, n, desc] = SYS_INFO[k]; return big ? `<div class="sys-item"><span class="si">${ic}</span><div><b>${n}</b><small>${desc}</small></div></div>` : `<span class="sys-chip">${ic} ${n}</span>`; }).join('');
+  const tut = big ? `<label class="tut-tog"><input type="checkbox" id="tutChk" ${SAVE.tutOff && SAVE.tutOff[d] ? '' : 'checked'}> 🎓 시작할 때 <b>튜토리얼</b>로 새 기능 익히기</label>` : '';
+  return `<div class="sys-panel ${big ? 'big' : ''}">${head}<div class="${big ? 'sys-list' : 'sys-chips'}">${items}</div>${tut}</div>`;
+}
+
+/* ---------- 인구 이동 (게임용 확장부터) ---------- */
+function computeFlow(st, v) {
+  const pop = st.pop, B = 60 + pop * 0.4, it = [], J = v.jobs + 60;
+  const jr = J / Math.max(60, pop), fj = jr >= 1 ? Math.min(1, jr - 1) * 0.8 : Math.max(-1.2, (jr - 1) * 1.6);
+  const Jv = fmt(Math.round(v.jobs));
+  it.push(['💼', '일자리', fj * B, jr >= 1.05 ? `일자리가 넉넉해서 일하러 이사 와요 (일자리 ${Jv}개 · 주민 ${fmt(pop)}명)` : jr >= 0.95 ? `일자리와 주민 수가 비슷해요 (일자리 ${Jv}개 · 주민 ${fmt(pop)}명)` : `일자리가 모자라 일을 찾아 떠나요 (일자리 ${Jv}개 · 주민 ${fmt(pop)}명)`]);
+  const fc = clamp((v.comfort - 60) / 40, -1, 1) * 0.5;
+  it.push(['🌿', '친환경성(쾌적함)', fc * B, v.comfort >= 60 ? `깨끗하고 쾌적해서 살고 싶어 해요 (${v.comfort}점)` : `오염되고 답답해서 살기 싫어해요 (${v.comfort}점)`]);
+  const need = 3 + pop / 150, fv = pop < 300 ? 0.08 : clamp((v.conv - need) / need, -1, 1) * 0.35;
+  it.push(['🛒', '편의성', fv * B, pop < 300 ? '아직 작은 마을이라 가게가 적어도 괜찮아요' : fv >= 0 ? `물건을 사기 편리해요 (편의성 ${Math.round(v.conv)})` : `물건을 살 곳이 부족해요 (편의성 ${Math.round(v.conv)} · 필요 ${Math.round(need)})`]);
+  const fcu = Math.min(v.cul, 40) / 40 * 0.2;
+  if (fcu > 0.01) it.push(['🎭', '문화·교육', fcu * B, '배우고 즐길 곳이 있어서 좋아해요']);
+  const ft = (v.tx[2] - 1) * 3;
+  if (ft) it.push(['🧾', `세금 ${v.tx[0]}`, ft * B, ft > 0 ? '세금이 낮아서 이사 오고 싶어 해요' : '세금이 높아서 이사를 망설여요']);
+  const fg = -Math.max(0, v.cong - 30) / 70 * 0.4;
+  if (fg < -0.01) it.push(['🚗', '교통 혼잡', fg * B, `길이 막혀서 불편해요 (혼잡 ${v.cong}%)`]);
+  it.push(['🏡', '자연스러운 증가', 0.2 * B, '아기가 태어나고, 고향으로 돌아오는 사람도 있어요']);
+  if (v.push) it.push(['🏙️', '이웃 대도시에서 이사', v.push * 0.12, '대도시의 집값이 비싸 이 도시로 옮겨 와요']);
+  if (v.leave) it.push(['👋', '살기 힘들어 떠남', -pop * v.leave * 0.008 * st.secPerYear, '집 부족·교통·오염·적자가 심해서 떠나요']);
+  const D = DF(st); if (D.flowNeg) it.forEach(r => { r[2] *= r[2] < 0 ? D.flowNeg : D.flowPos; });
+  const raw = it.reduce((a, r) => a + r[2], 0), full = raw > 0 && pop >= v.cap - 2;
+  return { items: it, raw, net: full ? 0 : raw, full, cap: v.cap };
+}
+function flowTick() {
+  const f = S.m.flow, cap = S.m.cap;
+  S.popAcc = (S.popAcc || 0) + f.raw / S.secPerYear;
+  const d = S.popAcc > 0 ? Math.floor(S.popAcc) : Math.ceil(S.popAcc); S.popAcc -= d;
+  let np = S.pop + d;
+  if (np > cap) { np = S.pop > cap ? Math.max(cap, S.pop - Math.max(1, Math.ceil((S.pop - cap) * 0.1))) : cap; S.popAcc = Math.min(0, S.popAcc); }
+  np = Math.max(20, np);
+  const lost = Math.max(0, S.pop - np); S.pop = np;
+  if (lost) S.left = (S.left || 0) + lost;
+  S.leftYr = S.leftYr || []; S.leftYr.push(lost); if (S.leftYr.length > Math.round(S.secPerYear)) S.leftYr.shift();
+  if (lost > 0 && S.tickN % 3 === 0) { const rs = S.buildings.filter(b => RESID.includes(b.id)); if (rs.length) { const b = rs[Math.floor(Math.random() * rs.length)]; floatText(S, b.x, b.y, '👋', '#333', BLD[b.id].h * 0.9); } }
+}
+const fmtYr = n => `${n >= 0 ? '+' : '−'}${fmt(Math.abs(Math.round(n)))}`;
+function openPopFlow() {
+  if (!FEAT('flow') || !S.m.flow) { return; }
+  Sound.click(); const was = S.paused; S.paused = true;
+  const f = S.m.flow, its = [...f.items].sort((a, b) => b[2] - a[2]);
+  const row = ([ic, n, v, d]) => `<div class="fl-row"><span class="fl-ic">${ic}</span><div class="fl-t"><b>${n}</b><small>${d}</small></div><b class="fl-v ${v > 0.5 ? 'pos' : v < -0.5 ? 'neg' : ''}">${fmtYr(v)}</b></div>`;
+  const tips = [];
+  if (f.full) tips.push('🏠 <b>집이 꽉 찼어요!</b> 이사 오고 싶은 사람은 많은데 살 집이 없어요. 집이나 아파트를 더 지으세요.');
+  const J = f.items.find(r => r[0] === '💼'); if (J && J[2] < 0) tips.push('💼 일자리가 모자라요. <b>공장·회사·숙박 시설·행정 기관·시장</b>처럼 일자리가 생기는 시설을 지어 보세요. 시설 카드의 💼 숫자가 일자리 수예요.');
+  const C = f.items.find(r => r[0] === '🌿'); if (C && C[2] < 0) tips.push('🌿 친환경성이 낮아요. 공원·생태 하천을 만들고, 집을 공장에서 떨어뜨려 보세요.');
+  const V = f.items.find(r => r[0] === '🛒'); if (V && V[2] < 0) tips.push('🛒 편의성이 부족해요. 상가·시장·마트·병원을 지어 보세요.');
+  modal(`<div class="modal-head" style="background:#3f6fd8">👥 인구 이동 <small style="font-family:'Gowun Dodum';font-size:14px;opacity:.85">1년 동안</small></div><div class="modal-body">
+    <div class="fl-top"><div><small>지금 인구</small><b>${fmt(S.pop)}명</b></div><div><small>살 수 있는 사람</small><b>${fmt(f.cap)}명</b></div><div class="${f.net > 0.5 ? 'pos' : f.net < -0.5 ? 'neg' : ''}"><small>1년에</small><b>${fmtYr(f.net)}명</b></div></div>
+    ${staffHtml(true)}<div class="fl-sec">왜 이사 오고, 왜 떠날까?</div>${its.map(row).join('')}
+    ${f.full ? `<div class="fl-row block"><span class="fl-ic">🏠</span><div class="fl-t"><b>집이 꽉 참</b><small>집이 없어서 이사 오지 못해요</small></div><b class="fl-v neg">${fmtYr(-f.raw)}</b></div>` : ''}
+    <div class="fl-sum">합계: 1년에 <b class="${f.net > 0.5 ? 'pos' : f.net < -0.5 ? 'neg' : ''}">${fmtYr(f.net)}명</b> ${f.net > 0.5 ? '늘어나요' : f.net < -0.5 ? '줄어들어요' : '그대로예요'}</div>
+    ${tips.length ? `<div class="fl-tip">${tips.map(t => `<div>${t}</div>`).join('')}</div>` : ''}
+    <div class="fl-note">🙋 주민 요청을 들어주면 소문을 듣고 사람들이 한꺼번에 이사 와요.</div>
+  </div><div class="modal-foot"><button class="btn sm" id="flOk">확인</button></div>`);
+  $('#flOk').onclick = () => { Sound.click(); closeModal(); S.paused = was; };
+}
+
+/* ---------- 야경 ---------- */
+const WIN = {
+  apt: [-0.3, -0.28, 0.3, 0.28, 0.25, 2.7, 9, 3], office: [-0.3, -0.3, 0.3, 0.3, 0.3, 3.2, 10, 4], gov: [-0.44, -0.38, 0.44, 0.38, 0.18, 0.82, 3, 6],
+  factory: [-0.42, -0.32, 0.42, 0.32, 0.34, 0.47, 1, 7], house: [-0.3, -0.26, 0.3, 0.26, 0.26, 0.46, 1, 2], shop: [-0.38, -0.32, 0.38, 0.32, 0.22, 0.6, 1, 4],
+  school: [-0.44, -0.42, 0.44, -0.02, 0.2, 0.82, 2, 5], hospital: [-0.38, -0.36, 0.34, 0.26, 0.3, 1.9, 5, 4], dept: [-0.42, -0.42, 0.36, 0.3, 0.3, 2.3, 6, 4],
+  mart: [-0.46, -0.44, 0.4, 0.2, 0.3, 0.8, 1, 5], inn: [-0.36, -0.3, 0.36, 0.3, 0.25, 0.85, 2, 3], hotel: [-0.35, -0.29, 0.35, 0.29, 0.3, 0.62, 1, 3],
+  culture: [-0.42, -0.38, 0.42, 0.38, 0.25, 0.6, 1, 4], museum: [-0.4, -0.36, 0.4, 0.36, 0.35, 0.82, 1, 4], food: [-0.32, -0.28, 0.32, 0.28, 0.25, 0.5, 1, 3],
+  univ: [-0.44, -0.38, 0.44, 0.06, 0.2, 0.85, 3, 6]
+};
+const COOL = ['office', 'hospital', 'gov', 'dept', 'mart', 'school', 'univ'];
+const BEACON = ['apt', 'office', 'dept', 'hospital'];
+function drawNightCity(ctx, iso, st, V, now, n) {
+  const t = now / 1000, warm = new Path2D(), cool = new Path2D(), hot = new Path2D(), halo = [], beacons = [];
+  const list = [];
+  for (const b of st.buildings) {
+    const F = FOOT[b.id], cs = cellsOf(b);
+    if (F && F.scaled) { if (!WIN[b.id]) continue; const mx = cs.reduce((a, c) => a + c[0], 0) / cs.length, my = cs.reduce((a, c) => a + c[1], 0) / cs.length; list.push([mx + my, b, b.id, mx, my, 2, F.hk, 0]); continue; }
+    cs.forEach(([x, y, p], i) => { const id = !p || p === 'main' ? b.id : p; if (WIN[id]) list.push([x + y, b, id, x, y, 1, 1, i]); });
+  }
+  list.sort((a, b) => a[0] - b[0]);
+  const isos = { 1: iso, 2: new Iso(ctx, V.tw * 2) };
+  for (const [, b, id, x, y, sc, hk, pi] of list) {
+    const [x0, y0, x1, y1, z0, z1, rows, cols] = WIN[id], I = isos[sc], [cx, cy] = tc(V, x, y), H = I.th * hk;
+    const path = COOL.includes(id) ? cool : warm, seed = b.v * 13 + pi * 7;
+    const face = (fx, a0, a1, f) => {
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const h0 = hash(seed + f, i * 7 + j, 3), on = (h0 < 0.7) !== (hash(seed, i + f * 9, Math.floor(t / 6 + h0 * 6)) < 0.06);
+        if (!on) continue;
+        const da = (a1 - a0) / cols, a = a0 + da * (i + 0.27), bb = a0 + da * (i + 0.73), zz = (z1 - z0) / rows, za = (z0 + zz * (j + 0.22)) * H, zb = (z0 + zz * (j + 0.78)) * H;
+        const P = fx ? (u, z) => I.P(cx, cy, x1, u, z) : (u, z) => I.P(cx, cy, u, y1, z);
+        const q = [P(a, za), P(bb, za), P(bb, zb), P(a, zb)], tgt = h0 > 0.66 ? hot : path;
+        tgt.moveTo(q[0][0], q[0][1]); tgt.lineTo(q[1][0], q[1][1]); tgt.lineTo(q[2][0], q[2][1]); tgt.lineTo(q[3][0], q[3][1]); tgt.closePath();
+      }
+    };
+    face(false, x0, x1, 0); face(true, y1, y0, 1);
+    const top = I.P(cx, cy, 0, 0, z1 * H + 2);
+    halo.push([top[0], top[1] + (z1 - z0) * H * 0.5, Math.max(V.tw * 0.28, (z1 - z0) * H * 0.55), COOL.includes(id)]);
+    if (BEACON.includes(id) && z1 > 2) beacons.push(top);
+  }
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const [hx, hy, r, c] of halo) { const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, r); g.addColorStop(0, c ? `rgba(120,170,255,${0.16 * n})` : `rgba(255,190,90,${0.18 * n})`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, r, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+  ctx.fillStyle = `rgba(255,214,110,${0.95 * n})`; ctx.fill(warm);
+  ctx.fillStyle = `rgba(200,236,255,${0.95 * n})`; ctx.fill(cool);
+  ctx.fillStyle = `rgba(255,246,200,${(0.8 + 0.2 * Math.sin(t * 3)) * n})`; ctx.fill(hot);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35 * n; ctx.fillStyle = '#ffcf6a'; ctx.fill(warm); ctx.fill(hot); ctx.fillStyle = '#a8d8ff'; ctx.fill(cool); ctx.restore();
+  beacons.forEach(([bx, by], i) => { const on = Math.sin(t * 3 + i) > 0.2; if (!on) return; const g = ctx.createRadialGradient(bx, by, 0, bx, by, 7); g.addColorStop(0, `rgba(255,70,70,${n})`); g.addColorStop(1, 'rgba(255,70,70,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill(); });
+}
+
+/* ---------- 일자리 가동률 (게임용 확장부터) ---------- */
+function staffTick() {
+  const s = S.m && S.m.staff; if (!s) return;
+  if (s.rate < 0.8 && !S.seen.staff && S.tickN > 10) { S.seen.staff = true; toast(`⚙️ 일할 사람이 모자라요! 공장·가게가 <b>${Math.round(s.rate * 100)}%</b>만 일하고 있어요.<br><small>집을 지어 일할 사람을 늘려 보세요.</small>`, true); }
+  if (s.rate < 0.8 && S.tickN % 4 === 0) { const js = S.buildings.filter(b => FAC[b.id].out.jobs); if (js.length) { const b = js[Math.floor(Math.random() * js.length)]; floatText(S, b.x, b.y, '💤', '#475569', (BLD[b.id].h || 1) * 0.9); } }
+}
+function staffHtml(big) {
+  const s = S.m && S.m.staff; if (!s) return '';
+  const r = Math.round(s.rate * 100), col = r >= 90 ? '#16a34a' : r >= 70 ? '#f59e0b' : '#dc2626';
+  if (!big) return `<span class="st-mini">⚙️ 가동률 <b style="color:${col}">${r}%</b><i><em style="width:${r}%;background:${col}"></em></i></span>`;
+  return `<div class="st-box"><div class="st-h">⚙️ 일자리 가동률 <b style="color:${col}">${r}%</b></div><div class="bar"><i style="width:${r}%;background:${col}"></i></div>
+    <div class="st-g"><span>👷 일할 사람<b>${fmt(s.workers)}명</b><small>주민의 60% · 어린이와 어르신은 빼요</small></span><span>💼 일자리<b>${fmt(s.jobs)}개</b><small>공장·회사·가게·숙박·공공 시설</small></span></div>
+    <small>${r >= 100 ? '일자리가 모두 채워져서 시설들이 100% 일하고 있어요.' : `일할 사람이 모자라 일자리가 있는 시설이 모두 <b>${r}%</b>만 일해요. 돈과 공업·관광·편의성 같은 점수도 그만큼 줄지만 <b>유지비는 그대로</b> 나가요. 집을 지어 일할 사람을 늘리거나, 시설을 너무 많이 짓지 마세요.`}</small></div>`;
+}
+
+/* ---------- 땅의 특징: 정화 · 재해 · 절경 이름 ---------- */
+function ensureMeta(st) {
+  if (st.meta) return;
+  st.meta = st.tiles.map(r => r.map(() => null));
+  (st.info && st.info.hazard || []).forEach(([x, y, k]) => { if (st.meta[y] && st.meta[y][x] !== undefined) st.meta[y][x] = k; });
+}
+function cleanTick() {
+  if (!S.cleaning || !S.cleaning.length) return;
+  let done = 0;
+  S.cleaning = S.cleaning.filter(q => {
+    if (S.tickN < q.until) return true;
+    S.tiles[q.y][q.x] = '.'; S.under[q.y][q.x] = null; ensureMeta(S); S.meta[q.y][q.x] = 'R'; done++;
+    floatText(S, q.x, q.y, '✨', '#16a34a', 0.6); return false;
+  });
+  if (!done) return;
+  S.ground = null; refreshCache(S); computeS2(S); updateS2Panel(); Sound.success();
+  const left = S.cache.pollzone.length;
+  if (!left) { S.regen = true; confetti('#22a35f'); toast('♻️ <b>오염 지역을 모두 정화했어요!</b> 도시의 공기가 맑아졌어요. 깨끗해진 땅에 공원을 만들면 <b>재생 공원</b>이 돼요.'); S.log.push(`${yearOf()}년: ♻️ 오염 지역을 모두 정화했어요.`); }
+  else toast(`✨ 정화 완료! 깨끗한 땅이 생겼어요. (남은 오염 지역 ${left}칸)<br><small>여기에 공원을 만들면 재생 공원이 돼요.</small>`);
+}
+function disasterHit(s) {
+  ensureMeta(s); let hit = 0, cost = 0, safe = 0;
+  for (const b of s.buildings) {
+    const cs = cellsOf(b); if (!cs.some(([x, y]) => 'fs'.includes(s.meta[y][x] || '-'))) continue;
+    if (anyNear(s, 'pump', cs, 3)) { safe++; continue; }
+    const c = Math.round(FAC[b.id].cost * 0.25); cost += c; hit++; b.dmg = s.tickN + Math.round(s.secPerYear * 0.5);
+    floatText(s, b.x, b.y, '💥', '#1e3a8a', 1);
+  }
+  s.money -= cost;
+  if (!hit) { s.safeOK = true; return safe ? `🛡️ 방재 시설 덕분에 위험 지역의 시설 ${safe}곳이 무사했어요!` : '다행히 위험 지역에 시설이 없어서 피해가 없었어요.'; }
+  return `💥 위험 지역의 시설 ${hit}곳이 피해를 입었어요 · 복구비 💰 −${fmt(cost)} · 반년 동안 생산 30%${safe ? ` (방재 시설이 ${safe}곳을 지켰어요)` : ''}`;
+}
+function drawHazard(ctx, iso, st, V, now) {
+  if (!st.meta) return;
+  const show = st.tool && st.tool !== 'demolish';
+  for (let y = 0; y < st.rows; y++) for (let x = 0; x < st.cols; x++) {
+    const k = st.meta[y][x]; if (k !== 'f' && k !== 's') continue;
+    const prot = st.cache.pump.length && near(st, 'pump', x, y, 3);
+    const [cx, cy] = tc(V, x, y), dia = [iso.P(cx, cy, -0.46, -0.46, 0), iso.P(cx, cy, 0.46, -0.46, 0), iso.P(cx, cy, 0.46, 0.46, 0), iso.P(cx, cy, -0.46, 0.46, 0)];
+    const col = prot ? '34,197,94' : k === 'f' ? '37,99,235' : '180,83,9';
+    ctx.save(); ctx.beginPath(); dia.forEach(([a, b], i) => i ? ctx.lineTo(a, b) : ctx.moveTo(a, b)); ctx.closePath();
+    ctx.fillStyle = `rgba(${col},${show ? 0.28 : 0.13})`; ctx.fill(); ctx.setLineDash([4, 3]); ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(${col},${show ? 0.95 : 0.6})`; ctx.stroke(); ctx.restore();
+  }
+}
+function drawScenicName(ctx, iso, st, V) {
+  if (!st.scenicName || !st.cache.scenic.length) return;
+  const cs = st.cache.scenic, mx = cs.reduce((a, c) => a + c[0], 0) / cs.length, my = cs.reduce((a, c) => a + c[1], 0) / cs.length, [cx, cy] = tc(V, mx, my), [px, py] = iso.P(cx, cy, 0, 0, V.th * 3.2);
+  const txt = '⛰️ ' + st.scenicName; ctx.font = `bold ${Math.max(11, V.th * 0.42)}px "Gowun Dodum", sans-serif`; const w = ctx.measureText(txt).width + 14, h = Math.max(18, V.th * 0.66);
+  ctx.fillStyle = 'rgba(14,116,144,.88)'; ctx.beginPath(); ctx.roundRect(px - w / 2, py - h / 2, w, h, h / 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, px, py + 1);
+}
+function askScenicName(done) {
+  const was = S.paused; S.paused = true;
+  const sug = ['푸른 폭포', '용바위 계곡', '구름 폭포', '무지개 절벽', '하늘 바위'];
+  modal(`<div class="modal-head" style="background:#0e7490">⛰️ 절경에 이름을 붙여 주세요!</div><div class="modal-body">우리 땅에 있는 아름다운 폭포와 기암괴석이에요. 멋진 이름을 지어 주면 지도와 성적표, 관광 소식에 그 이름이 나와요.
+    <input id="scnIn" class="scn-in" maxlength="10" placeholder="예) 푸른 폭포" value="${escH(S.scenicName || '')}"><div class="scn-sug">${sug.map(x => `<button>${x}</button>`).join('')}</div></div>
+    <div class="modal-foot"><button class="btn white sm" id="scnNo">나중에</button><button class="btn sm" id="scnOk" style="background:#0e7490">이름 짓기</button></div>`);
+  $('#modalCard').querySelectorAll('.scn-sug button').forEach(b => b.onclick = () => { Sound.click(); $('#scnIn').value = b.textContent; });
+  const end = () => { closeModal(); S.paused = was; if (done) done(); };
+  $('#scnNo').onclick = () => { Sound.click(); end(); };
+  $('#scnOk').onclick = () => { const v = $('#scnIn').value.trim().slice(0, 10); if (v) { S.scenicName = v; Sound.success(); toast(`⛰️ <b>${escH(v)}</b>! 멋진 이름이에요.`); S.log.push(`${yearOf()}년: ⛰️ 절경에 '${v}'이라는 이름을 붙였어요.`); } end(); };
+}
+const landOn = d => !!(DIFF[d] && DIFF[d].feats.includes('land'));
+function stripLand(tiles, info) {
+  const sp = info.special, t = tiles.map(r => r.split('').map(c => c === 'K' ? 'w' : c === 'O' ? '.' : c === 'Q' ? (sp === 'tea' ? 'g' : '.') : c).join(''));
+  const inf = Object.assign({}, info); delete inf.tidal; delete inf.spring; delete inf.special; delete inf.hazard;
+  return { tiles: t, info: inf };
+}
+const scenicLabel = () => S && S.scenicName ? S.scenicName : '절경';
 
 /* =========================================================
    J. 저장
@@ -2911,11 +3997,35 @@ function drawStageIcons() { document.querySelectorAll('.stage-card canvas').forE
 let toastTimer = null;
 function toast(html, err = false) { const el = $('#toast'); el.innerHTML = html; el.classList.toggle('err', err); el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), err ? 2800 : 3200); }
 let bubbleTimer = null;
+/* 말풍선: 앞의 말을 다 읽을 시간을 준 뒤 다음 말을 보여 줘요 (눌러서 넘기기) */
+const SAYQ = []; let sayCur = null, sayHoldEnd = 0, ADV_LOG = [];
+function sayReset() { SAYQ.length = 0; sayCur = null; sayHoldEnd = 0; ADV_LOG = []; clearTimeout(bubbleTimer); $('#bubble').classList.remove('show'); $('#advisorText').innerHTML = ''; }
 function say(html, who = 'instructor') {
   if (who === 'instructor' && typeof S !== 'undefined' && S && S.kind === 's2' && !S.done && DF(S).noTips) return;
-  if (who === 'instructor') { $('#advisorText').innerHTML = html; const card = $('#advisorCard'); card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
-  const bub = $('#bubble'); bub.querySelector('.pf').innerHTML = portraitSVG(who, 'happy'); bub.querySelector('.txt').innerHTML = html; bub.classList.add('show');
-  clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => bub.classList.remove('show'), document.body.classList.contains('mode-phone') ? 6500 : 5600);
+  if ((sayCur && sayCur.html === html) || SAYQ.some(q => q.html === html)) return;
+  const item = { html, who };
+  if (!sayCur || performance.now() >= sayHoldEnd) { showSay(item); return; }
+  SAYQ.push(item);
+  if (SAYQ.length > 3) { const k = SAYQ.findIndex(q => q.who === 'instructor'); SAYQ.splice(k >= 0 ? k : 0, 1); }
+  sayBadge();
+}
+function sayBadge() { const m = $('#bubble .more'); if (m) m.textContent = SAYQ.length ? `▶ 다음 이야기 ${SAYQ.length}개 · 눌러서 넘기기` : ''; }
+function showSay(item) {
+  sayCur = item; const bub = $('#bubble'), len = item.html.replace(/<[^>]+>/g, '').length;
+  bub.querySelector('.pf').innerHTML = portraitSVG(item.who, 'happy'); bub.querySelector('.txt').innerHTML = item.html + '<span class="more"></span>'; bub.classList.remove('show'); void bub.offsetWidth; bub.classList.add('show'); sayBadge();
+  if (item.who === 'instructor') {
+    ADV_LOG.unshift(item.html); ADV_LOG = ADV_LOG.slice(0, 3);
+    $('#advisorText').innerHTML = ADV_LOG.map((h, i) => `<div class="adv-i${i ? ' old' : ''}">${h}</div>`).join('');
+    const card = $('#advisorCard'); card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+  }
+  const hold = clamp(2200 + len * 60, 3200, 8000); sayHoldEnd = performance.now() + hold;
+  clearTimeout(bubbleTimer); bubbleTimer = setTimeout(sayNext, hold);
+}
+function sayNext(force) {
+  if (SAYQ.length) { showSay(SAYQ.shift()); return; }
+  clearTimeout(bubbleTimer);
+  if (force) { $('#bubble').classList.remove('show'); sayCur = null; return; }
+  bubbleTimer = setTimeout(() => { $('#bubble').classList.remove('show'); sayCur = null; }, document.body.classList.contains('mode-phone') ? 2600 : 2200);
 }
 const DLG = { lines: [], i: 0, typing: false, timer: null, done: null, color: '#3f6fd8' };
 const escH = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2981,11 +4091,12 @@ function setupPalette() {
   else {
     tabs.innerHTML = Object.entries(CAT).map(([k, v]) => `<button class="ptab${k === palTab ? ' on' : ''}" data-t="${k}">${v[0]} ${v[1]}</button>`).join('');
     tabs.querySelectorAll('.ptab').forEach(b => b.onclick = () => { Sound.click(); palTab = b.dataset.t; S.tool = null; setupPalette(); });
-    ids = PAL_ORDER[palTab];
+    ids = PAL_ORDER[palTab].filter(id => !FAC[id].showIf || FAC[id].showIf(S));
   }
   [...ids, 'demolish'].forEach(id => {
     const f = FAC[id], el = document.createElement('div'); el.className = 'bcard' + (id === 'demolish' ? ' tool' : '') + (S.tool === id ? ' sel' : ''); el.dataset.id = id;
-    const cost = id === 'demolish' ? '<div class="bc" style="color:#888">도구</div>' : S.kind === 's2' ? `<div class="bc">💰 ${fmt(f.cost)}</div>` : '';
+    const jb = S.kind === 's2' && FEAT('flow') && id !== 'demolish' ? (f.out.jobs ? `<span class="jb">💼 ${f.out.jobs}</span>` : f.out.cap ? `<span class="jb home">🏠 ${f.out.cap}</span>` : '') : '';
+    const cost = id === 'demolish' ? '<div class="bc" style="color:#888">도구</div>' : S.kind === 's2' ? `<div class="bc">💰 ${fmt(f.cost)}${jb}</div>` : '';
     const nv = id !== 'demolish' && S.kind === 's2' ? Math.round(estNet(id)) : null;
     const netB = nv === null ? '' : `<span class="nt ${nv > 0 ? 'pos' : nv < 0 ? 'neg' : ''}" title="1초마다 대략 이만큼 돈이 늘거나 줄어요">${nv > 0 ? '+' + nv : nv < 0 ? '−' + Math.abs(nv) : '±0'}/초</span>`;
     const fpl = S.kind === 's2' && FOOT[id] ? `<span class="fp">${FOOT[id].label}</span>` : '';
@@ -3016,11 +4127,14 @@ function selectTool(id) {
 }
 function updateHUD() {
   if (S.kind === 's2') {
-    $('#hudDate').textContent = `${yearOf()}년차`;
-    const left = Math.max(0, S.totalSec - S.tickN); $('#hudTime').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
-    $('#hudTimePill').classList.toggle('warn', left <= 60);
+    $('#hudDate').textContent = `${yearOf()}년차` + (FEAT('sky') ? ' ' + SEASONS[seasonOf(S)][0] : '');
+    if (S.inf) { const e = S.tickN; $('#hudTime').textContent = `♾️ ${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`; $('#hudTimePill').classList.remove('warn'); }
+    else { const left = Math.max(0, S.totalSec - S.tickN); $('#hudTime').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; $('#hudTimePill').classList.toggle('warn', left <= 60); }
+    $('#hudStage').textContent = stageTag();
     $('#hudMoney').textContent = fmt(S.dispMoney); $('#hudInc').textContent = `${S.income >= 0 ? '+' : '−'}${fmt(Math.abs(S.income))}/초`; $('#hudInc').classList.toggle('neg', S.income < 0); $('#hudMoneyPill').classList.toggle('debt', S.money < 0);
     $('#hudPop').textContent = fmt(S.pop);
+    const fr = S.m && S.m.flow, pr = $('#hudPopRate'); if (pr) { pr.textContent = fr ? (fr.full ? '🏠꽉 참' : `${fmtYr(fr.net)}/년`) : ''; pr.className = 'rate ' + (fr ? (fr.full ? 'full' : fr.net > 0.5 ? 'up' : fr.net < -0.5 ? 'down' : '') : ''); }
+    $('#hudPopPill').classList.toggle('click', !!fr);
     const dg = !!DF(S).th && S.danger && S.danger.r > 0; $('#hudCrisisPill').style.display = dg ? '' : 'none';
     if (dg) { $('#hudCrisis').textContent = `${FAIL_TEXT[S.danger.why][0].split(' ')[1]} 위기 ${Math.round(S.danger.r * 100)}%`; $('#hudCrisisPill').classList.toggle('hot', S.danger.r >= 0.5); }
     setupPaletteState();
@@ -3044,11 +4158,14 @@ function updateS2Panel() {
   if (S.mods.capBonus) fx.push(`🏗️ 주택 정책 +${fmt(S.mods.capBonus)}명`); if (S.mods.trafficMod) fx.push('🚌 대중교통 확대'); if (S.mods.parking) fx.push('🅿️ 주차장 확충');
   if (S.mods.pollMod) fx.push('🚙 친환경 자동차'); if (S.mods.trashMod) fx.push('♻️ 쓰레기 줄이기'); if (active(S, 'carFree')) fx.push('🚗 승용차 요일제 중');
   if (S.info.city) fx.push(`🏙️ 이웃 대도시: 이사 오려는 사람 +${fmt(m.push)}명 · 출퇴근 차량 · 매연`);
+  POLICIES.forEach(([k, ic, n]) => { if (polOn(S, k)) fx.push(`${ic} ${n} (${S.temp['pol_' + k] - S.tickN}초)`); });
+  if (FEAT('tax') && S.tax !== 2) fx.push(`🧾 세금 ${TAX[S.tax][0]}`);
   if (active(S, 'festival')) fx.push('🎪 축제 중'); if (active(S, 'snow')) fx.push('❄️ 눈 축제'); if (active(S, 'drought')) fx.push('☀️ 가뭄'); if (active(S, 'closeCoast')) fx.push('⛱️ 바닷가 시설 휴업');
   const D = DF(S), lyr = (S.leftYr || []).reduce((a, v) => a + v, 0);
   const lv = D.leave ? `<div class="danger leave ${m.leave >= 0.3 ? 'hot' : ''}"><div>👋 <b>도시를 떠나는 사람</b> · 최근 1년 ${fmt(lyr)}명</div><small>${m.leave > 0 ? '집 부족·교통·오염·친환경성·적자가 심할수록 더 많이 떠나요.' : '지금은 떠나는 사람이 없어요.'}</small></div>` : '';
   const dz = D.th ? (S.danger && S.danger.r > 0 ? `<div class="danger ${S.danger.r >= 0.5 ? 'hot' : ''}"><div>${D.name.split(' ')[0]} <b>${FAIL_TEXT[S.danger.why][0]} 위기</b> ${Math.round(S.danger.r * 100)}%</div><div class="bar"><i style="width:${S.danger.r * 100}%"></i></div><small>100%가 되면 도시 운영에 실패해요.</small></div>` : `<div class="danger ok">${D.name} 난이도 · 지금은 안전해요</div>`) + lv : '';
-  $('#extraCard').innerHTML = `<h4>🚨 도시 문제 살피기</h4>${dz}${pr.map(([n, v]) => `<div class="prob"><span>${n}</span><div class="bar"><i style="width:${v}%;background:${v >= 55 ? '#ef5350' : v >= 30 ? '#ffb300' : '#26a69a'}"></i></div><b>${v}%</b></div>`).join('')}<div class="fx-list">${fx.join(' · ')}</div>`;
+  const fr = S.m.flow, flowMini = fr ? `<button class="flow-mini" id="flowMini"><span>👥 인구 이동 <b class="${fr.full ? 'full' : fr.net > 0.5 ? 'up' : fr.net < -0.5 ? 'down' : ''}">${fr.full ? '🏠 집이 꽉 참' : fmtYr(fr.net) + '명/년'}</b></span><span>💼 일자리 ${fmt(Math.round(S.m.jobs))} · 주민 ${fmt(S.pop)}</span>${staffHtml(false)}<i>자세히 ▶</i></button>` : '';
+  $('#extraCard').innerHTML = `${flowMini}${FEAT('quest') ? `<div id="questBox">${questCardHtml()}</div>` : ''}<h4>🚨 도시 문제 살피기</h4>${dz}${pr.map(([n, v]) => `<div class="prob"><span>${n}</span><div class="bar"><i style="width:${v}%;background:${v >= 55 ? '#ef5350' : v >= 30 ? '#ffb300' : '#26a69a'}"></i></div><b>${v}%</b></div>`).join('')}<div class="fx-list">${fx.join(' · ')}</div>`;
   const worst = pr.slice().sort((a, b) => b[1] - a[1])[0];
   if (!$('#mg-pop')) { $('#miniGoals').innerHTML = `<div class="mg" id="mg-pop"><div class="mg-top"><span>👥</span><b></b></div></div><div class="mg" id="mg-com"><div class="mg-top"><span>🌿</span><b></b></div></div><div class="mg" id="mg-prob"><div class="mg-top"><span></span><b></b></div></div><button class="mg-more" id="btnSheet">📊 지표</button>`; $('#btnSheet').onclick = () => { Sound.click(); $('#side').classList.toggle('open'); }; }
   $('#mg-pop b').textContent = fmt(m.pop); $('#mg-com b').textContent = m.comfort + '점';
@@ -3088,7 +4205,7 @@ function handleTap(clientX, clientY) {
   let [x, y] = screenToTile(VIEW, px, py);
   if (S.tool === 'demolish' || !S.tool) { const hit = hitBuilding(px, py); if (hit) { x = hit.x; y = hit.y; } }
   if (tileAt(S, x, y) === null) return;
-  if (!S.tool) { const b = S.bld[y][x]; if (b) showBuildingInfo(b); else { const info = TILE_INFO[S.tiles[y][x]]; if (info) toast(info); } return; }
+  if (!S.tool) { const b = S.bld[y][x]; if (b) showBuildingInfo(b); else if (S.kind === 's2' && S.tiles[y][x] === 'J' && FEAT('land')) askScenicName(); else { const tc0 = S.tiles[y][x], hz = S.meta && S.meta[y] && S.meta[y][x]; const info = TILE_INFO[tc0] || (tileReasonGeneric(tc0)); if (info) toast(info + (hz === 'f' ? '<br>⚠️ <b>침수 위험 지역</b>이에요.' : hz === 's' ? '<br>⚠️ <b>산사태 위험 지역</b>이에요.' : hz === 'R' ? '<br>♻️ 정화로 되살린 땅이에요. 공원을 만들면 <b>재생 공원</b>이 돼요.' : '')); } return; }
   if (S.tool === 'demolish') { demolishAt(x, y); return; }
   const res = checkBuild(S, S.tool, x, y);
   if (!res.ok) { if (res.reason) toast(res.reason, true); Sound.error(); S.flash = { x, y, t: performance.now() }; return; }
@@ -3136,7 +4253,7 @@ function startS1(id) {
   S = newState('s1', lv.map, { lv, cityName: lv.name });
   document.body.dataset.kind = 's1';
   $('#hudChapter').innerHTML = `<i style="background:${lv.color}">체험${id}</i><span class="cname">${lv.name}</span>`;
-  ['#hudDatePill', '#hudTimePill', '#hudMoneyPill', '#hudPopPill', '#btnPause'].forEach(s => $(s).style.display = 'none'); $('#hudGoalPill').style.display = '';
+  ['#hudDatePill', '#hudTimePill', '#hudMoneyPill', '#hudPopPill', '#btnPause', '#btnSave', '#btnPolicy', '#btnSpeed', '#btnFinish', '#zUndo', '#zHeat'].forEach(s => $(s).style.display = 'none'); $('#hudGoalPill').style.display = ''; $('#heatLegend').classList.remove('show'); $('#btnStory').style.display = '';
   $('#goalTitle').textContent = '🎯 지어 볼 것';
   $('#extraCard').innerHTML = `<h4>🗺️ 이 마을의 땅</h4><div class="legend-row">${lv.legend.map(([c, t]) => `<div><i style="background:${c}"></i>${t}</div>`).join('')}</div><div class="fx-list" style="margin-top:8px">땅을 누르면 어떤 곳인지 알려 줘요.</div>`;
   $('#advisor .pf').innerHTML = portraitSVG('instructor'); $('#advisorText').innerHTML = '시설을 고르면 지을 수 있는 땅이 반짝여요.';
@@ -3206,17 +4323,20 @@ function openCert() {
 let setupSeed = 0;
 function openSetup() {
   if (!setupSeed) setupSeed = 1000 + Math.floor(Math.random() * 9000);
-  $('#cityName').value = SAVE.city || ''; $('#seedInput').value = setupSeed; $('#timeLabel').textContent = SAVE.s2min + '분';
+  $('#cityName').value = SAVE.city || ''; $('#seedInput').value = setupSeed; $('#timeLabel').textContent = timeText();
   makePreview(); show('screen-setup');
 }
 let setupTarget = '';
 function renderDiff() {
   const d = SAVE.s2diff || 'learn';
   $('#diffChips').innerHTML = Object.entries(DIFF).map(([k, D]) => `<button class="gchip${d === k ? ' on' : ''}" data-d="${k}" style="--c:${D.color}">${D.name}</button>`).join('');
-  $('#diffHint').innerHTML = { learn: '실패 없이 30년 동안 마음껏 도시를 만들어요.',
+  $('#diffHint').innerHTML = { learn: '실패 없이 마음껏 도시를 만들어요.',
     game: '돈이 빠듯하고 유지비와 도시 문제 비용이 커요. <b>도시 문제가 오래 계속되거나 예산이 마이너스로 오래 있으면 실패</b>해요!',
+    gameplus: '게임용 규칙에 <b>주민 요청 · 세금 · 정책 카드 · 문제 지도</b>가 더해져요. 도시를 더 깊이 운영해 보세요!',
     challenge: '🔥 진짜 도전! 돈은 훨씬 적고 비용은 훨씬 커요. <b>교관의 조언이 없고</b>, 공장·대형 상점의 피해 범위가 넓어요. 살기 힘들면 <b>사람들이 떠나고</b>, 인구·문화·관광을 빼앗는 사건도 생겨요.' }[d];
-  $('#diffChips').querySelectorAll('.gchip').forEach(b => b.onclick = () => { Sound.click(); SAVE.s2diff = b.dataset.d; persist(); renderDiff(); });
+  $('#diffHint').insertAdjacentHTML('afterend', ''); $('#sysPanel').innerHTML = sysPanelHtml(d);
+  const tc_ = $('#tutChk'); if (tc_) tc_.onchange = () => { SAVE.tutOff = SAVE.tutOff || {}; SAVE.tutOff[d] = !tc_.checked; persist(); };
+  $('#diffChips').querySelectorAll('.gchip').forEach(b => b.onclick = () => { Sound.click(); SAVE.s2diff = b.dataset.d; persist(); makePreview(); });
 }
 function renderGoalChips(info) {
   const offK = k => (k === 'newtown' && !info.city) || (k === 'village' && info.city);
@@ -3233,20 +4353,27 @@ function showTypes() {
   $('#typesOk').onclick = () => { Sound.click(); closeModal(); };
 }
 $('#btnTypes').onclick = showTypes;
+const mapSize = () => MAP_SIZES[SAVE.s2size] ? SAVE.s2size : 'm';
+function renderSize() {
+  const z = mapSize();
+  $('#sizeChips').innerHTML = Object.entries(MAP_SIZES).map(([k, [n, name]]) => `<button class="gchip${k === z ? ' on' : ''}" data-z="${k}" style="--c:#24406b">${name} <small>${n}×${n}</small></button>`).join('');
+  $('#sizeChips').querySelectorAll('.gchip').forEach(b => b.onclick = () => { Sound.click(); SAVE.s2size = b.dataset.z; persist(); makePreview(); });
+}
 function makePreview() {
-  const { tiles, info } = genMap(setupSeed);
+  let { tiles, info } = genMap(setupSeed, mapSize()); renderSize();
+  if (!landOn(SAVE.s2diff)) ({ tiles, info } = stripLand(tiles, info));
   PREV = newState('prev', tiles, { info });
-  $('#prevFeat').innerHTML = `<span style="background:#24406b;color:#fff">🗺️ ${setupSeed}번 땅</span>` + mapFeatures(info, tiles).map(f => `<span>${f}</span>`).join('');
+  $('#prevFeat').innerHTML = `<span style="background:#24406b;color:#fff">🗺️ ${setupSeed}번 땅 · ${MAP_SIZES[mapSize()][1]}</span>` + mapFeatures(info, tiles).map(f => `<span>${f}</span>`).join('');
   renderGoalChips(info); renderDiff();
   resizePrev();
 }
 $('#seedInput').addEventListener('input', () => { const v = $('#seedInput').value.replace(/\D/g, '').slice(0, 4); $('#seedInput').value = v; if (v.length === 4) { setupSeed = +v; makePreview(); } });
 $('#btnSeedRnd').onclick = () => { Sound.click(); setupSeed = 1000 + Math.floor(Math.random() * 9000); $('#seedInput').value = setupSeed; makePreview(); };
-$('#btnTime').onclick = () => askPassword(() => {
-  modal(`<div class="modal-head" style="background:#26446f">⏱ 훈련 시간 정하기</div><div class="modal-body">한 판의 훈련 시간을 골라 주세요. 어떤 시간을 골라도 도시는 30년 동안 자라요.<div class="time-opts">${[10, 15, 20].map(n => `<button data-n="${n}" class="${SAVE.s2min === n ? 'on' : ''}">${n}분</button>`).join('')}</div></div><div class="modal-foot"><button class="btn white sm" id="tmNo">닫기</button></div>`);
-  $('#modalCard').querySelectorAll('.time-opts button').forEach(b => b.onclick = () => { SAVE.s2min = +b.dataset.n; persist(); $('#timeLabel').textContent = SAVE.s2min + '분'; closeModal(); Sound.click(); });
+$('#btnTime').onclick = () => { Sound.click();
+  modal(`<div class="modal-head" style="background:#26446f">⏱ 훈련 시간 정하기</div><div class="modal-body">한 판의 훈련 시간을 골라 주세요. 어떤 시간을 골라도 도시는 30년 동안 자라요.<br><b>♾️ 무한</b>은 시간 제한 없이, 원할 때 <b>🏁 마치기</b>를 눌러 끝내요.<div class="time-opts">${[10, 15, 20, 0].map(n => `<button data-n="${n}" class="${SAVE.s2min === n ? 'on' : ''}">${n ? n + '분' : '♾️ 무한'}</button>`).join('')}</div></div><div class="modal-foot"><button class="btn white sm" id="tmNo">닫기</button></div>`);
+  $('#modalCard').querySelectorAll('.time-opts button').forEach(b => b.onclick = () => { SAVE.s2min = +b.dataset.n; persist(); $('#timeLabel').textContent = timeText(); closeModal(); Sound.click(); });
   $('#tmNo').onclick = closeModal;
-});
+};
 const S2_INTRO = [
   { who: 'instructor', text: '**{name} 교육생**, 드디어 마지막 훈련이에요. 지금까지 배운 것을 모두 모아 **나만의 도시**, **{city}**를 계획해 볼 거예요.' },
   { who: 'instructor', text: '먼저 이 땅의 **자연환경**을 살펴보세요. 들에는 논을, 바다에는 고깃배와 항구를, 산비탈에는 목장이나 스키장을 지을 수 있었죠?' },
@@ -3255,36 +4382,57 @@ const S2_INTRO = [
   { who: 'instructor', text: '돈 관리도 중요해요! 돈을 버는 시설도 있지만, 공원·학교·역 같은 **공공 시설**은 **유지비**만 들어요. 도시 문제가 커지면 해결 비용도 늘죠. 위쪽 **💰 돈**을 누르면 수입과 지출을 볼 수 있어요.' },
   { who: 'instructor', text: '훈련 시간은 **{min}분**, 도시는 **30년** 동안 자라요. 시간이 끝나면 {city}가 **어떤 도시**로 자랐는지 성적표를 보여 줄게요. 시작!' }
 ];
-function startS2() {
-  Sound.init();
-  const city = ($('#cityName').value.trim() || '우리 도시').slice(0, 10); SAVE.city = city === '우리 도시' ? '' : city; persist();
-  const { tiles, info } = genMap(setupSeed), totalSec = SAVE.s2min * 60;
-  const diff = DIFF[SAVE.s2diff] ? SAVE.s2diff : 'learn', D = DIFF[diff], hard = diff !== 'learn';
-  S = newState('s2', tiles, { info, cityName: city, seed: setupSeed, totalSec, secPerYear: totalSec / 30, target: setupTarget, hard, diff });
-  S.baseCap = S.cache.h * 25 + 40; S.pop = Math.round(S.baseCap * 0.6); S.money = D.money; S.dispMoney = S.money;
-  computeS2(S);
+const timeText = () => SAVE.s2min ? SAVE.s2min + '분' : '♾️ 무한 (원할 때 마치기)';
+function beginS2Screen() {
+  const D = DF(S), hard = S.diff !== 'learn', city = S.cityName, info = S.info;
+  computeS2(S); S.dispMoney = S.money;
   document.body.dataset.kind = 's2';
   $('#hudChapter').innerHTML = `<i style="background:${hard ? D.color : '#e0703a'}">${hard ? D.name : '마지막 훈련'}</i><span class="cname">${escH(city)}</span>`;
-  ['#hudDatePill', '#hudTimePill', '#hudMoneyPill', '#hudPopPill', '#btnPause'].forEach(s => $(s).style.display = ''); $('#hudGoalPill').style.display = 'none';
+  ['#hudDatePill', '#hudTimePill', '#hudMoneyPill', '#hudPopPill', '#btnPause', '#btnSave'].forEach(s => $(s).style.display = ''); $('#hudGoalPill').style.display = 'none'; $('#btnStory').style.display = 'none';
+  $('#btnPolicy').style.display = D.feats.includes('policy') ? '' : 'none';
+  $('#btnSpeed').style.display = S.inf ? '' : 'none'; $('#btnFinish').style.display = S.inf ? '' : 'none'; setSpeed(S.speed || 1);
+  $('#zUndo').style.display = ''; $('#zHeat').style.display = D.feats.includes('heat') ? '' : 'none'; setHeat(null); updateUndoBtn();
   $('#btnPause').innerHTML = '⏸<span class="lbl"> 멈춤</span>';
-  $('#goalTitle').innerHTML = '📊 도시 지표' + (setupTarget ? ` <span class="tgt" style="background:${CITY_TYPES[setupTarget].color}">🎯 ${CITY_TYPES[setupTarget].name}</span>` : ''); $('#miniGoals').innerHTML = '';
+  $('#goalTitle').innerHTML = '📊 도시 지표' + (S.target ? ` <span class="tgt" style="background:${CITY_TYPES[S.target].color}">🎯 ${CITY_TYPES[S.target].name}</span>` : ''); $('#miniGoals').innerHTML = '';
   $('#advisor .pf').innerHTML = portraitSVG('instructor'); $('#advisorText').innerHTML = '자연환경을 살펴보고 어디에 무엇을 지을지 정해 보세요.';
   $('#banner').textContent = '30년 완성! 🎉'; $('#side').classList.remove('open');
+  $('#advisorCard').style.display = D.noTips ? 'none' : '';
+  S.overlay = drawOverlays; sayReset();
   palTab = 'nature'; setupPalette(); updateHUD(); updateS2Panel();
   CAM.z = defaultZoom(); CAM.px = 0; CAM.py = 0;
   show('screen-game');
-  const go = () => { S.paused = false; say(info.city ? '🏙️ 이웃 대도시 때문에 처음부터 <b>집이 부족</b>하고 <b>길이 막혀요</b>. 오른쪽 <b>도시 문제 살피기</b>를 확인해 보세요!' : '땅을 누르면 어떤 곳인지 알려 줘요. 먼저 <b>자연환경</b>을 살펴보세요!'); };
+}
+function startS2() {
+  Sound.init();
+  const city = ($('#cityName').value.trim() || '우리 도시').slice(0, 10); SAVE.city = city === '우리 도시' ? '' : city; persist();
+  const diff = DIFF[SAVE.s2diff] ? SAVE.s2diff : 'learn', D = DIFF[diff], hard = diff !== 'learn';
+  let { tiles, info } = genMap(setupSeed, mapSize()); if (!landOn(diff)) ({ tiles, info } = stripLand(tiles, info));
+  const inf = !SAVE.s2min, totalSec = inf ? Infinity : SAVE.s2min * 60;
+  S = newState('s2', tiles, { info, cityName: city, seed: setupSeed, totalSec, secPerYear: inf ? 30 : totalSec / 30, target: setupTarget, hard, diff, inf, speed: 1, tax: 2 });
+  S.baseCap = S.cache.h * 25 + 40; S.pop = Math.round(S.baseCap * 0.6); S.money = D.money; S.dispMoney = S.money; ensureMeta(S);
+  beginS2Screen();
+  const INF_LINE = { who: 'instructor', text: '이번 훈련은 **♾️ 무한 훈련**이에요. 시간 제한이 없으니 마음껏 도시를 키우고, 끝내고 싶을 때 위쪽 **🏁 마치기**를 누르세요. **⏩ 배속** 버튼으로 시간을 빠르게 할 수도 있어요. 시작!' };
+  const go0 = () => { S.paused = false; say(info.city ? '🏙️ 이웃 대도시 때문에 처음부터 <b>집이 부족</b>하고 <b>길이 막혀요</b>. 오른쪽 <b>도시 문제 살피기</b>를 확인해 보세요!' : '땅을 누르면 어떤 곳인지 알려 줘요. 먼저 <b>자연환경</b>을 살펴보세요!'); };
   const CITY_LINE = { who: 'instructor', text: '그런데 이 땅 옆에는 사람이 아주 많은 **이웃 대도시**가 있어요. 대도시에 집이 모자라 사람들이 이곳으로 몰려오고, **출퇴근 차량**과 **매연**도 넘어오죠. **김포 신도시** 훈련을 떠올려 보세요!' };
   const HARD_LINE = { who: 'instructor', text: '이번 훈련은 **게임용 난이도**예요! 예산이 빠듯하고, **도시 문제가 오래 계속되거나 예산이 마이너스로 오래 있으면 실패**해요. 위쪽 🚨 위기 표시를 잘 살펴보세요.' };
-  const lines0 = !SAVE.s2pro ? [...S2_INTRO.slice(0, -1), ...(info.city ? [CITY_LINE] : []), S2_INTRO[S2_INTRO.length - 1]] : [...(info.city ? [CITY_LINE] : []), S2_INTRO[S2_INTRO.length - 1]];
+  const LAST = inf ? INF_LINE : S2_INTRO[S2_INTRO.length - 1];
+  const POLL_LINE = { who: 'instructor', text: '이 땅에는 ☣️ **환경 오염 지역**이 있어요. 옛 공장 터와 쓰레기 때문에 **처음부터 오염이 심하고**, 다른 땅보다 오염이 **빨리** 늘어나요. 오염 지역 가까이에는 집·농장·관광지를 짓지 않는 게 좋아요.' };
+  const SCENIC_LINE = { who: 'instructor', text: '이 땅에는 ⛰️ **절경**이 있어요! 폭포와 기암괴석이 어우러진 아름다운 곳이에요. 가까이에 **국립공원**이나 **관광 시설**을 지으면 효과가 커지고, **공장은 지을 수 없어요.**' };
+  const TIDAL_LINE = { who: 'instructor', text: '바닷가에 🦀 **갯벌**이 있어요. 갯벌은 많은 생물이 살고 바다를 깨끗하게 해 줘요. 그대로 두면 **생태와 어업**에 도움이 되고, 🚛 **매립**하면 땅이 생기지만 생태계가 사라져요.' };
+  const SPRING_LINE = { who: 'instructor', text: '♨️ **온천**이 솟는 땅이에요! 가까이에 **휴양 시설·숙박 시설·식당**을 지으면 온천 관광객이 많이 찾아와요.' };
+  const SPECIAL_LINE = { who: 'instructor', text: `이 땅에는 ${info.special === 'tea' ? '🍵 **녹차밭**' : '🌱 **인삼밭**'}이 있어요. 지역의 **특산물**이에요! 가까이에 **농장**을 지으면 농사가 잘 되고, **시장·마트·식당**을 지으면 특산물을 팔아 돈을 벌어요.` };
+  const HAZARD_LINE = { who: 'instructor', text: '점선으로 표시된 곳은 ⚠️ **재해 위험 지역**이에요. 파란 점선은 **침수**, 갈색 점선은 **산사태** 위험이 있어요. 큰비가 오면 피해를 입으니, 피해서 짓거나 근처에 🛡️ **방재 시설**을 지으세요.' };
+  const FEAT_LINES = [...(info.polluted ? [POLL_LINE] : []), ...(info.scenic ? [SCENIC_LINE] : []), ...(info.tidal ? [TIDAL_LINE] : []), ...(info.spring ? [SPRING_LINE] : []), ...(info.special ? [SPECIAL_LINE] : []), ...(info.hazard ? [HAZARD_LINE] : [])];
+  const lines0 = !SAVE.s2pro ? [...S2_INTRO.slice(0, -1), ...(info.city ? [CITY_LINE] : []), ...FEAT_LINES, LAST] : [...(info.city ? [CITY_LINE] : []), ...FEAT_LINES, LAST];
+  const tk = tutKeys(diff), wantTut = tk.length && !(SAVE.tutOff && SAVE.tutOff[diff]);
+  const go1 = () => { if (info.scenic && !S.scenicName && landOn(diff)) askScenicName(go0); else go0(); };
+  const go = () => { if (wantTut) runTutorial(tk, go1); else go1(); };
   const CH_LINE = { who: 'instructor', text: '이번 훈련은 **🔥 도전용 난이도**예요. 예산은 아주 빠듯하고, 공장과 대형 상점의 **피해 범위도 넓어요**. 살기 힘들면 **주민들이 떠나고**, 갑작스러운 사건도 많아요. 그리고… **훈련이 시작되면 저는 더 이상 조언하지 않을 거예요.** 지금까지 배운 것을 모두 떠올려 보세요!' };
   const lines = diff === 'challenge' ? [...lines0.slice(0, -1), CH_LINE, lines0[lines0.length - 1]] : hard ? [...lines0.slice(0, -1), HARD_LINE, lines0[lines0.length - 1]] : lines0;
-  $('#advisorCard').style.display = D.noTips ? 'none' : '';
-  if (info.city) S.overlay = drawSmog;
-  titleCard('마지막 훈련 · 4차시', `${escH(city)} 개발`, `🗺️ ${setupSeed}번 땅 · ${mapFeatures(info, tiles).slice(0, 5).join(' ')}`, '#e0703a', () => { SAVE.s2pro = true; persist(); playDialog(lines, '#e0703a', go); });
+  titleCard('마지막 훈련 · 4차시', `${escH(city)} 개발`, `🗺️ ${setupSeed}번 땅 (${MAP_SIZES[mapSize()][1]}) · ${mapFeatures(info, tiles).filter(f => !/바다|모래|들|산$|강$/.test(f)).slice(0, 4).join(' ') || mapFeatures(info, tiles).slice(0, 4).join(' ')}`, '#e0703a', () => { SAVE.s2pro = true; persist(); playDialog(lines, '#e0703a', go); });
 }
 function endS2() {
-  S.done = true; S.paused = true; S.tool = null; document.querySelectorAll('.bcard').forEach(el => el.classList.remove('sel'));
+  slotClearAuto(); S.done = true; S.paused = true; S.tool = null; document.querySelectorAll('.bcard').forEach(el => el.classList.remove('sel'));
   Sound.success(); confetti('#e0703a'); const ban = $('#banner'); ban.classList.add('show');
   setTimeout(() => { ban.classList.remove('show'); playDialog([{ who: 'instructor', text: '훈련 시간이 끝났어요! **{city}**가 30년 동안 어떻게 자랐는지 성적표를 살펴볼까요?' }], '#e0703a', openReport); }, 2000);
 }
@@ -3302,15 +4450,19 @@ function openFinance() {
   const row = (r, sign) => r[2] >= 0.5 ? `<div class="fin-row"><span>${r[0]} ${r[1]}</span><b class="${sign}">${sign === 'pos' ? '+' : '−'}${fmt(r[2])}</b></div>` : '';
   const net = Math.round(F.sIn - F.sOut);
   modal(`<div class="modal-head" style="background:#26446f">💰 우리 도시 살림살이 <small style="font-family:'Gowun Dodum';font-size:14px;opacity:.85">1초 동안</small></div><div class="modal-body">
-    <div class="fin-grid"><div><div class="fin-h pos">들어오는 돈 +${fmt(F.sIn)}</div>${F.inc.map(r => row(r, 'pos')).join('')}</div>
+    ${taxHtml()}${S.m.staff && S.m.staff.rate < 0.995 ? `<div class="st-fin">⚙️ 가동률 <b>${Math.round(S.m.staff.rate * 100)}%</b> · 일할 사람이 모자라 일자리가 있는 시설의 수입이 그만큼 줄었어요.</div>` : ''}<div class="fin-grid"><div><div class="fin-h pos">들어오는 돈 +${fmt(F.sIn)}</div>${F.inc.map(r => row(r, 'pos')).join('')}</div>
     <div><div class="fin-h neg">나가는 돈 −${fmt(F.sOut)}</div>${F.exp.map(r => row(r, 'neg')).join('')}
     ${F.top.length ? `<div class="fin-top">🔧 유지비가 큰 시설: ${F.top.map(([id, v]) => `${facName(id)} −${r1(v)}`).join(', ')}</div>` : ''}</div></div>
     <div class="fin-net ${net >= 0 ? 'pos' : 'neg'}">합계: 1초마다 <b>${net >= 0 ? '+' : '−'}${fmt(Math.abs(net))}</b> ${net >= 0 ? '늘어요' : '줄어요'}</div>
     <div class="ev-note">💡 공원, 학교, 병원, 역처럼 모두가 함께 쓰는 <b>공공 시설</b>은 돈을 벌지 못하고 유지비가 들어요. 대신 친환경성, 교육, 교통을 좋게 해 줘요. 도시 문제가 커지면 해결하는 데 드는 돈도 늘어나요.</div>
   </div><div class="modal-foot"><button class="btn sm" id="finOk">닫기</button></div>`);
   $('#finOk').onclick = () => { closeModal(); S.paused = was; Sound.click(); };
+  $('#modalCard').querySelectorAll('.tax-row button').forEach(b => b.onclick = () => { Sound.click(); S.tax = +b.dataset.t; computeS2(S); updateHUD(); updateS2Panel(); closeModal(); S.paused = was; openFinance(); });
 }
 $('#hudMoneyPill').onclick = openFinance;
+$('#extraCard').addEventListener('click', e => { if (e.target.closest('#flowMini')) openPopFlow(); });
+$('#hudPopPill').onclick = () => { if (S && S.kind === 's2' && S.m && S.m.flow) openPopFlow(); };
+$('#bubble').addEventListener('click', () => { Sound.click(); sayNext(true); });
 function stars(v, a, b, c) { const n = v >= c ? 3 : v >= b ? 2 : v >= a ? 1 : 0; return '★'.repeat(n) + '<span style="color:#d7dde6">' + '★'.repeat(3 - n) + '</span>'; }
 function renderCity(w, h) {
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d');
@@ -3333,19 +4485,22 @@ function openReport() {
         <div class="intro-line">${useHtml}</div>
       </div>
       <div>
-        ${S.failed ? `<div class="fail-box"><div class="fb-h">💥 도시 운영 실패 · ${S.failed.year}년차 (${FAIL_TEXT[S.failed.why][0]})</div>${FAIL_TEXT[S.failed.why][1]}<div class="fb-tip">💡 다음에는: ${FAIL_TEXT[S.failed.why][2]}</div></div>` : S.hard && S.tickN >= S.totalSec ? `<div class="win-box">🏆 ${DF(S).name} 난이도에서 30년 동안 도시를 지켜 냈어요!${S.left ? ` (떠난 사람 ${fmt(S.left)}명)` : ''}</div>` : ''}
+        ${S.failed ? `<div class="fail-box"><div class="fb-h">💥 도시 운영 실패 · ${S.failed.year}년차 (${FAIL_TEXT[S.failed.why][0]})</div>${FAIL_TEXT[S.failed.why][1]}<div class="fb-tip">💡 다음에는: ${FAIL_TEXT[S.failed.why][2]}</div></div>` : S.hard && (S.tickN >= S.totalSec || (S.inf && yearOf() >= 5)) ? `<div class="win-box">🏆 ${DF(S).name} 난이도에서 ${S.inf ? yearOf() + '년' : '30년'} 동안 도시를 지켜 냈어요!${S.left ? ` (떠난 사람 ${fmt(S.left)}명)` : ''}</div>` : ''}
         <div class="verdict" style="background:${T.color}"><div class="vt">교관의 판정 · ${S.failed ? '실패하기 전 ' : ''}${escH(jo(S.cityName, '은', '는'))}</div><div class="vn">${T.emo} ${J.name}</div><div class="vd">${J.sub ? J.sub + ' ' : ''}${T.def}</div></div>
         ${S.target ? (() => { const ok = S.target === J.key || (S.target === 'planned' && J.key === 'admin'), G = CITY_TYPES[S.target]; return `<div class="goal-res ${ok ? 'ok' : ''}">🎯 나의 목표: <b>${G.emo} ${G.name}</b> → ${ok ? '✅ 목표 달성! 계획한 대로 도시를 만들었어요.' : `이번에는 <b>${J.name}</b>${J.key === 'village' ? '이' : '가'} 되었어요. 무엇이 달랐는지 성적표를 살펴보고 다시 도전해 보세요!`}</div>`; })() : ''}
         <div class="rep-sec">📊 ${yearOf()}년 성적표</div>
         ${rows.map(r => `<div class="stat"><span>${r[0]} ${r[1]}</span><b>${r[2]} <span class="stars">${r[3]}</span></b></div>`).join('')}
         ${DF(S).leave ? `<div class="stat"><span>👋 살기 힘들어 떠난 사람</span><b>${fmt(S.left || 0)}명</b></div>` : ''}
         <div class="stat"><span>💰 마지막 살림 (1초)</span><b>+${fmt(S.fin ? S.fin.sIn : 0)} / −${fmt(S.fin ? S.fin.sOut : 0)}</b></div>
+        ${FEAT('quest') ? `<div class="stat"><span>🙋 주민 요청</span><b>해결 ${S.questOk || 0} · 실패 ${S.questFail || 0}</b></div>` : ''}
+        ${FEAT('badge') ? `<div class="stat"><span>🏙️ 성장 단계</span><b>${STAGES[S.stageMax || 0][1]} ${STAGES[S.stageMax || 0][2]}</b></div><div class="rep-badges">${(S.badges || []).length ? S.badges.map(k => { const B = BADGES.find(b => b[0] === k); return `<span title="${B[3]}">${B[1]} ${B[2]}</span>`; }).join('') : '<small>이번 도시에서 받은 배지가 없어요.</small>'}</div>` : ''}
+        ${graphHtml()}
         <div class="rep-sec">📜 도시 일지 · 해결한 도시 문제 ${S.solved || 0}개</div>
         <div class="log">${S.log.length ? S.log.map(l => `<div>${l}</div>`).join('') : '<div>특별한 일 없이 조용히 자랐어요.</div>'}</div>
       </div>
     </div>
     <div class="rep-foot"><button class="btn white sm" id="repSave">📸 도시 사진 저장</button><button class="btn white sm" id="repAgain">🔁 같은 땅에서 다시</button><button class="btn white sm" id="repNew">🗺️ 다른 땅</button><button class="btn sm" id="repHome">처음 화면</button></div>`;
-  const cv = renderCity(1100, 760); $('#repMap').appendChild(cv);
+  RENDERING = true; const cv = renderCity(1100, 760); RENDERING = false; $('#repMap').appendChild(cv); wireGraph();
   $('#repSave').onclick = () => {
     const out = document.createElement('canvas'); out.width = 1100; out.height = 760; const c = out.getContext('2d'); c.drawImage(cv, 0, 0);
     c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.roundRect ? c.roundRect(18, 18, 520, 86, 18) : c.rect(18, 18, 520, 86); c.fill();
@@ -3373,7 +4528,7 @@ function loop(now) {
   const dt = Math.min(100, now - lastT); lastT = now;
   if (current === 'screen-game' && S && VIEW) {
     const blocked = $('#dialog').classList.contains('show') || $('#titleCard').classList.contains('show') || $('#modal').classList.contains('show');
-    if (!S.paused && !S.userPause && !blocked) { S.acc += dt; while (S.acc >= 1000) { S.acc -= 1000; if (S.kind === 's1') tickS1(); else tickS2(); if (S.done) break; } }
+    if (!S.paused && !S.userPause && !blocked) { S.acc += dt * (S.speed || 1); while (S.acc >= 1000) { S.acc -= 1000; if (S.kind === 's1') tickS1(); else tickS2(); if (S.done) break; } }
     updateCars(S, dt * (S.paused || blocked ? 0.3 : 1)); updateParts(S, dt);
     if (S.kind === 's2' && Math.round(S.dispMoney) !== Math.round(S.money)) { S.dispMoney = Math.abs(S.money - S.dispMoney) < 1 ? S.money : lerp(S.dispMoney, S.money, 0.18); $('#hudMoney').textContent = fmt(S.dispMoney); }
     gctx.setTransform(DPR, 0, 0, DPR, 0, 0); drawWorld(gctx, giso, S, VIEW, now);
@@ -3422,15 +4577,24 @@ $('#btnMenu').onclick = () => {
     $('#mYes').onclick = () => { closeModal(); openS1(); };
   } else {
     modal(`<div class="modal-head" style="background:#26446f">훈련을 멈출까요?</div><div class="modal-body">지금 끝내면 <b>${yearOf()}년차</b>까지 자란 모습으로 성적표를 받아요.</div><div class="modal-foot"><button class="btn white sm" id="mNo">계속하기</button><button class="btn white sm" id="mHome">처음 화면</button><button class="btn sm" id="mYes">지금 성적표 받기</button></div>`);
-    $('#mYes').onclick = () => { closeModal(); S.done = true; openReport(); };
-    $('#mHome').onclick = () => { closeModal(); S.done = true; show('screen-title'); };
+    $('#mYes').onclick = () => { closeModal(); slotClearAuto(); S.done = true; openReport(); };
+    $('#mHome').onclick = () => { closeModal(); autoSave(); S.done = true; show('screen-title'); if (!S.failed) toast('⏱️ 자동 저장했어요. 📂 불러오기로 이어서 할 수 있어요.'); };
   }
   $('#mNo').onclick = () => { closeModal(); S.paused = was; };
 };
 $('#btnStory').onclick = () => { Sound.click(); if (S.kind === 's1') playDialog(S.lv.intro, S.lv.color, () => {}); else playDialog(S2_INTRO, '#e0703a', () => {}); };
 $('#btnPause').onclick = () => { Sound.click(); S.userPause = !S.userPause; $('#btnPause').innerHTML = S.userPause ? '▶<span class="lbl"> 계속</span>' : '⏸<span class="lbl"> 멈춤</span>'; toast(S.userPause ? '⏸ 시간이 멈췄어요. 멈춘 동안에도 건물을 지을 수 있어요.' : '▶ 다시 시간이 흘러요.'); };
 $('#btnMute').onclick = () => { Sound.muted = !Sound.muted; $('#btnMute').textContent = Sound.muted ? '🔇' : '🔊'; };
-document.addEventListener('visibilitychange', () => { if (document.hidden && S) S.acc = 0; });
+document.addEventListener('visibilitychange', () => { if (document.hidden && S) { S.acc = 0; autoSave(); } });
+window.addEventListener('pagehide', autoSave);
+$('#btnSave').onclick = () => openSlots('save');
+$('#btnLoad').onclick = () => openSlots('load');
+$('#btnBadges').onclick = openBadges;
+$('#btnPolicy').onclick = openPolicy;
+$('#btnSpeed').onclick = () => { Sound.click(); setSpeed(S.speed >= 3 ? 1 : (S.speed || 1) + 1); toast(`⏩ 시간이 ${S.speed}배 빠르게 흘러요.`); };
+$('#btnFinish').onclick = finishInf;
+$('#zUndo').onclick = doUndo;
+$('#zHeat').onclick = () => { Sound.click(); setHeat(!S.heatMode ? 'poll' : S.heatMode === 'poll' ? 'traffic' : null); };
 
 $('#btnReset2').onclick = $('#btnReset').onclick;
 /* ---- 앱 나누기: 1단계(env) / 2단계(city) ---- */
