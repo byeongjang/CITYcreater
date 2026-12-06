@@ -856,6 +856,19 @@ body.mode-phone .bcard .bc .jb{display:block;width:fit-content;margin:2px auto 0
 #toolChip{left:12px;transform:translate(0,-8px)}#toolChip.show{transform:none}
 body.mode-phone #toolChip{top:auto!important;bottom:80px;left:50%;transform:translate(-50%,0)}body.mode-phone #toolChip.show{transform:translate(-50%,0)}
 
+/* ===== 시간 조절 (멈춤·빠르기 한 칸) ===== */
+.time-ctl{display:flex;align-items:stretch;background:rgba(255,255,255,.14);border-radius:12px;padding:3px;gap:2px;flex:none}
+.time-ctl button{background:transparent;color:#cfe0ff;border-radius:9px;padding:4px 9px;font-size:12.5px;letter-spacing:-2px;min-width:34px;line-height:1.2;font-weight:bold}
+.time-ctl button[data-s="0"]{letter-spacing:0;font-size:13px}
+.time-ctl button:hover{background:rgba(255,255,255,.12)}
+.time-ctl button.on{background:#ffb300;color:#3b2500}
+.time-ctl button[data-s="0"].on{background:#ef4444;color:#fff}
+.time-ctl.two button[data-s="2"],.time-ctl.two button[data-s="3"]{display:none}
+body.mode-phone #screen-game #hud>#timeCtl{order:4}
+body.mode-phone .time-ctl button{padding:4px 7px;min-width:30px}
+
+.time-ctl button{display:flex;align-items:center;justify-content:center;letter-spacing:0!important}.time-ctl svg{fill:currentColor;display:block}
+
 </style>
 </head>
 <body>
@@ -932,6 +945,7 @@ body.mode-phone #toolChip{top:auto!important;bottom:80px;left:50%;transform:tran
     <div class="hud-pill crisis" id="hudCrisisPill" style="display:none">🚨 <span id="hudCrisis"></span></div>
     <div class="hud-pill" id="hudGoalPill">🎯 <span id="hudGoal"></span></div>
     <span class="spacer"></span>
+    <div class="time-ctl" id="timeCtl"><button data-s="0" title="멈춤 (스페이스바)"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></svg></button><button data-s="1" title="보통 빠르기"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M7 4l12 8-12 8z"/></svg></button><button data-s="2" title="2배 빠르기"><svg viewBox="0 0 24 24" style="width:22px;height:20px"><path d="M2 5l10 7-10 7zM12 5l10 7-10 7z"/></svg></button><button data-s="3" title="3배 빠르기"><svg viewBox="0 0 30 24" style="width:27px;height:20px"><path d="M1 5l9 7-9 7zM10 5l9 7-9 7zM19 5l9 7-9 7z"/></svg></button></div>
     <button class="hud-btn" id="btnPolicy">📜<span class="lbl"> 정책</span></button>
     <button class="hud-btn" id="btnSpeed">⏩ 1배</button>
     <button class="hud-btn finish" id="btnFinish">🏁<span class="lbl"> 마치기</span></button>
@@ -3679,7 +3693,21 @@ function openPolicy() {
 }
 
 /* ---------- 무한 모드 · 배속 · 도시 마치기 ---------- */
-function setSpeed(n) { S.speed = n; $('#btnSpeed').innerHTML = `⏩<span class="lbl"> </span>${n}배`; }
+function setSpeed(n) { S.speed = n; $('#btnSpeed').innerHTML = `⏩<span class="lbl"> </span>${n}배`; renderTimeCtl(); }
+function renderTimeCtl() {
+  const t = $('#timeCtl'); if (!t || !S) return;
+  t.classList.toggle('two', !S.inf);
+  const cur = S.userPause ? 0 : (S.inf ? (S.speed || 1) : 1);
+  t.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.s === cur));
+}
+function setTimeState(n) {
+  if (!S || S.kind !== 's2' || S.done) return;
+  Sound.click();
+  if (n === 0) { if (!S.userPause) { S.userPause = true; toast('⏸ 시간이 멈췄어요. 멈춘 동안에도 건물을 지을 수 있어요.'); } }
+  else { const was = S.userPause; S.userPause = false; if (S.inf) { if (S.speed !== n) toast(n === 1 ? '▶ 보통 빠르기예요.' : `⏩ 시간이 ${n}배 빠르게 흘러요.`); S.speed = n; } else if (was) toast('▶ 다시 시간이 흘러요.'); }
+  $('#btnPause').innerHTML = S.userPause ? '▶<span class="lbl"> 계속</span>' : '⏸<span class="lbl"> 멈춤</span>';
+  renderTimeCtl();
+}
 function finishInf() {
   Sound.click(); const was = S.paused; S.paused = true;
   modal(`<div class="modal-head" style="background:#e0703a">🏁 도시를 마칠까요?</div><div class="modal-body"><b>${yearOf()}년</b> 동안 키운 ${escH(S.cityName)}의 성적표를 받아요.<br><small>마치기 전에 💾 저장해 두면 나중에 이어서 할 수도 있어요.</small></div><div class="modal-foot"><button class="btn white sm" id="mNo">계속하기</button><button class="btn sm" id="mYes">🏁 마치기</button></div>`);
@@ -4076,7 +4104,7 @@ $('#toolChip').onclick = () => { Sound.click(); cancelTool(); };
 document.addEventListener('keydown', e => {
   if (current !== 'screen-game' || !S || /INPUT|TEXTAREA/.test((e.target.tagName || '')) || $('#modal').classList.contains('show')) return;
   if (e.key === 'Escape') { if (document.body.classList.contains('wide-view')) setWide(false); else if (S.tool) cancelTool(); else if (isSheet()) closeSheet(); }
-  else if (e.key === ' ' && S.kind === 's2' && !S.done) { e.preventDefault(); $('#btnPause').click(); }
+  else if (e.key === ' ' && S.kind === 's2' && !S.done) { e.preventDefault(); setTimeState(S.userPause ? (S.inf ? (S.speed || 1) : 1) : 0); }
   else if (e.key === '+' || e.key === '=') $('#zIn').click(); else if (e.key === '-') $('#zOut').click();
   else if (e.key === 'r' || e.key === 'R' || e.key === 'ㄱ') $('#zRot').click();
 });
@@ -4371,7 +4399,7 @@ function startS1(id) {
   S = newState('s1', lv.map, { lv, cityName: lv.name });
   document.body.dataset.kind = 's1';
   $('#hudChapter').innerHTML = `<i style="background:${lv.color}">체험${id}</i><span class="cname">${lv.name}</span>`;
-  ['#hudDatePill', '#hudTimePill', '#hudMoneyPill', '#hudPopPill', '#btnPause', '#btnSave', '#btnPolicy', '#btnSpeed', '#btnFinish', '#zUndo', '#zHeat'].forEach(s => $(s).style.display = 'none'); $('#hudGoalPill').style.display = ''; $('#heatLegend').classList.remove('show'); $('#btnStory').style.display = '';
+  ['#hudDatePill', '#hudTimePill', '#hudMoneyPill', '#hudPopPill', '#btnPause', '#btnSave', '#btnPolicy', '#btnSpeed', '#btnFinish', '#zUndo', '#zHeat', '#timeCtl'].forEach(s => $(s).style.display = 'none'); $('#hudGoalPill').style.display = ''; $('#heatLegend').classList.remove('show'); $('#btnStory').style.display = '';
   $('#goalTitle').textContent = '🎯 지어 볼 것';
   $('#extraCard').innerHTML = `<h4>🗺️ 이 마을의 땅</h4><div class="legend-row">${lv.legend.map(([c, t]) => `<div><i style="background:${c}"></i>${t}</div>`).join('')}</div><div class="fx-list" style="margin-top:8px">땅을 누르면 어떤 곳인지 알려 줘요.</div>`;
   $('#advisor .pf').innerHTML = portraitSVG('instructor'); $('#advisorText').innerHTML = '시설을 고르면 지을 수 있는 땅이 반짝여요.';
@@ -4506,9 +4534,9 @@ function beginS2Screen() {
   computeS2(S); S.dispMoney = S.money;
   document.body.dataset.kind = 's2';
   $('#hudChapter').innerHTML = `<i style="background:${hard ? D.color : '#e0703a'}">${hard ? D.name : '마지막 훈련'}</i><span class="cname">${escH(city)}</span>`;
-  ['#hudDatePill', '#hudTimePill', '#hudMoneyPill', '#hudPopPill', '#btnPause', '#btnSave'].forEach(s => $(s).style.display = ''); $('#hudGoalPill').style.display = 'none'; $('#btnStory').style.display = 'none';
+  ['#hudDatePill', '#hudTimePill', '#hudMoneyPill', '#hudPopPill', '#btnSave', '#timeCtl'].forEach(s => $(s).style.display = ''); $('#hudGoalPill').style.display = 'none'; $('#btnStory').style.display = 'none'; $('#btnPause').style.display = 'none';
   $('#btnPolicy').style.display = D.feats.includes('policy') ? '' : 'none';
-  $('#btnSpeed').style.display = S.inf ? '' : 'none'; $('#btnFinish').style.display = S.inf ? '' : 'none'; setSpeed(S.speed || 1);
+  $('#btnSpeed').style.display = 'none'; $('#btnFinish').style.display = S.inf ? '' : 'none'; setSpeed(S.speed || 1);
   $('#zUndo').style.display = ''; $('#zHeat').style.display = D.feats.includes('heat') ? '' : 'none'; setHeat(null); updateUndoBtn();
   $('#btnPause').innerHTML = '⏸<span class="lbl"> 멈춤</span>';
   $('#goalTitle').innerHTML = '📊 도시 지표' + (S.target ? ` <span class="tgt" style="background:${CITY_TYPES[S.target].color}">🎯 ${CITY_TYPES[S.target].name}</span>` : ''); $('#miniGoals').innerHTML = '';
@@ -4736,7 +4764,8 @@ $('#btnMenu').onclick = () => {
   $('#mNo').onclick = () => { closeModal(); S.paused = was; };
 };
 $('#btnStory').onclick = () => { Sound.click(); if (S.kind === 's1') playDialog(S.lv.intro, S.lv.color, () => {}); else playDialog(S2_INTRO, '#e0703a', () => {}); };
-$('#btnPause').onclick = () => { Sound.click(); S.userPause = !S.userPause; $('#btnPause').innerHTML = S.userPause ? '▶<span class="lbl"> 계속</span>' : '⏸<span class="lbl"> 멈춤</span>'; toast(S.userPause ? '⏸ 시간이 멈췄어요. 멈춘 동안에도 건물을 지을 수 있어요.' : '▶ 다시 시간이 흘러요.'); };
+$('#btnPause').onclick = () => { Sound.click(); S.userPause = !S.userPause; $('#btnPause').innerHTML = S.userPause ? '▶<span class="lbl"> 계속</span>' : '⏸<span class="lbl"> 멈춤</span>'; toast(S.userPause ? '⏸ 시간이 멈췄어요. 멈춘 동안에도 건물을 지을 수 있어요.' : '▶ 다시 시간이 흘러요.'); renderTimeCtl(); };
+$('#timeCtl').querySelectorAll('button').forEach(b => b.onclick = () => setTimeState(+b.dataset.s));
 $('#btnMute').onclick = () => { Sound.muted = !Sound.muted; $('#btnMute').textContent = Sound.muted ? '🔇' : '🔊'; };
 document.addEventListener('visibilitychange', () => { if (document.hidden && S) { S.acc = 0; autoSave(); } });
 window.addEventListener('pagehide', autoSave);

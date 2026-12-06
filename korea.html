@@ -409,7 +409,7 @@ body.mode-phone #screen-game #hud>*{flex:none;scroll-snap-align:start}
 body.mode-phone #screen-game #hud>#hudChapter,body.mode-phone #screen-game #hud>.spacer{display:none!important}
 body.mode-phone #screen-game #hud>#hudDatePill{display:flex!important;order:3}
 body.mode-phone #screen-game #hud>#hudMoneyPill{order:1}body.mode-phone #screen-game #hud>#hudPopPill{order:2}
-body.mode-phone #screen-game #hud>.hud-btn{order:5}body.mode-phone #screen-game #hud>#btnSpeed{order:4}
+body.mode-phone #screen-game #hud>.hud-btn{order:5}body.mode-phone #screen-game #hud>#btnSpeed{order:4;display:none!important}
 body.mode-phone #screen-game #hud>#btnMute,body.mode-phone #screen-game #hud>#btnModeHud{display:flex!important;order:7}
 body.mode-phone #screen-game #hud>#btnMenu{order:9}
 body.mode-phone #screen-game #hud .lbl{display:inline!important;font-size:13px}
@@ -442,6 +442,19 @@ body.wide-view #modeBtn{visibility:hidden}
 
 #toolChip{left:12px;transform:translate(0,-8px)}#toolChip.show{transform:none}
 body.mode-phone #toolChip{top:auto!important;bottom:80px;left:50%;transform:translate(-50%,0)}body.mode-phone #toolChip.show{transform:translate(-50%,0)}
+
+/* ===== 시간 조절 (멈춤·빠르기 한 칸) ===== */
+.time-ctl{display:flex;align-items:stretch;background:rgba(255,255,255,.14);border-radius:12px;padding:3px;gap:2px;flex:none}
+.time-ctl button{background:transparent;color:#cfe0ff;border-radius:9px;padding:4px 9px;font-size:12.5px;letter-spacing:-2px;min-width:34px;line-height:1.2;font-weight:bold}
+.time-ctl button[data-s="0"]{letter-spacing:0;font-size:13px}
+.time-ctl button:hover{background:rgba(255,255,255,.12)}
+.time-ctl button.on{background:#ffb300;color:#3b2500}
+.time-ctl button[data-s="0"].on{background:#ef4444;color:#fff}
+.time-ctl.two button[data-s="2"],.time-ctl.two button[data-s="3"]{display:none}
+body.mode-phone #screen-game #hud>#timeCtl{order:4}
+body.mode-phone .time-ctl button{padding:4px 7px;min-width:30px}
+
+.time-ctl button{display:flex;align-items:center;justify-content:center;letter-spacing:0!important}.time-ctl svg{fill:currentColor;display:block}
 </style>
 </head>
 <body>
@@ -493,7 +506,8 @@ body.mode-phone #toolChip{top:auto!important;bottom:80px;left:50%;transform:tran
     <div class="hud-pill" id="hudPopPill">👥 <span id="hudPop">0</span><small>명</small></div>
     <span class="spacer"></span>
     <button class="hud-btn" id="btnStory">📜<span class="lbl"> 이야기</span></button>
-    <button class="hud-btn" id="btnSpeed">▶<span class="lbl"> 1배속</span></button>
+    <div class="time-ctl" id="timeCtl"><button data-s="0" title="멈춤 (스페이스바)"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></svg></button><button data-s="1" title="보통 빠르기"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M7 4l12 8-12 8z"/></svg></button><button data-s="2" title="2배 빠르기"><svg viewBox="0 0 24 24" style="width:22px;height:20px"><path d="M2 5l10 7-10 7zM12 5l10 7-10 7z"/></svg></button><button data-s="3" title="3배 빠르기"><svg viewBox="0 0 30 24" style="width:27px;height:20px"><path d="M1 5l9 7-9 7zM10 5l9 7-9 7zM19 5l9 7-9 7z"/></svg></button></div>
+    <button class="hud-btn" id="btnSpeed" style="display:none">▶<span class="lbl"> 1배속</span></button>
     <button class="hud-btn" id="btnMute">🔊</button>
     <button class="hud-btn" id="btnModeHud" title="화면 모드">📱<span class="lbl"> 화면</span></button>
   </div>
@@ -2017,8 +2031,8 @@ function loop(now) {
   const dt = Math.min(100, now - lastT); lastT = now;
   if (current === 'screen-game' && S && VIEW) {
     const blocked = $('#dialog').classList.contains('show') || $('#titleCard').classList.contains('show') || $('#modal').classList.contains('show');
-    if (!S.paused && !blocked) { S.acc += dt * S.speed; while (S.acc >= 1000) { S.acc -= 1000; gameTick(); } }
-    updateCars(S, dt * (S.paused || blocked ? 0.3 : S.speed));
+    if (!S.paused && !S.userPause && !blocked) { S.acc += dt * S.speed; while (S.acc >= 1000) { S.acc -= 1000; gameTick(); } }
+    updateCars(S, dt * (S.paused || S.userPause || blocked ? 0.3 : S.speed));
     updateParts(S, dt);
     if (Math.round(S.dispMoney) !== Math.round(S.money)) { S.dispMoney = Math.abs(S.money - S.dispMoney) < 1 ? S.money : lerp(S.dispMoney, S.money, 0.18); $('#hudMoney').textContent = fmt(S.dispMoney); }
     gctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -2299,7 +2313,7 @@ function closeModal() { $('#modal').classList.remove('show'); }
 function startChapter(id) {
   Sound.init();
   const ch = CHAPTERS[id - 1];
-  S = makeState(ch); tipReset(); setTimeout(() => window.hudPeek && window.hudPeek(), 400);
+  S = makeState(ch); S.userPause = false; S.speed = S.speed || 1; tipReset(); setTimeout(renderTimeCtl, 0); setTimeout(() => window.hudPeek && window.hudPeek(), 400);
   const t = TYPE[ch.type];
   $('#hudChapter').innerHTML = `<i style="background:${t.color}">훈련${id}</i><span class="cname">${ch.city}</span><span class="typ"> · ${t.name}</span>`;
   $('#side').classList.remove('open');
@@ -2517,7 +2531,15 @@ $('#btnMenu').onclick = () => {
   $('#mNo').onclick = () => { closeModal(); S.paused = was; }; $('#mYes').onclick = () => { closeModal(); openMap(); };
 };
 $('#btnStory').onclick = () => { Sound.click(); playDialog(S.ch.intro, TYPE[S.ch.type].color, () => {}); };
-$('#btnSpeed').onclick = () => { Sound.click(); S.speed = S.speed >= 3 ? 1 : S.speed + 1; $('#btnSpeed').innerHTML = `${'▶'.repeat(S.speed)}<span class="lbl"> ${S.speed}배속</span>`; };
+$('#btnSpeed').onclick = () => { Sound.click(); S.speed = S.speed >= 3 ? 1 : S.speed + 1; $('#btnSpeed').innerHTML = `${'▶'.repeat(S.speed)}<span class="lbl"> ${S.speed}배속</span>`; renderTimeCtl(); };
+function renderTimeCtl() { if (!S) return; const cur = S.userPause ? 0 : (S.speed || 1); $('#timeCtl').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.s === cur)); }
+function setTimeState(n) {
+  if (!S) return; Sound.click();
+  if (n === 0) { if (!S.userPause) toast('⏸ 시간이 멈췄어요. 멈춘 동안에도 건물을 지을 수 있어요.'); S.userPause = true; }
+  else { const was = S.userPause; S.userPause = false; if (S.speed !== n) toast(n === 1 ? '▶ 보통 빠르기예요.' : `⏩ 시간이 ${n}배 빠르게 흘러요.`); else if (was) toast('▶ 다시 시간이 흘러요.'); S.speed = n; }
+  renderTimeCtl();
+}
+$('#timeCtl').querySelectorAll('button').forEach(b => b.onclick = () => setTimeState(+b.dataset.s));
 
 /* ===== 편의 기능 (3단계와 같게) ===== */
 const isSheet = () => document.body.classList.contains('mode-phone') && $('#side').classList.contains('open');
@@ -2559,6 +2581,7 @@ $('#btnModeHud').onclick = () => { Sound.click(); const m = $('#modeBtn'); m.sty
 document.addEventListener('keydown', e => {
   if (current !== 'screen-game' || !S || /INPUT|TEXTAREA/.test(e.target.tagName || '') || $('#modal').classList.contains('show')) return;
   if (e.key === 'Escape') { if (document.body.classList.contains('wide-view')) setWide(false); else if (S.tool) cancelTool(); else if (isSheet()) closeSheet(); }
+  else if (e.key === ' ') { e.preventDefault(); setTimeState(S.userPause ? (S.speed || 1) : 0); }
   else if (e.key === '+' || e.key === '=') $('#zIn').click(); else if (e.key === '-') $('#zOut').click();
   else if (e.key === 'r' || e.key === 'R' || e.key === 'ㄱ') $('#zRot').click();
 });
