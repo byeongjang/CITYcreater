@@ -700,8 +700,6 @@ body.mode-phone .vc-pic{background:radial-gradient(circle at 50% 62%,var(--soft)
 #hud .hud-btn .lbl{display:none}
 @media (min-width:1560px){body:not(.mode-phone) #hud .hud-btn .lbl{display:inline}}
 #hud .hud-btn{padding:7px 9px}
-body.mode-phone[data-kind="s2"] #hud{flex-wrap:wrap;row-gap:5px;overflow:visible}
-body.mode-phone[data-kind="s2"] #hud .spacer{flex-basis:100%;height:0;margin:0}
 #heatLegend{bottom:auto;top:10px;left:auto;right:62px;transform:none}
 body.mode-phone #heatLegend{top:58px;right:auto;left:50%;transform:translateX(-50%);font-size:12px}
 
@@ -799,6 +797,62 @@ body.mode-phone #side{overscroll-behavior:contain;touch-action:pan-y}
 body.mode-tablet #zoomCtl .zc-grp button{width:52px;height:50px}
 body.mode-tablet .hud-btn{min-height:40px}
 
+/* ===== 휴대폰: 위쪽 줄 = 옆으로 미는 띠 ===== */
+#btnMore,#palFold,#wideExit,#hudMoreHint{display:none}
+body.mode-phone #screen-game #hud{flex-wrap:nowrap;padding:5px 30px 5px 6px;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+body.mode-phone #screen-game #hud::-webkit-scrollbar{display:none}
+body.mode-phone #screen-game #hud>*{flex:none;scroll-snap-align:start}
+body.mode-phone #screen-game #hud>#hudChapter,body.mode-phone #screen-game #hud>#hudDatePill,body.mode-phone #screen-game #hud>.spacer{display:none!important}
+body.mode-phone #screen-game #hud>#hudTimePill,body.mode-phone #screen-game #hud>#hudGoalPill{order:1}
+body.mode-phone #screen-game #hud>#hudMoneyPill{order:2}
+body.mode-phone #screen-game #hud>#hudPopPill{order:3}
+body.mode-phone #screen-game #hud>#hudCrisisPill{order:4}
+body.mode-phone #screen-game #hud>.hud-btn{order:6}
+body.mode-phone #screen-game #hud>#btnPause{order:5}
+body.mode-phone #screen-game #hud>#btnMute,body.mode-phone #screen-game #hud>#btnMore{display:flex!important;order:8}
+body.mode-phone #screen-game #hud>#btnMenu{order:9}
+body.mode-phone #screen-game #hud .lbl{display:inline!important;font-size:13px}
+body.mode-phone #screen-game #hud .hud-pill{font-size:14.5px;padding:4px 8px}
+body.mode-phone #screen-game #hud .hud-btn{padding:6px 10px;font-size:15px;white-space:nowrap}
+body.mode-phone #hudMoreHint{display:flex;position:absolute;right:0;top:0;height:46px;width:34px;align-items:center;justify-content:center;background:linear-gradient(to right,rgba(38,68,111,0),#26446f 60%);color:#fff;font-size:18px;pointer-events:none;z-index:6;transition:opacity .25s;animation:hintNudge 1.4s ease-in-out infinite}
+body.mode-phone #hudMoreHint.end{opacity:0;animation:none}
+@keyframes hintNudge{50%{padding-left:8px}}
+body.mode-phone #hudStage{display:none}
+body.mode-phone #hudPopRate,body.mode-phone #hudCrisis,body.mode-phone #hudTime{min-width:0}
+body.mode-phone #hudPop{min-width:2.6em}
+body.mode-phone #hudMoney{min-width:3.6em}
+body.mode-phone.in-game #modeBtn{visibility:hidden}
+.more-menu{padding-top:14px}
+.more-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px;font-size:16px}.more-h small{width:100%;color:#6b7a90;font-size:13px}
+.more-list{display:flex;flex-direction:column;gap:7px}
+.more-list button{text-align:left;background:#f3f6fb;border-radius:13px;padding:12px 14px;font-size:16px;color:var(--navy);font-family:Jua,sans-serif}
+.more-list button:active{background:#e2e9f5}
+/* ===== 휴대폰: 시설 카드 작게 · 접기 ===== */
+body.mode-phone #palFold{display:block;flex:none;align-self:flex-end;background:#26446f;color:#fff;border-radius:12px 12px 0 0;padding:6px 11px;font-size:13px;margin-left:6px}
+body.mode-phone.pal-min #palette{display:none}
+body.mode-phone:not(.land) .bcard{flex:0 0 86px;padding:3px 3px 5px}
+body.mode-phone:not(.land) .bcard canvas{width:70px;height:50px}
+body.mode-phone:not(.land) .bcard .bd{display:none}
+body.mode-phone:not(.land) .bcard .bn{font-size:13.5px;line-height:1.2}
+body.mode-phone:not(.land) .bcard .bc{font-size:12px}
+body.mode-phone #palTop{padding-right:6px}
+/* ===== 휴대폰: 지도 위 요약·말풍선 작게 ===== */
+body.mode-phone .mg{padding:3px 7px 4px;min-width:66px;border-radius:10px}
+body.mode-phone .mg-top{font-size:11.5px}body.mode-phone .mg-top b{font-size:13px}
+body.mode-phone .mg i{height:4px;margin-top:2px}
+body.mode-phone .mg-more{padding:5px 9px;font-size:13px}
+body.mode-phone #bubble.mini .txt{display:none}
+body.mode-phone #bubble.mini{pointer-events:auto}
+body.mode-phone #bubble.mini .pf{width:42px;height:46px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.22);overflow:hidden;cursor:pointer;position:relative}
+body.mode-phone #bubble.mini::after{content:'💬';position:absolute;left:30px;top:-6px;font-size:15px}
+/* ===== 넓게 보기 (모든 기기) ===== */
+body.wide-view #screen-game #hud,body.wide-view #palWrap,body.wide-view #side,body.wide-view #miniGoals,body.wide-view #bubble,body.wide-view #toolChip{display:none!important}
+body.wide-view #wideExit{display:block;position:absolute;left:10px;top:10px;z-index:6;background:rgba(20,32,58,.88);color:#fff;border-radius:14px;padding:8px 14px;font-family:Jua,sans-serif;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+body.wide-view #modeBtn{visibility:hidden}
+body.wide-view #screen-game.active{grid-template-rows:1fr}
+body.mode-phone .bcard .bc{white-space:nowrap}
+body.mode-phone .bcard .bc .jb{display:block;width:fit-content;margin:2px auto 0;font-size:10.5px;padding:0 5px}
+
 </style>
 </head>
 <body>
@@ -882,10 +936,13 @@ body.mode-tablet .hud-btn{min-height:40px}
     <button class="hud-btn" id="btnStory">💬<span class="lbl"> 이야기</span></button>
     <button class="hud-btn" id="btnPause">⏸<span class="lbl"> 멈춤</span></button>
     <button class="hud-btn" id="btnMute">🔊</button>
+    <button class="hud-btn" id="btnMore" title="화면 모드">📱<span class="lbl"> 화면</span></button>
   </div>
+  <div id="hudMoreHint">›</div>
   <div id="gameMain">
     <div id="mapArea">
       <button id="toolChip" title="짓기 그만하기"></button>
+      <button id="wideExit">⛶ 돌아가기</button>
       <canvas id="gameCanvas"></canvas>
       <canvas id="fxCanvas"></canvas>
       <div id="miniGoals"></div>
@@ -894,6 +951,7 @@ body.mode-tablet .hud-btn{min-height:40px}
           <button id="zIn" title="크게 보기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>크게</span></button>
           <button id="zOut" title="작게 보기"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span>작게</span></button>
           <button id="zFit" title="처음 화면으로"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.2"/></svg><span>처음대로</span></button>
+          <button id="zWide" title="지도만 넓게 보기"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>넓게</span></button>
           <button id="zRot" title="지도를 90° 돌리기"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.2h-4.2"/></svg><span>돌리기</span></button>
         </div>
         <div class="zc-grp tools" id="zcTools"><button id="zHeat" title="오염·교통 문제 지도"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>문제 지도</span></button></div>
@@ -910,7 +968,7 @@ body.mode-tablet .hud-btn{min-height:40px}
       <div class="card" id="advisorCard"><h4>💬 교관의 조언</h4><div id="advisor"><div class="pf"></div><div id="advisorText"></div></div></div>
     </div>
   </div>
-  <div id="palWrap"><div id="palTop"><div id="palTabs"></div><button id="zUndo" title="방금 지은 것을 10초 안에 취소하고 돈을 모두 돌려받아요"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>건설 취소 <b id="undoLeft"></b></button></div><div id="palette"></div></div>
+  <div id="palWrap"><div id="palTop"><button id="palFold" title="시설 카드 접기">▼</button><div id="palTabs"></div><button id="zUndo" title="방금 지은 것을 10초 안에 취소하고 돈을 모두 돌려받아요"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>건설 취소 <b id="undoLeft"></b></button></div><div id="palette"></div></div>
 </div>
 
 <!-- 1단계 정리 -->
@@ -3954,7 +4012,7 @@ const nm = () => SAVE.name || '친구';
    ========================================================= */
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  $('#' + id).classList.add('active'); current = id;
+  $('#' + id).classList.add('active'); current = id; document.body.classList.toggle('in-game', id === 'screen-game'); if (id !== 'screen-game') document.body.classList.remove('wide-view');
   if (id === 'screen-game') requestAnimationFrame(resizeGame);
   if (id === 'screen-title') requestAnimationFrame(resizeTitle);
   if (id === 'screen-setup') requestAnimationFrame(resizePrev);
@@ -4014,7 +4072,7 @@ $('#toolChip').onclick = () => { Sound.click(); cancelTool(); };
 /* PC 단축키: Esc 짓기 그만 · Space 멈춤 · +/- 확대·축소 · R 돌리기 */
 document.addEventListener('keydown', e => {
   if (current !== 'screen-game' || !S || /INPUT|TEXTAREA/.test((e.target.tagName || '')) || $('#modal').classList.contains('show')) return;
-  if (e.key === 'Escape') { if (S.tool) cancelTool(); else if (isSheet()) closeSheet(); }
+  if (e.key === 'Escape') { if (document.body.classList.contains('wide-view')) setWide(false); else if (S.tool) cancelTool(); else if (isSheet()) closeSheet(); }
   else if (e.key === ' ' && S.kind === 's2' && !S.done) { e.preventDefault(); $('#btnPause').click(); }
   else if (e.key === '+' || e.key === '=') $('#zIn').click(); else if (e.key === '-') $('#zOut').click();
   else if (e.key === 'r' || e.key === 'R' || e.key === 'ㄱ') $('#zRot').click();
@@ -4058,7 +4116,7 @@ function say(html, who = 'instructor') {
 function sayBadge() { const m = $('#bubble .more'); if (m) m.textContent = SAYQ.length ? `▶ 다음 이야기 ${SAYQ.length}개 · 눌러서 넘기기` : ''; }
 function showSay(item) {
   sayCur = item; const bub = $('#bubble'), len = item.html.replace(/<[^>]+>/g, '').length;
-  bub.querySelector('.pf').innerHTML = portraitSVG(item.who, 'happy'); bub.querySelector('.txt').innerHTML = item.html + '<span class="more"></span>'; bub.classList.remove('show'); void bub.offsetWidth; bub.classList.add('show'); sayBadge();
+  bub.querySelector('.pf').innerHTML = portraitSVG(item.who, 'happy'); bub.querySelector('.txt').innerHTML = item.html + '<span class="more"></span>'; bub.classList.remove('show', 'mini'); void bub.offsetWidth; bub.classList.add('show'); sayBadge();
   if (item.who === 'instructor') {
     ADV_LOG.unshift(item.html); ADV_LOG = ADV_LOG.slice(0, 3);
     $('#advisorText').innerHTML = ADV_LOG.map((h, i) => `<div class="adv-i${i ? ' old' : ''}">${h}</div>`).join('');
@@ -4070,8 +4128,8 @@ function showSay(item) {
 function sayNext(force) {
   if (SAYQ.length) { showSay(SAYQ.shift()); return; }
   clearTimeout(bubbleTimer);
-  if (force) { $('#bubble').classList.remove('show'); sayCur = null; return; }
-  bubbleTimer = setTimeout(() => { $('#bubble').classList.remove('show'); sayCur = null; }, document.body.classList.contains('mode-phone') ? 2600 : 2200);
+  if (force) { if (document.body.classList.contains('mode-phone') && sayCur) { $('#bubble').classList.add('mini'); return; } $('#bubble').classList.remove('show'); sayCur = null; return; }
+  bubbleTimer = setTimeout(() => { if (document.body.classList.contains('mode-phone') && sayCur) { $('#bubble').classList.add('mini'); return; } $('#bubble').classList.remove('show'); sayCur = null; }, document.body.classList.contains('mode-phone') ? 1800 : 2200);
 }
 const DLG = { lines: [], i: 0, typing: false, timer: null, done: null, color: '#3f6fd8' };
 const escH = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -4145,7 +4203,7 @@ function setupPalette() {
   if (S.kind === 's1') { tabs.innerHTML = ''; ids = S.lv.pal; }
   else {
     tabs.innerHTML = Object.entries(CAT).map(([k, v]) => `<button class="ptab${k === palTab ? ' on' : ''}" data-t="${k}">${v[0]} ${v[1]}</button>`).join('');
-    tabs.querySelectorAll('.ptab').forEach(b => b.onclick = () => { Sound.click(); palTab = b.dataset.t; S.tool = null; syncToolChip(); setupPalette(); });
+    tabs.querySelectorAll('.ptab').forEach(b => b.onclick = () => { Sound.click(); if (document.body.classList.contains('pal-min')) setPalMin(false); palTab = b.dataset.t; S.tool = null; syncToolChip(); setupPalette(); });
     ids = PAL_ORDER[palTab].filter(id => !FAC[id].showIf || FAC[id].showIf(S));
   }
   [...ids, 'demolish'].forEach(id => {
@@ -4454,7 +4512,7 @@ function beginS2Screen() {
   $('#advisor .pf').innerHTML = portraitSVG('instructor'); $('#advisorText').innerHTML = '자연환경을 살펴보고 어디에 무엇을 지을지 정해 보세요.';
   $('#banner').textContent = '30년 완성! 🎉'; $('#side').classList.remove('open');
   $('#advisorCard').style.display = D.noTips ? 'none' : '';
-  S.overlay = drawOverlays; sayReset(); syncToolChip();
+  S.overlay = drawOverlays; sayReset(); syncToolChip(); $('#hud').scrollLeft = 0; setTimeout(() => window.hudPeek && window.hudPeek(), 300);
   palTab = 'nature'; setupPalette(); updateHUD(); updateS2Panel();
   CAM.z = defaultZoom(); CAM.px = 0; CAM.py = 0;
   show('screen-game');
@@ -4519,7 +4577,42 @@ function openFinance() {
 $('#hudMoneyPill').onclick = openFinance;
 $('#extraCard').addEventListener('click', e => { if (e.target.closest('#flowMini')) openPopFlow(); });
 $('#hudPopPill').onclick = () => { if (S && S.kind === 's2' && S.m && S.m.flow) openPopFlow(); };
-$('#bubble').addEventListener('click', () => { Sound.click(); sayNext(true); });
+$('#bubble').addEventListener('click', () => {
+  Sound.click(); const bub = $('#bubble');
+  if (bub.classList.contains('mini')) { bub.classList.remove('mini'); sayHoldEnd = performance.now() + 4500; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(sayNext, 4500); return; }
+  sayNext(true);
+});
+/* ② 시설 카드 접기 (휴대폰) */
+function setPalMin(on) { document.body.classList.toggle('pal-min', on); $('#palFold').textContent = on ? '▲' : '▼'; $('#palFold').title = on ? '시설 카드 펼치기' : '시설 카드 접기'; requestAnimationFrame(resizeGame); }
+$('#palFold').onclick = () => { Sound.click(); setPalMin(!document.body.classList.contains('pal-min')); };
+/* ③ 넓게 보기 (모든 기기) */
+function setWide(on) { if (on && S) cancelTool(); if (on) closeSheet(); document.body.classList.toggle('wide-view', on); requestAnimationFrame(resizeGame); }
+$('#zWide').onclick = () => { Sound.click(); setWide(!document.body.classList.contains('wide-view')); };
+$('#wideExit').onclick = () => { Sound.click(); setWide(false); };
+/* ① 휴대폰 ⋯ 메뉴 */
+function openMoreMenu() {
+  Sound.click(); if (!S) return; const was = S.paused; S.paused = true;
+  const vis = sel => { const el = $(sel); return el && el.style.display !== 'none'; };
+  const D = S.kind === 's2' ? DF(S) : null;
+  const items = [
+    ['#btnPause', S.userPause ? '▶ 계속하기' : '⏸ 멈추기'], ['#btnPolicy', '📜 정책 카드'], ['#btnSpeed', `⏩ 빠르기 (지금 ${S.speed || 1}배)`], ['#btnFinish', '🏁 도시 마치기'],
+    ['#btnSave', '💾 저장하기'], ['#btnStory', '💬 이야기 다시 보기'], ['#btnMute', Sound.muted ? '🔇 효과음 켜기' : '🔊 효과음 끄기'], ['#modeBtn', '📱 화면 모드 바꾸기'], ['#btnMenu', '🏠 나가기']
+  ].filter(([s]) => s === '#btnMute' || s === '#modeBtn' || vis(s));
+  const head = S.kind === 's2' ? `<div class="more-h"><span class="sl-d" style="background:${D.color}">${D.name}</span> <b>${escH(S.cityName)}</b><small>📅 ${yearOf()}년차${FEAT('sky') ? ' ' + SEASONS[seasonOf(S)][0] : ''}${FEAT('badge') ? ' · ' + stageTag() : ''}</small></div>` : `<div class="more-h"><b>${$('#hudChapter').textContent}</b></div>`;
+  modal(`<div class="modal-body more-menu">${head}<div class="more-list">${items.map(([s, t]) => `<button data-s="${s}">${t}</button>`).join('')}</div></div><div class="modal-foot"><button class="btn sm" id="moreOk">닫기</button></div>`);
+  $('#moreOk').onclick = () => { Sound.click(); closeModal(); S.paused = was; };
+  $('#modalCard').querySelectorAll('.more-list button').forEach(b => b.onclick = () => { closeModal(); S.paused = was; const el = $(b.dataset.s); if (b.dataset.s === '#modeBtn') { el.style.visibility = 'visible'; } el.click(); });
+}
+$('#btnMore').onclick = () => { Sound.click(); const m = $('#modeBtn'); m.style.visibility = 'visible'; m.click(); setTimeout(() => { m.style.visibility = ''; }, 50); };
+/* 위쪽 띠: 끝까지 밀면 › 표시가 사라지고, 처음 몇 번은 살짝 밀어서 보여 줘요 */
+(() => {
+  const h = $('#hud'), hint = $('#hudMoreHint');
+  const upd = () => hint.classList.toggle('end', h.scrollLeft + h.clientWidth >= h.scrollWidth - 6);
+  h.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
+  window.hudPeek = () => { upd(); if (!document.body.classList.contains('mode-phone')) return; SAVE.hudPeek = (SAVE.hudPeek || 0) + 1; persist(); if (SAVE.hudPeek > 3) return;
+    setTimeout(() => { h.scrollTo({ left: 140, behavior: 'smooth' }); setTimeout(() => h.scrollTo({ left: 0, behavior: 'smooth' }), 900); }, 1200); };
+  setInterval(upd, 1000);
+})();
 function stars(v, a, b, c) { const n = v >= c ? 3 : v >= b ? 2 : v >= a ? 1 : 0; return '★'.repeat(n) + '<span style="color:#d7dde6">' + '★'.repeat(3 - n) + '</span>'; }
 function renderCity(w, h) {
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d');
